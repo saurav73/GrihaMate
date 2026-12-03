@@ -110,7 +110,7 @@ const params = await processSearchQuery("2BHK in Kathmandu")
 - `src/lib/config.ts` - API key configuration
 - `src/lib/geminiService.ts` - AI service functions
 - `src/components/ai-search-dialog.tsx` - AI search UI
-- `src/pages/Explore.tsx` - Handles AI search results
+- `src/pages/public/Explore.tsx` - Handles AI search results
 
 ### Dependencies
 ```bash
