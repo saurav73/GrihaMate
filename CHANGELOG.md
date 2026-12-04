@@ -1,5 +1,11 @@
 # GrihaMate Changelog
 
+## 2026-12-04
+- Backend README: documented the Stripe test-mode flow in `PaymentController` (`/api/payment/stripe/initiate` and `/stripe/process` are simulated, no gateway is called) and the `SPRITE_API_KEY` / `SPRITE_API_SECRET` quirk — the vars are read but never sent, default to `test_api_key` / `test_api_secret` when unset, and the name is misspelled `SPRITE` (not `STRIPE`) in the code, so it must not be "fixed"
+- README: the backend, frontend and `.env.example` rows now record re-verification 2026-12-04; the frontend README's Available Routes list now records re-verification 2026-12-04
+- Re-verified: the backend still has 56 Java files with 67 endpoint mappings (25 GET, 25 POST, 11 PUT, 6 DELETE) across 12 controllers, and all 17 endpoints documented in the backend README still exist in the controllers (auth register/login/profile, properties list/detail/city-search/create/my-properties, the 5 image upload endpoints, eSewa initiate/verify/success/failure); the frontend still has 44 page components across the same 8 groups, 74 component files (12 top-level, 57 `ui/` including the `use-toast.ts` helper, 2 `admin/`, 2 `landlord/`, 1 `payment/`), 3 hooks and 9 `lib/` modules as the README states; the Available Routes list still resolves to the same 40 paths plus the landlord `<Route index>` and the `*` catch-all (41 `path=` attributes in `src/App.tsx`); the Technologies versions in the frontend README still match `package.json` (React 19.2.0, Router 7.12.0, Vite 7.2.4, TypeScript 5.9.3, Tailwind 4.1.18); `.env.example` still lists `VITE_API_URL` (default `http://localhost:8081/api`), the numbered `VITE_GEMINI_API_KEY_1/2/3` keys plus the legacy `VITE_GEMINI_API_KEY` fallback, matching `src/lib/config.ts` exactly
+- No repo-relevant work shipped since 2026-12-03 — only maintenance commits; no user-facing change
+
 ## 2026-12-03
 - README: the backend, frontend and `.env.example` rows now record re-verification 2026-12-03
 - Fixed a stale page path in `griha-mate-react/AI_FEATURES.md`: the Files list cited `src/pages/Explore.tsx`, but the Explore page lives at `src/pages/public/Explore.tsx` (as imported in `src/App.tsx`); the other three listed files were already correct
