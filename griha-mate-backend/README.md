@@ -259,6 +259,17 @@ GET /api/payment/success
 GET /api/payment/failure
 ```
 
+#### Stripe Card Payments (test mode only)
+
+`POST /api/payment/stripe/initiate` and `POST /api/payment/stripe/process`
+in `PaymentController` are simulated: no external gateway is called, the
+initiate step fabricates a test transaction id and the process step validates
+the card locally (test cards only). The flow reads `SPRITE_API_KEY` /
+`SPRITE_API_SECRET` from the environment but never sends them anywhere; when
+unset they default to `test_api_key` / `test_api_secret`. Note the spelling:
+the code reads `SPRITE_API_KEY`, not `STRIPE_API_KEY` — do not "fix" the env
+var name, or the lookup silently falls back to the test defaults.
+
 ## Security Configuration
 
 - **Public Endpoints**: `/api/auth/**` (registration and login)
