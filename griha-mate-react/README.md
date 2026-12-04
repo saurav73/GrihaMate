@@ -105,7 +105,7 @@ VITE_API_URL=http://your-api-url.com/api
 
 ## 📱 Available Routes
 
-Counted from `src/App.tsx` (40 paths, plus the landlord dashboard index route and a `*` catch-all for unknown URLs):
+Counted from `src/App.tsx` (40 paths, plus the landlord dashboard index route and a `*` catch-all for unknown URLs) — re-verified 2026-12-04 against `App.tsx` (41 `path=` attributes: the 40 listed paths plus the `*` catch-all, and the `<Route index>` landlord dashboard):
 
 **Public**
 - `/` - Home page
