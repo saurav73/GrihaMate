@@ -130,19 +130,19 @@ Authorization: Bearer {token}
 
 ### Property Endpoints (Requires Authentication)
 
-#### Get All Available Properties (Seeker Only)
+#### Get All Available Properties (Any Authenticated User)
 ```
 GET /api/properties
 Authorization: Bearer {token}
 ```
 
-#### Get Property by ID (Seeker Only)
+#### Get Property by ID (Any Authenticated User)
 ```
 GET /api/properties/{id}
 Authorization: Bearer {token}
 ```
 
-#### Get Properties by City (Seeker Only)
+#### Get Properties by City (Any Authenticated User)
 ```
 GET /api/properties/city/{city}
 Authorization: Bearer {token}
@@ -179,7 +179,7 @@ Authorization: Bearer {token}
 
 ### Image Upload Endpoints
 
-#### Upload Image
+#### Upload Image (Public)
 ```
 POST /api/images/upload
 Authorization: Bearer {token}
@@ -346,10 +346,11 @@ Sends an HTML email via `EmailService`. Returns 400 when `to`, `subject` or
 
 ## Security Configuration
 
-- **Public Endpoints**: `/api/auth/**` (registration and login)
-- **Seeker Only**: `/api/properties/**` (view properties)
+- **Public Endpoints**: `/api/auth/**` (registration and login) and the five image-upload endpoints (`/api/images/upload`, `/api/images/upload-document`, `/api/images/upload-citizenship`, `/api/images/upload-kyc`, `/api/images/upload-property-document`) — the rest of `/api/images/**` requires authentication
+- **Any Authenticated User**: viewing properties (`GET /api/properties`, `/api/properties/{id}`, `/api/properties/city/{city}`) — `PropertyController` guards these with `isAuthenticated()`, not a seeker role
+- **Seeker Only**: room requests and feedback submission (`/api/property-requests`, `/api/feedbacks/submit`, `/api/feedbacks/check`)
 - **Landlord Only**: `/api/properties/create`, `/api/properties/my-properties` (create/manage properties)
-- **Admin Only**: `/api/admin/**` (admin operations)
+- **Admin Only**: `/api/admin/**` (admin operations) and feedback listing/deletion (`GET /api/feedbacks`, `DELETE /api/feedbacks/{id}`)
 
 ## Database Schema
 
