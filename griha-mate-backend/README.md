@@ -78,7 +78,7 @@ Spring Boot backend for the GrihaMate room rental platform in Nepal.
 
 ## API Endpoints
 
-The endpoints below are the most-used ones (auth, properties, images, payments) — a selected subset of the full surface. The backend exposes 67 endpoint mappings across 12 controllers (25 GET, 25 POST, 11 PUT, 6 DELETE), counted from the controller sources; see the structure table in the repo-root README for the full breakdown.
+The endpoints below are the most-used ones (auth, properties, images, payments, contact, feedback, notifications) — a selected subset of the full surface. The backend exposes 67 endpoint mappings across 12 controllers (25 GET, 25 POST, 11 PUT, 6 DELETE), counted from the controller sources; 25 of them are documented here, see the structure table in the repo-root README for the full breakdown.
 
 ### Authentication Endpoints
 
@@ -269,6 +269,80 @@ the card locally (test cards only). The flow reads `SPRITE_API_KEY` /
 unset they default to `test_api_key` / `test_api_secret`. Note the spelling:
 the code reads `SPRITE_API_KEY`, not `STRIPE_API_KEY` — do not "fix" the env
 var name, or the lookup silently falls back to the test defaults.
+
+### Contact Endpoints (Requires Authentication)
+
+#### Contact a Landlord (Seeker Only — both parties must be verified)
+```
+POST /api/contact/landlord/{propertyId}
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+  "message": "I am interested in your property",
+  "phone": "+9779812345678"
+}
+```
+`message` defaults to an expression of interest in the property title and
+`phone` defaults to the seeker's own number when omitted. The landlord is
+emailed the message and the seeker gets a confirmation email; the response
+returns the landlord's email and phone. Rejected with 400 when the seeker or
+the landlord is not verified.
+
+### Feedback Endpoints
+
+#### Submit Feedback (Seeker Only)
+```
+POST /api/feedbacks/submit
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+  "comment": "Great platform!",
+  "rating": 5
+}
+```
+
+#### List All Feedback (Admin Only)
+```
+GET /api/feedbacks
+Authorization: Bearer {token}
+```
+
+#### Check Whether the Seeker Already Submitted Feedback (Seeker Only)
+```
+GET /api/feedbacks/check
+Authorization: Bearer {token}
+
+Response:
+{
+  "hasSubmitted": true
+}
+```
+
+#### Delete Feedback (Admin Only)
+```
+DELETE /api/feedbacks/{id}
+Authorization: Bearer {token}
+```
+Returns 400 with the error message when the id does not exist.
+
+### Notification Endpoints (Requires Authentication)
+
+#### Send an Email
+```
+POST /api/notifications/email
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+  "to": "user@example.com",
+  "subject": "Your listing was verified",
+  "body": "<p>...</p>"
+}
+```
+Sends an HTML email via `EmailService`. Returns 400 when `to`, `subject` or
+`body` is missing.
 
 ## Security Configuration
 
