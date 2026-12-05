@@ -1,5 +1,12 @@
 # GrihaMate Changelog
 
+## 2026-12-05
+- Frontend README: fixed the stale Project Structure section — pages are grouped into 8 subfolders (public 13, admin 10, auth 5, landlord 6, seeker 6, payment 2, property 1, user 1 = 44 files), not the flat list shown before; components/ now lists the admin/, landlord/ and payment/ subfolders and the 57 `ui/` files, and lib/ now lists 9 modules including `config.ts`
+- Backend README: documented the 6 previously undocumented endpoints — `POST /api/contact/landlord/{propertyId}` (verified seeker contacts a verified landlord), `POST /api/feedbacks/submit`, `GET /api/feedbacks`, `GET /api/feedbacks/check`, `DELETE /api/feedbacks/{id}`, and `POST /api/notifications/email` — the API section now documents 25 of the 67 mappings
+- Backend README: fixed wrong role labels — the three property-viewing GET endpoints are `isAuthenticated()` (any signed-in role), not seeker-only, and the Security Configuration section now lists the five public image-upload endpoints alongside `/api/auth/**`
+- Re-verified: the backend still has 56 Java files with 67 endpoint mappings (25 GET, 25 POST, 11 PUT, 6 DELETE) across 12 controllers; the frontend still has 44 page components across the same 8 groups, 74 component files (12 top-level, 57 `ui/`, 2 `admin/`, 2 `landlord/`, 1 `payment/`), 3 hooks and 9 `lib/` modules as the READMEs state; the Technologies versions in the frontend README still match `package.json` (React 19.2.0, Router 7.12.0, Vite 7.2.4, TypeScript 5.9.3, Tailwind 4.1.18); `.env.example` still lists `VITE_API_URL` (default `http://localhost:8081/api`), the numbered `VITE_GEMINI_API_KEY_1/2/3` keys plus the legacy `VITE_GEMINI_API_KEY` fallback, matching `src/lib/config.ts` exactly
+- No repo-relevant work shipped since 2026-12-04 — only maintenance commits; no user-facing change
+
 ## 2026-12-04
 - Backend README: documented the Stripe test-mode flow in `PaymentController` (`/api/payment/stripe/initiate` and `/stripe/process` are simulated, no gateway is called) and the `SPRITE_API_KEY` / `SPRITE_API_SECRET` quirk — the vars are read but never sent, default to `test_api_key` / `test_api_secret` when unset, and the name is misspelled `SPRITE` (not `STRIPE`) in the code, so it must not be "fixed"
 - README: the backend, frontend and `.env.example` rows now record re-verification 2026-12-04; the frontend README's Available Routes list now records re-verification 2026-12-04
