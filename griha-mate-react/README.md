@@ -44,21 +44,27 @@ npm run preview
 griha-mate-react/
 ├── src/
 │   ├── components/      # Reusable UI components
-│   │   ├── ui/          # Shadcn/ui components
+│   │   ├── ui/          # Shadcn/ui components (57 files)
+│   │   ├── admin/       # Admin layout + sidebar
+│   │   ├── landlord/    # Landlord layout + sidebar
+│   │   ├── payment/     # Payment modal
 │   │   ├── navbar.tsx   # Navigation bar
 │   │   ├── footer.tsx   # Footer component
-│   │   └── ...
-│   ├── pages/           # Page components (routes)
-│   │   ├── Home.tsx
-│   │   ├── About.tsx
-│   │   ├── Explore.tsx
-│   │   ├── Login.tsx
-│   │   ├── Register.tsx
-│   │   └── ...
-│   ├── lib/             # Utility functions and API
+│   │   └── ...          # Property cards, maps, search dialogs
+│   ├── pages/           # Page components (44 files, grouped by area)
+│   │   ├── public/      # Home, About, Explore, Contact, ... (13)
+│   │   ├── admin/       # Admin panel pages (10)
+│   │   ├── auth/        # Login, Register, password reset (5)
+│   │   ├── landlord/    # Landlord dashboard pages (6)
+│   │   ├── seeker/      # Seeker dashboard pages (6)
+│   │   ├── payment/     # Payment result pages (2)
+│   │   ├── property/    # Property detail (1)
+│   │   └── user/        # User profile (1)
+│   ├── lib/             # Utility functions and API (9 modules)
 │   │   ├── api.ts       # API client
+│   │   ├── config.ts    # Env config (VITE_API_URL, Gemini keys)
 │   │   └── utils.ts     # Helper functions
-│   ├── hooks/           # Custom React hooks
+│   ├── hooks/           # Custom React hooks (use-mobile, use-toast, useIdleTimer)
 │   ├── App.tsx          # Main app component with routing
 │   ├── main.tsx         # Application entry point
 │   └── index.css        # Global styles
