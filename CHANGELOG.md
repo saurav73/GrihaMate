@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-06
+- Backend README: fixed the Features list — property viewing is now stated as available to any signed-in user (any role, after login), not seekers only, since `PropertyController` guards the three viewing GET endpoints with `isAuthenticated()`; JWT authentication is now stated as covering Seekers, Landlords and Admins, not just Seekers and Landlords
+- Backend README: removed the wrong `Authorization: Bearer {token}` header from the "Upload Image (Public)" snippet — `POST /api/images/upload` is public (`SecurityConfig` permitAll, no auth guard in `ImageController`), matching the other four upload snippets, which correctly show no auth header
+- DOCUMENTATION.md: completed the API lists — Authentication now lists all 10 `AuthController` endpoints (added `POST /api/auth/send-otp`, `/verify-otp`, `/forgot-password`, `/validate-reset-token`, `/reset-password`) and Images now lists all 5 `ImageController` endpoints (added `POST /api/images/upload-document`), each verified against its controller
+- DOCUMENTATION.md: fixed the Stripe flow — step 2 cited a `/payment/stripe` route that does not exist in `App.tsx`; the card form is the "card" tab inside the `PaymentModal` dialog (`src/components/payment/PaymentModal.tsx`), alongside the eSewa tab
+- Frontend README: corrected the false "Known Issues: None at the moment!" line — `npm run build` fails at `tsc -b` with 39 pre-existing TypeScript errors (verified 2026-12-06; mostly TS6133 unused declarations, plus one TS2554 in `PropertyDetail.tsx`); the `tsc` cleanup itself was deliberately left alone, pending the owner's go-ahead
+- No repo-relevant work shipped since 2026-12-05 — only maintenance commits; no user-facing change
+
 ## 2026-12-05
 - Frontend README: fixed the stale Project Structure section — pages are grouped into 8 subfolders (public 13, admin 10, auth 5, landlord 6, seeker 6, payment 2, property 1, user 1 = 44 files), not the flat list shown before; components/ now lists the admin/, landlord/ and payment/ subfolders and the 57 `ui/` files, and lib/ now lists 9 modules including `config.ts`
 - Backend README: documented the 6 previously undocumented endpoints — `POST /api/contact/landlord/{propertyId}` (verified seeker contacts a verified landlord), `POST /api/feedbacks/submit`, `GET /api/feedbacks`, `GET /api/feedbacks/check`, `DELETE /api/feedbacks/{id}`, and `POST /api/notifications/email` — the API section now documents 25 of the 67 mappings
