@@ -65,6 +65,11 @@ GrihaMate is a modern room rental platform in Nepal that connects verified landl
 - `GET /api/auth/profile` - Get user profile
 - `GET /api/auth/verify-email?token={token}` - Verify email
 - `POST /api/auth/resend-verification` - Resend verification email
+- `POST /api/auth/send-otp` - Send email OTP for verification
+- `POST /api/auth/verify-otp` - Verify OTP
+- `POST /api/auth/forgot-password` - Request password reset
+- `POST /api/auth/validate-reset-token` - Validate password reset token
+- `POST /api/auth/reset-password` - Reset password with validated token
 
 ### Properties
 - `GET /api/properties` - Get all properties (requires auth)
@@ -76,6 +81,7 @@ GrihaMate is a modern room rental platform in Nepal that connects verified landl
 
 ### Images
 - `POST /api/images/upload` - Upload profile/image
+- `POST /api/images/upload-document` - Upload document (public, for registration)
 - `POST /api/images/upload-citizenship` - Upload citizenship document
 - `POST /api/images/upload-kyc` - Upload KYC document
 - `POST /api/images/upload-property-document` - Upload property document
