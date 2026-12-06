@@ -182,7 +182,6 @@ Authorization: Bearer {token}
 #### Upload Image (Public)
 ```
 POST /api/images/upload
-Authorization: Bearer {token}
 Content-Type: multipart/form-data
 file: [image file]
 ```
