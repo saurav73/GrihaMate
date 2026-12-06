@@ -203,7 +203,9 @@ This React app was migrated from Next.js with the following changes:
 
 ## 🐛 Known Issues
 
-None at the moment! If you encounter any issues, please report them.
+- **Build currently fails**: `npm run build` stops at `tsc -b` with 39 pre-existing TypeScript errors (verified 2026-12-06) — mostly unused imports/declarations (TS6133) across admin, landlord, seeker, auth and payment pages, plus one wrong-arity call (TS2554) in `src/pages/property/PropertyDetail.tsx`. `npm run dev` still serves the app, since Vite does not type-check. The `tsc` cleanup itself is not attempted here — it needs the owner's go-ahead first.
+
+If you encounter any other issues, please report them.
 
 ## 📄 License
 
