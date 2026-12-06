@@ -4,10 +4,10 @@ Spring Boot backend for the GrihaMate room rental platform in Nepal.
 
 ## Features
 
-- **User Authentication**: JWT-based authentication for Seekers and Landlords
+- **User Authentication**: JWT-based authentication for Seekers, Landlords and Admins
 - **Email Verification**: Automatic email verification on registration with resend capability
 - **Role-Based Access Control**:
-  - **Seekers**: Can view available properties (only after login)
+  - **Any Signed-In User**: Can view available properties (any role, after login — `PropertyController` guards viewing with `isAuthenticated()`, not a seeker role)
   - **Landlords**: Can create and manage property listings (only after login and verification)
 - **Property Management**: CRUD operations for property listings
 - **Verification System**: Document verification for both Seekers (Citizenship) and Landlords (KYC + Property)
