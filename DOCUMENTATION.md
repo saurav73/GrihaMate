@@ -213,8 +213,20 @@ GrihaMate is a modern room rental platform in Nepal that connects verified landl
 
 ### Backend (`application.properties`)
 ```properties
+# Server
+server.port=8081
+app.base.url=http://localhost:8081
+app.frontend.url=http://localhost:3000
+
+# CORS (frontend origin)
+cors.allowed-origins=http://localhost:3000
+
+# Uploads (Cloudinary file size limits)
+spring.servlet.multipart.max-file-size=100MB
+spring.servlet.multipart.max-request-size=100MB
+
 # Database
-spring.datasource.url=jdbc:mysql://localhost:3306/grihamate
+spring.datasource.url=jdbc:mysql://localhost:3306/grihamate?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
 spring.datasource.username=root
 spring.datasource.password=your_password
 
@@ -223,6 +235,8 @@ jwt.secret=your-secret-key
 jwt.expiration=86400000
 
 # Email
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
 spring.mail.username=your-email@gmail.com
 spring.mail.password=your-app-password
 
@@ -230,6 +244,7 @@ spring.mail.password=your-app-password
 cloudinary.cloud.name=your-cloud-name
 cloudinary.api.key=your-api-key
 cloudinary.api.secret=your-api-secret
+cloudinary.url=<your-cloudinary-url>
 
 # eSewa
 esewa.product.code=EPAYTEST
