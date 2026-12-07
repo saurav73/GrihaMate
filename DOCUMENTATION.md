@@ -74,9 +74,12 @@ GrihaMate is a modern room rental platform in Nepal that connects verified landl
 ### Properties
 - `GET /api/properties` - Get all properties (requires auth)
 - `GET /api/properties/{id}` - Get property by ID
+- `GET /api/properties/city/{city}` - Get properties by city
+- `GET /api/properties/search` - Search properties by filters
 - `GET /api/properties/my-properties` - Get landlord's properties
 - `POST /api/properties/create` - Create new property (landlord only, verified)
 - `PUT /api/properties/{id}` - Update property
+- `PUT /api/properties/{id}/status` - Update property status (landlord only)
 - `DELETE /api/properties/{id}` - Delete property
 
 ### Images
@@ -93,10 +96,57 @@ GrihaMate is a modern room rental platform in Nepal that connects verified landl
 - `POST /api/payment/stripe/process` - Process Stripe card payment (test mode)
 
 ### Admin
+- `GET /api/admin/stats` - Dashboard stats (admin only)
+- `GET /api/admin/property-requests` - Get all property requests (admin only)
 - `GET /api/admin/users` - Get all users (admin only)
+- `GET /api/admin/users/{id}` - Get user by ID (admin only)
+- `GET /api/admin/users/premium` - Get premium users (admin only)
+- `GET /api/admin/users/{id}/properties` - Get a landlord's properties (admin only)
 - `PUT /api/admin/users/{id}/verify` - Verify user (admin only)
 - `PUT /api/admin/users/{id}/reject` - Reject user (admin only)
+- `PUT /api/admin/users/{id}/reset-verification` - Reset a user's verification status (admin only)
+- `PUT /api/admin/users/downgrade-subscription` - Downgrade a subscription by email (admin only)
+- `PUT /api/admin/users/{id}/downgrade-subscription` - Downgrade a user's subscription (admin only)
 - `GET /api/admin/properties` - Get all properties (admin only)
+- `PUT /api/admin/properties/{id}/verify` - Verify property (admin only)
+- `PUT /api/admin/properties/{id}/reject` - Reject property (admin only)
+
+### Contact
+- `POST /api/contact/landlord/{propertyId}` - Contact a landlord about a property (seeker only, both parties must be verified)
+
+### Feedback
+- `POST /api/feedbacks/submit` - Submit feedback (seeker only)
+- `GET /api/feedbacks` - List all feedback (admin only)
+- `GET /api/feedbacks/check` - Check whether the seeker already submitted feedback (seeker only)
+- `DELETE /api/feedbacks/{id}` - Delete feedback (admin only)
+
+### Notifications
+- `POST /api/notifications/email` - Send an email (requires auth)
+
+### Availability Subscriptions
+- `POST /api/availability-subscriptions/subscribe` - Subscribe to availability alerts for a property (seeker only)
+- `GET /api/availability-subscriptions/my-subscriptions` - List the seeker's subscriptions (seeker only)
+- `DELETE /api/availability-subscriptions/{id}` - Unsubscribe (seeker only)
+
+### Property Requests
+- `POST /api/property-requests` - Create a booking request for a property (seeker only)
+- `GET /api/property-requests/my-requests` - List the seeker's requests (seeker only)
+- `GET /api/property-requests/check?propertyId={id}` - Check the seeker's request for one property (seeker only)
+- `GET /api/property-requests/landlord-requests` - List requests received by the landlord (landlord only)
+- `PUT /api/property-requests/{id}/status` - Accept or reject a request (landlord only)
+- `DELETE /api/property-requests/{id}` - Delete a request
+- `DELETE /api/property-requests/rejected` - Delete all of the user's rejected requests
+
+### Room Requests
+- `POST /api/room-requests` - Create a room request (seeker only)
+- `GET /api/room-requests/my-requests` - List the seeker's room requests (seeker only)
+- `GET /api/room-requests/all` - List all room requests (admin only)
+- `GET /api/room-requests/city/{city}` - List room requests by city (admin or landlord)
+- `PUT /api/room-requests/{id}` - Update a room request (seeker only)
+- `DELETE /api/room-requests/{id}` - Delete a room request (seeker only)
+
+### Subscriptions
+- `POST /api/subscription/upgrade` - Upgrade to premium (landlord only)
 
 ## Setup Instructions
 
