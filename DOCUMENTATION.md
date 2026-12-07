@@ -195,7 +195,7 @@ GrihaMate is a modern room rental platform in Nepal that connects verified landl
 
 ### Stripe Card Payment (simulated test mode)
 1. User clicks "Pay with Card"
-2. The PaymentModal dialog (`src/components/payment/PaymentModal.tsx`) opens — there is no `/payment/stripe` route in `App.tsx`; the Stripe card form is the "card" tab inside that modal, alongside the eSewa tab
+2. There are two card forms, depending on where the user pays — there is no `/payment/stripe` route in `App.tsx` for either one. On a property detail page, "Pay with Card" opens an inline "Card Payment" dialog built into `src/pages/property/PropertyDetail.tsx` (with a separate "Pay with eSewa" button beside it); in the landlord/seeker dashboards, the card form is the "card" tab inside the `PaymentModal` dialog (`src/components/payment/PaymentModal.tsx`), alongside the eSewa tab
 3. User enters card details (test mode)
 4. No external gateway is called: `POST /api/payment/stripe/initiate` fabricates a test transaction id and `POST /api/payment/stripe/process` validates the card locally (accepts test cards starting with 4, 5 or 3)
 5. Confirmation sent to user
