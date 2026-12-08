@@ -10,12 +10,12 @@ This document outlines the plan to fix all linter warnings and errors in the bac
 ### Current Status:
 - **Current Version:** Spring Boot 3.2.0
 - **OSS Support Ended:** 2024-12-31 ⚠️
-- **Commercial Support Ends:** 2025-12-31
-- **Latest Available:** Spring Boot 3.5.9
+- **Commercial Support Ended:** 2025-12-31 (now past — 3.2.0 is fully out of support)
+- **Latest Available:** Spring Boot 4.2.0; latest 3.x is 3.5.16 (checked 2026-12-08 via Maven Central)
 
 ### Proposed Fix:
 **Option A: Upgrade to Latest Stable (Recommended)**
-- Update Spring Boot version from `3.2.0` to `3.5.9` in `pom.xml`
+- Update Spring Boot version from `3.2.0` to `3.5.16` in `pom.xml`
 - **Pros:** Latest features, security patches, full support
 - **Cons:** May require testing for compatibility issues
 - **Risk Level:** Medium (minor version upgrade)
@@ -32,11 +32,13 @@ This document outlines the plan to fix all linter warnings and errors in the bac
 - **Cons:** Security vulnerabilities, no support
 
 ### Recommendation:
-Proceed with **Option A** (3.5.9) as it's a minor version upgrade with minimal breaking changes. Full testing recommended after upgrade.
+Proceed with **Option A** (3.5.16) as it's a minor version upgrade with minimal breaking changes. Full testing recommended after upgrade.
 
 ---
 
 ## 2. Unused Imports (Simple Cleanup)
+
+> **Resolved (2026-12-08):** this section is stale — the three imports are already gone from the code. `AdminController` has no `PropertyService` import, `ContactController` has no `HashMap` import, and `RoomRequestService` has no `BigDecimal` import (verified by grep today). No action needed here.
 
 ### Files to Fix:
 
@@ -242,7 +244,7 @@ public ResponseEntity<?> getMethod(@PathVariable Long id) {
 
 ## Questions for Review
 
-1. **Spring Boot Version:** Upgrade to 3.5.9 or keep 3.2.0?
+1. **Spring Boot Version:** Upgrade to 3.5.16 or keep 3.2.0?
 2. **Unused Variables:** Remove completely or keep with `@SuppressWarnings` for future use?
 3. **Null Safety:** Add explicit null checks or use Optional pattern?
 4. **Unused Field (userRepository):** Should it be removed or kept for future use?
