@@ -92,6 +92,8 @@ GrihaMate is a modern room rental platform in Nepal that connects verified landl
 ### Payments
 - `POST /api/payment/esewa` - Initiate eSewa payment
 - `POST /api/payment/verify` - Verify eSewa payment
+- `GET /api/payment/success` - eSewa success redirect target (acknowledges a completed payment)
+- `GET /api/payment/failure` - eSewa failure redirect target
 - `POST /api/payment/stripe/initiate` - Initiate Stripe card payment (test mode)
 - `POST /api/payment/stripe/process` - Process Stripe card payment (test mode)
 
@@ -259,6 +261,14 @@ esewa.secret=your-secret
 ### Frontend (`.env.local`)
 ```env
 VITE_API_URL=http://localhost:8081/api
+
+# Gemini API keys for the AI search features. Keys _1 to _3 are tried
+# in order as fallbacks; VITE_GEMINI_API_KEY is the legacy single-key
+# fallback. Read by src/lib/config.ts; see .env.example.
+VITE_GEMINI_API_KEY_1=
+VITE_GEMINI_API_KEY_2=
+VITE_GEMINI_API_KEY_3=
+VITE_GEMINI_API_KEY=
 ```
 
 ## Testing with TestSprite
