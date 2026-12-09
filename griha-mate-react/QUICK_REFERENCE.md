@@ -13,14 +13,14 @@
 - ✅ Smooth animations and transitions
 
 ### ❤️ Favorites System
-**Files:** `src/pages/Favorites.tsx`, `src/pages/PropertyDetail.tsx`, `src/pages/Explore.tsx`
+**Files:** `src/pages/seeker/Favorites.tsx`, `src/pages/property/PropertyDetail.tsx`, `src/pages/public/Explore.tsx`
 - ✅ Complete favorites page with beautiful UI
 - ✅ Quick favorite buttons on all property cards
 - ✅ Persistent storage (LocalStorage)
 - ✅ Clear all functionality
 
 ### 🏢 Landlord Management
-**Files:** `src/pages/ManageProperties.tsx`
+**Files:** `src/pages/landlord/ManageProperties.tsx`
 - ✅ Property management dashboard
 - ✅ Stats cards (Total, Available, Rented, Unavailable)
 - ✅ Filter by status
