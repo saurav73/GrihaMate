@@ -8,17 +8,17 @@ Your app now speaks like a human! Every message, notification, and response is p
 
 ### ✅ Updated Components
 
-1. **Login Page** (`src/pages/Login.tsx`)
+1. **Login Page** (`src/pages/auth/Login.tsx`)
    - Welcome messages personalized with your name
    - Friendly error messages
    - Context-aware notifications
 
-2. **Explore Page** (`src/pages/Explore.tsx`)
+2. **Explore Page** (`src/pages/public/Explore.tsx`)
    - Natural favorite toggle messages
    - Human-like voice search feedback
    - Location-aware responses
 
-3. **Property Detail** (`src/pages/PropertyDetail.tsx`)
+3. **Property Detail** (`src/pages/property/PropertyDetail.tsx`)
    - Engaging favorite notifications
    - Warm booking confirmations
    - Helpful contact feedback
