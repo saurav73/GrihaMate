@@ -1,5 +1,10 @@
 # GrihaMate Changelog
 
+## 2026-12-09
+- Fixed stale flat page paths in four frontend docs (`COLOR_PALETTE_GUIDE.md` 15 paths, `QUICK_REFERENCE.md` 2 lines, `FAVORITES_FEATURE.md` 3 paths, `AI_LANGUAGE_QUICK_START.md` 3 paths): pages now live in grouped folders under `src/pages/` (public, auth, landlord, seeker, property, admin, user), so e.g. `src/pages/Explore.tsx` is now `src/pages/public/Explore.tsx` and `src/pages/PropertyDetail.tsx` is now `src/pages/property/PropertyDetail.tsx`, each verified against the tracked file list; other docs still carry the same stale flat paths and were left for a later pass
+- Re-verified: the backend still has 56 Java files with 67 endpoint mappings across 12 controllers; the frontend still has 44 page components, 3 hooks and 9 `lib/` modules as the READMEs state
+- No repo-relevant work shipped since 2026-12-08 — only maintenance commits; no user-facing change
+
 ## 2026-12-08
 - Removed three committed one-off div-mismatch debug artifacts from `griha-mate-react/` — `close_divs.txt`, `open_divs.txt` (line dumps from `PropertyDetail.tsx`) and `find_mismatch.py` (a local div-balance checker hardcoding a personal Windows path); nothing references them
 - DOCUMENTATION.md: added the two missing payment callbacks — `GET /api/payment/success` and `GET /api/payment/failure` (the eSewa redirect targets in `PaymentController`); the Frontend env section now documents the Gemini keys (`VITE_GEMINI_API_KEY_1/2/3` plus the legacy `VITE_GEMINI_API_KEY` fallback) from `.env.example`, matching `src/lib/config.ts`
