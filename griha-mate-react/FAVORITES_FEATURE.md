@@ -38,12 +38,12 @@ Added a complete favorites system that allows users to save properties they're i
 ### Files Modified/Created
 
 1. **New Files:**
-   - `src/pages/Favorites.tsx` - Complete favorites page component
+   - `src/pages/seeker/Favorites.tsx` - Complete favorites page component
 
 2. **Modified Files:**
    - `src/App.tsx` - Added favorites route
-   - `src/pages/PropertyDetail.tsx` - Added favorite button and logic
-   - `src/pages/Explore.tsx` - Added favorite buttons to property cards
+   - `src/pages/property/PropertyDetail.tsx` - Added favorite button and logic
+   - `src/pages/public/Explore.tsx` - Added favorite buttons to property cards
 
 3. **Navigation:**
    - Already integrated in navbar at `/favorites`
