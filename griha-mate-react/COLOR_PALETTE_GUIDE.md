@@ -266,21 +266,21 @@ All color combinations meet WCAG AA standards for contrast:
 - ✅ All UI components in `src/components/ui/`
 
 ### Pages
-- ✅ `src/pages/Home.tsx`
-- ✅ `src/pages/Explore.tsx`
-- ✅ `src/pages/PropertyDetail.tsx`
-- ✅ `src/pages/About.tsx`
-- ✅ `src/pages/Login.tsx`
-- ✅ `src/pages/Register.tsx`
-- ✅ `src/pages/Profile.tsx`
-- ✅ `src/pages/ListProperty.tsx`
-- ✅ `src/pages/DashboardLandlord.tsx`
-- ✅ `src/pages/DashboardSeeker.tsx`
-- ✅ `src/pages/Favorites.tsx`
-- ✅ `src/pages/ManageProperties.tsx`
-- ✅ `src/pages/Contact.tsx`
-- ✅ `src/pages/Help.tsx`
-- ✅ `src/pages/Admin.tsx`
+- ✅ `src/pages/public/Home.tsx`
+- ✅ `src/pages/public/Explore.tsx`
+- ✅ `src/pages/property/PropertyDetail.tsx`
+- ✅ `src/pages/public/About.tsx`
+- ✅ `src/pages/auth/Login.tsx`
+- ✅ `src/pages/auth/Register.tsx`
+- ✅ `src/pages/user/Profile.tsx`
+- ✅ `src/pages/landlord/ListProperty.tsx`
+- ✅ `src/pages/landlord/DashboardLandlord.tsx`
+- ✅ `src/pages/seeker/DashboardSeeker.tsx`
+- ✅ `src/pages/seeker/Favorites.tsx`
+- ✅ `src/pages/landlord/ManageProperties.tsx`
+- ✅ `src/pages/public/Contact.tsx`
+- ✅ `src/pages/public/Help.tsx`
+- ✅ `src/pages/admin/Admin.tsx`
 - ✅ All remaining pages
 
 ---
