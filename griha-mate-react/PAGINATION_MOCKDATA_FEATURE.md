@@ -478,8 +478,8 @@ useEffect(() => {
 3. `PAGINATION_MOCKDATA_FEATURE.md` - This documentation
 
 ### Modified Files:
-4. `src/pages/Explore.tsx` - Added pagination + mock data fallback
-5. `src/pages/Favorites.tsx` - Added pagination + mock data fallback
+4. `src/pages/public/Explore.tsx` - Added pagination + mock data fallback
+5. `src/pages/seeker/Favorites.tsx` - Added pagination + mock data fallback
 
 ---
 
