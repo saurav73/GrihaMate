@@ -20,7 +20,7 @@ Successfully integrated **Google Gemini AI** to transform all user-facing messag
 
 ## 🔧 Modified Files
 
-### 1. **Login Page** (`src/pages/Login.tsx`)
+### 1. **Login Page** (`src/pages/auth/Login.tsx`)
 **Changes:**
 - ✅ Imported `generateSuccessMessage` and `generateErrorMessage`
 - ✅ Replaced static success messages with AI-generated ones
@@ -33,7 +33,7 @@ Login Success: "🎉 Welcome back, Sarah! Wonderful to see you! ✨"
 Login Error: "😕 Hmm, those credentials don't match. Try again?"
 ```
 
-### 2. **Explore Page** (`src/pages/Explore.tsx`)
+### 2. **Explore Page** (`src/pages/public/Explore.tsx`)
 **Changes:**
 - ✅ Imported AI language functions
 - ✅ Updated `toggleFavorite` to use dynamic messages
@@ -47,7 +47,7 @@ Voice Search: "🔍 Got it! Searching for your perfect place..."
 Nearby Search: "📍 Found amazing spots near you! Check them out!"
 ```
 
-### 3. **Property Detail** (`src/pages/PropertyDetail.tsx`)
+### 3. **Property Detail** (`src/pages/property/PropertyDetail.tsx`)
 **Changes:**
 - ✅ Imported AI language generation functions
 - ✅ Updated favorite toggle messages
