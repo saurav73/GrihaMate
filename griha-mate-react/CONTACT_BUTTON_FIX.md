@@ -210,7 +210,7 @@ The "Contact Landlord" button existed in the code but was:
 
 ## 📂 Files Modified
 
-- ✅ `src/pages/PropertyDetail.tsx`
+- ✅ `src/pages/property/PropertyDetail.tsx`
   - Updated Contact Landlord button styling
   - Enhanced price card with gradient header
   - Improved payment buttons section
