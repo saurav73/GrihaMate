@@ -312,13 +312,13 @@ function AvatarImage({ className, ...props }) {
 ## 📂 Files Modified
 
 ### Property Cards
-- ✅ `src/pages/Explore.tsx`
+- ✅ `src/pages/public/Explore.tsx`
   - Updated card container structure
   - Added flex properties for equal height
   - Added line-clamp to titles
   - Added mt-auto to price sections
 
-- ✅ `src/pages/Favorites.tsx`
+- ✅ `src/pages/seeker/Favorites.tsx`
   - Updated card container structure
   - Added flex properties for equal height
   - Changed title to line-clamp-2
