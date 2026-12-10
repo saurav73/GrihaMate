@@ -105,7 +105,7 @@ MAP_VIEW_IMPROVEMENTS.md         (This file)
 
 ### **Modified Files**
 ```
-src/pages/Explore.tsx            (Integrated MapViewSplit component)
+src/pages/public/Explore.tsx            (Integrated MapViewSplit component)
 ```
 
 ### **Technologies Used**
