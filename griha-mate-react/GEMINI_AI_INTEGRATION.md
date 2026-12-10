@@ -99,7 +99,7 @@ Main AI service with 4 functions:
 - Shows AI understanding with badges
 - Beautiful gradient UI with sparkles ✨
 
-#### 4. **`src/pages/Explore.tsx`** (Updated)
+#### 4. **`src/pages/public/Explore.tsx`** (Updated)
 - Updated to accept AI-extracted parameters
 - Automatically applies filters based on AI results
 
