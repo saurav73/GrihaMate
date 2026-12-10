@@ -191,7 +191,7 @@ Shows:
 
 ## 📋 Files Modified
 
-### 1. **`src/pages/Explore.tsx`**
+### 1. **`src/pages/public/Explore.tsx`**
 Added nearby search detection:
 ```typescript
 const isNearbySearch = 
