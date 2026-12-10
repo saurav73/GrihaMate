@@ -67,9 +67,9 @@ This document summarizes all the major improvements, features, and enhancements 
 - **Real-time Updates:** Instant UI updates across all pages
 
 #### Files:
-- `src/pages/Favorites.tsx` - Main favorites page
-- `src/pages/PropertyDetail.tsx` - Added favorite toggle
-- `src/pages/Explore.tsx` - Added quick favorite buttons
+- `src/pages/seeker/Favorites.tsx` - Main favorites page
+- `src/pages/property/PropertyDetail.tsx` - Added favorite toggle
+- `src/pages/public/Explore.tsx` - Added quick favorite buttons
 
 ---
 
@@ -102,7 +102,7 @@ This document summarizes all the major improvements, features, and enhancements 
 - Confirmation dialogs for destructive actions
 
 #### File:
-- `src/pages/ManageProperties.tsx`
+- `src/pages/landlord/ManageProperties.tsx`
 
 ---
 
@@ -116,14 +116,14 @@ Professional HTML email templates for all key events:
    - Sent when user logs in
    - Shows login time, IP, device
    - Security alert with account settings link
-   - Integrated in: `src/pages/Login.tsx`
+   - Integrated in: `src/pages/auth/Login.tsx`
 
 2. **Contact Landlord Notification**
    - Sent to landlord when property is contacted
    - Shows seeker details and message
    - Quick reply via email button
    - Links to dashboard
-   - Integrated in: `src/pages/PropertyDetail.tsx`
+   - Integrated in: `src/pages/property/PropertyDetail.tsx`
 
 3. **Booking Confirmation**
    - Sent to seeker on successful booking
@@ -201,9 +201,9 @@ Professional HTML email templates for all key events:
 2. `src/components/PropertyMap.tsx` - Original map (kept for reference)
 
 ### Pages:
-3. `src/pages/Favorites.tsx` - Favorites management page
-4. `src/pages/ManageProperties.tsx` - Landlord property management
-5. `src/pages/NotFound.tsx` - 404 error page (if created earlier)
+3. `src/pages/seeker/Favorites.tsx` - Favorites management page
+4. `src/pages/landlord/ManageProperties.tsx` - Landlord property management
+5. `src/pages/public/NotFound.tsx` - 404 error page (if created earlier)
 
 ### Services:
 6. `src/lib/emailService.ts` - Email notification service
@@ -219,10 +219,10 @@ Professional HTML email templates for all key events:
 
 ### Core Application:
 - `src/App.tsx` - Added new routes (Favorites, ManageProperties)
-- `src/pages/Explore.tsx` - Integrated EnhancedPropertyMap, added favorites
-- `src/pages/PropertyDetail.tsx` - Added favorites and email notifications
-- `src/pages/Login.tsx` - Added email notifications
-- `src/pages/DashboardLandlord.tsx` - Enhanced with new features
+- `src/pages/public/Explore.tsx` - Integrated EnhancedPropertyMap, added favorites
+- `src/pages/property/PropertyDetail.tsx` - Added favorites and email notifications
+- `src/pages/auth/Login.tsx` - Added email notifications
+- `src/pages/landlord/DashboardLandlord.tsx` - Enhanced with new features
 - `src/components/navbar.tsx` - Updated navigation links
 
 ### Configuration:
