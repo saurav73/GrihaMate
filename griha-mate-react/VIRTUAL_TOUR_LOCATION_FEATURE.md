@@ -75,7 +75,7 @@ Displays in a clean grid below the map:
 ## 📂 Files Modified
 
 ### Main File:
-- `src/pages/PropertyDetail.tsx`
+- `src/pages/property/PropertyDetail.tsx`
   - Added imports for Leaflet and React Leaflet
   - Added `showVirtualTour` state
   - Created virtual tour section with iframe
