@@ -77,7 +77,7 @@ Voice Search 🎤
 - Removed gradient styling
 - Clean blue primary theme
 
-#### `src/pages/Explore.tsx`
+#### `src/pages/public/Explore.tsx`
 - Removed AI params handling
 - Back to simple city extraction from query
 - Added toast notification on search
