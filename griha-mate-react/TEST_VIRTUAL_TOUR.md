@@ -282,7 +282,7 @@ You'll know it's working when you see:
 ## 🆘 Need Help?
 
 ### Check These Files:
-- `src/pages/PropertyDetail.tsx` - Main implementation
+- `src/pages/property/PropertyDetail.tsx` - Main implementation
 - `VIRTUAL_TOUR_LOCATION_FEATURE.md` - Detailed documentation
 - `IMPLEMENTATION_SUMMARY.md` - All features summary
 
