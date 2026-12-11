@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-11
+- Fixed the last three stale flat page paths in the frontend docs (`TEST_VIRTUAL_TOUR.md`, `VIRTUAL_TOUR_LOCATION_FEATURE.md`, `VOICE_SEARCH_SIMPLIFIED.md`): `src/pages/PropertyDetail.tsx` is now `src/pages/property/PropertyDetail.tsx` and `src/pages/Explore.tsx` is now `src/pages/public/Explore.tsx`, each verified against the tracked file list; a repo-wide grep now finds no remaining flat `src/pages/*.tsx` references in docs except `ADMIN_CREDENTIALS.md`, which was deliberately left untouched because it prints the default admin password in plaintext
+- No repo-relevant work shipped since 2026-12-10 — only maintenance commits; no user-facing change
+
+## 2026-12-10
+- Fixed stale flat page paths in eight frontend docs (`IMPLEMENTATION_SUMMARY.md`, `HUMAN_AI_IMPLEMENTATION_SUMMARY.md`, `CARD_AVATAR_FIX.md`, `PAGINATION_MOCKDATA_FEATURE.md`, `CONTACT_BUTTON_FIX.md`, `GEMINI_AI_INTEGRATION.md`, `MAP_VIEW_IMPROVEMENTS.md`, `NEARBY_SEARCH_FEATURE.md`): pages now live in grouped folders under `src/pages/` (public, auth, landlord, seeker, property, admin, user), each verified against the tracked file list
+- No repo-relevant work shipped since 2026-12-09 — only maintenance commits; no user-facing change
+
 ## 2026-12-09
 - Fixed stale flat page paths in four frontend docs (`COLOR_PALETTE_GUIDE.md` 15 paths, `QUICK_REFERENCE.md` 2 lines, `FAVORITES_FEATURE.md` 3 paths, `AI_LANGUAGE_QUICK_START.md` 3 paths): pages now live in grouped folders under `src/pages/` (public, auth, landlord, seeker, property, admin, user), so e.g. `src/pages/Explore.tsx` is now `src/pages/public/Explore.tsx` and `src/pages/PropertyDetail.tsx` is now `src/pages/property/PropertyDetail.tsx`, each verified against the tracked file list; other docs still carry the same stale flat paths and were left for a later pass
 - Re-verified: the backend still has 56 Java files with 67 endpoint mappings across 12 controllers; the frontend still has 44 page components, 3 hooks and 9 `lib/` modules as the READMEs state
