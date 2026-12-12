@@ -347,9 +347,11 @@ Sends an HTML email via `EmailService`. Returns 400 when `to`, `subject` or
 
 - **Public Endpoints**: `/api/auth/**` (registration and login) and the five image-upload endpoints (`/api/images/upload`, `/api/images/upload-document`, `/api/images/upload-citizenship`, `/api/images/upload-kyc`, `/api/images/upload-property-document`) — the rest of `/api/images/**` requires authentication
 - **Any Authenticated User**: viewing properties (`GET /api/properties`, `/api/properties/{id}`, `/api/properties/city/{city}`) — `PropertyController` guards these with `isAuthenticated()`, not a seeker role
-- **Seeker Only**: room requests and feedback submission (`/api/property-requests`, `/api/feedbacks/submit`, `/api/feedbacks/check`)
-- **Landlord Only**: `/api/properties/create`, `/api/properties/my-properties` (create/manage properties)
+- **Seeker Only**: room requests and feedback submission (`/api/property-requests`, `/api/property-requests/my-requests`, `/api/feedbacks/submit`, `/api/feedbacks/check`)
+- **Landlord Only**: `/api/properties/create`, `/api/properties/my-properties` (create/manage properties), plus the landlord side of property requests (`/api/property-requests/landlord-requests`, `/api/property-requests/*/status`)
+- **Any Authenticated User**: payments and landlord contact (`/api/payment/**`, `/api/contact/**`), on top of the property viewing above
 - **Admin Only**: `/api/admin/**` (admin operations) and feedback listing/deletion (`GET /api/feedbacks`, `DELETE /api/feedbacks/{id}`)
+- **Catch-all**: every other request requires authentication (`anyRequest().authenticated()` in `SecurityConfig`) — that is what covers e.g. `GET /api/properties/city/{city}`, which has no matcher of its own. Note `/api/auth/profile` is listed as authenticated but sits after the `/api/auth/**` permitAll matcher, so the filter chain lets it through and the controller's own check is what guards it
 
 ## Database Schema
 
