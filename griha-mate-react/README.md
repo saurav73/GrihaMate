@@ -97,17 +97,25 @@ All designs from the Next.js version have been preserved:
 
 The application connects to the backend API at `http://localhost:8081/api` by default.
 
-To change this, update the `API_BASE_URL` in `src/lib/api.ts`:
-
-```typescript
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8081/api';
-```
-
-Then copy `.env.example` to `.env.local` and set it there:
+To change this, copy `.env.example` to `.env.local` and set it there:
 
 ```env
 VITE_API_URL=http://your-api-url.com/api
 ```
+
+Set the env var rather than editing a constant: `VITE_API_URL` is read
+independently in three modules, each with the same
+`http://localhost:8081/api` fallback — `src/lib/api.ts` (the API client),
+`src/lib/emailService.ts` (its own `API_BASE_URL` copy for
+`/notifications/email`), and `src/lib/config.ts` (exported as
+`config.apiUrl`). Editing only the `api.ts` constant would leave the
+email service pointing at the old backend.
+
+The same `.env.local` also carries the Gemini keys for the AI features:
+`VITE_GEMINI_API_KEY_1`, `_2` and `_3` are tried in order as fallbacks,
+with the legacy `VITE_GEMINI_API_KEY` last — all read only in
+`src/lib/config.ts` and consumed via `config.geminiApiKeys` /
+`config.geminiApiKey`.
 
 ## 📱 Available Routes
 
