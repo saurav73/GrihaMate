@@ -356,21 +356,28 @@ Sends an HTML email via `EmailService`. Returns 400 when `to`, `subject` or
 ## Database Schema
 
 ### Users Table
-- id, fullName, email, password, phoneNumber, role (SEEKER/LANDLORD/ADMIN)
+- id, fullName, email, password, phoneNumber, profileImageUrl, role (SEEKER/LANDLORD/ADMIN)
+- active (boolean, default true), emailVerified (boolean, default false)
 - Seeker fields: citizenshipNumber, citizenshipFrontUrl, citizenshipBackUrl
-- Landlord fields: kycDocumentType, kycDocumentUrl
-- verificationStatus (PENDING/VERIFIED/REJECTED)
+- Landlord fields: kycDocumentType (CITIZENSHIP/PASSPORT/DRIVING_LICENSE), kycDocumentUrl
+- verificationStatus (PENDING/VERIFIED/REJECTED, default PENDING)
+- subscriptionStatus (FREE/PREMIUM, default FREE), subscriptionExpiry
+- createdAt, updatedAt
 
 ### Properties Table
 - id, title, description, address, city, district, province
-- price, bedrooms, bathrooms, area, propertyType
-- status (AVAILABLE/RENTED/UNAVAILABLE)
-- verified (boolean)
+- latitude, longitude (for location-based search)
+- price, bedrooms, bathrooms, area (square feet), propertyType (ROOM/FLAT/APARTMENT/HOUSE)
+- imageUrls (list), virtualTourUrl (360° tour), features (list)
+- status (AVAILABLE/RENTED/UNAVAILABLE, default AVAILABLE)
+- verified (boolean, default false)
 - landlord_id (foreign key)
+- createdAt, updatedAt, rentedDate
 
 ### Property Verifications Table
 - id, landlord_id, propertyAddress, propertyDocumentUrl
-- status (PENDING/VERIFIED/REJECTED)
+- status (PENDING/VERIFIED/REJECTED, default PENDING)
+- createdAt, updatedAt
 
 ## Notes
 
