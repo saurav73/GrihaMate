@@ -1,5 +1,11 @@
 # GrihaMate Changelog
 
+## 2026-12-12
+- Frontend README: API Configuration now states `VITE_API_URL` is read independently in `src/lib/api.ts`, `src/lib/emailService.ts` (its own `API_BASE_URL` copy) and `src/lib/config.ts`, each defaulting to `http://localhost:8081/api` — so the env var is the way to change it, not editing one constant; the Gemini keys (`VITE_GEMINI_API_KEY_1/2/3` plus legacy fallback, read only in `config.ts`) are documented there too
+- Backend README: Security Configuration completed against `SecurityConfig` — landlord property-request routes, seeker `my-requests`, authenticated payment/contact, and the `anyRequest().authenticated()` catch-all (which is what covers `GET /api/properties/city/{city}`); noted `/api/auth/profile` sits after the `/api/auth/**` permitAll matcher, so its controller check is the real guard
+- Backend README: Database Schema completed from the entities — User gains `profileImageUrl`, `active`, `emailVerified`, subscription fields and timestamps (and the `KycDocumentType` values); Property gains `latitude`/`longitude`, `imageUrls`, `virtualTourUrl`, `features`, `rentedDate` and timestamps (and the `PropertyType` values); PropertyVerification gains timestamps
+- No repo-relevant work shipped since 2026-12-11 — only maintenance commits; no user-facing change
+
 ## 2026-12-11
 - Fixed the last three stale flat page paths in the frontend docs (`TEST_VIRTUAL_TOUR.md`, `VIRTUAL_TOUR_LOCATION_FEATURE.md`, `VOICE_SEARCH_SIMPLIFIED.md`): `src/pages/PropertyDetail.tsx` is now `src/pages/property/PropertyDetail.tsx` and `src/pages/Explore.tsx` is now `src/pages/public/Explore.tsx`, each verified against the tracked file list; a repo-wide grep now finds no remaining flat `src/pages/*.tsx` references in docs except `ADMIN_CREDENTIALS.md`, which was deliberately left untouched because it prints the default admin password in plaintext
 - No repo-relevant work shipped since 2026-12-10 — only maintenance commits; no user-facing change
