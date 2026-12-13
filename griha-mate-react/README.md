@@ -28,6 +28,27 @@ npm run dev
 # The app will be available at http://localhost:3000/ (see `vite.config.ts`)
 ```
 
+`vite.config.ts` sets `server.port: 3000` with `strictPort: false`, so if
+port 3000 is busy Vite falls back to the next free port (3001, 3002, ...)
+instead of failing — check the URL Vite prints on startup. `server.host`
+is `true`, so the dev server is also reachable on your LAN address. Note
+the backend's `cors.allowed-origins` is configured for
+`http://localhost:3000`; if Vite falls back to another port, API calls
+from that origin will be blocked by CORS until the backend config is
+updated to match.
+
+### Lint
+
+```bash
+npm run lint
+```
+
+This runs `eslint .` (see `package.json`) with the flat config in
+`eslint.config.js`: ESLint recommended, typescript-eslint recommended,
+react-hooks and react-refresh rules over `**/*.{ts,tsx}`, with `dist/`
+ignored. There is no `--fix` script; run `npx eslint . --fix` manually if
+you want the auto-fixable subset applied.
+
 ### Build for Production
 
 ```bash
@@ -211,6 +232,7 @@ This React app was migrated from Next.js with the following changes:
 
 ## 🐛 Known Issues
 
+- **Lint currently fails**: `npm run lint` reports 230 problems (225 errors, 5 warnings; verified 2026-12-13) — mostly `@typescript-eslint/no-explicit-any` and unused-variable errors, the same pre-existing backlog behind the build failure below. Only 2 are auto-fixable.
 - **Build currently fails**: `npm run build` stops at `tsc -b` with 39 pre-existing TypeScript errors (verified 2026-12-06) — mostly unused imports/declarations (TS6133) across admin, landlord, seeker, auth and payment pages, plus one wrong-arity call (TS2554) in `src/pages/property/PropertyDetail.tsx`. `npm run dev` still serves the app, since Vite does not type-check. The `tsc` cleanup itself is not attempted here — it needs the owner's go-ahead first.
 
 If you encounter any other issues, please report them.
