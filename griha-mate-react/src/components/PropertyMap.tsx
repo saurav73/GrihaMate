@@ -315,6 +315,7 @@ export function PropertyMap({
             </div>
             <button
               onClick={clearRoute}
+              aria-label="Clear route"
               className="text-muted-foreground hover:text-foreground"
             >
               <X className="size-4" />

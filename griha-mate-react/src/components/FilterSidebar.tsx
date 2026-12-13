@@ -41,7 +41,7 @@ export function FilterSidebar({
             <div className="flex items-center justify-between mb-6">
                 <h3 className="font-bold text-lg text-primary-dark">Filters</h3>
                 {showMobile && (
-                    <Button variant="ghost" size="icon" onClick={onCloseMobile}>
+                    <Button variant="ghost" size="icon" onClick={onCloseMobile} aria-label="Close filters">
                         <X className="size-5" />
                     </Button>
                 )}

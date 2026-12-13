@@ -268,6 +268,8 @@ export function AISearchDialog({ onSearch }: VoiceSearchDialogProps) {
               <button
                 onClick={isListening ? stopListening : startListening}
                 disabled={!isSpeechRecognitionSupported || speechFailed}
+                aria-label={isListening ? "Stop voice search" : "Start voice search"}
+                aria-pressed={isListening}
                 className={`size-24 rounded-full flex items-center justify-center transition-all duration-500 ${isListening
                   ? "bg-red-500 shadow-[0_0_40px_rgba(239,68,68,0.4)] scale-110 animate-pulse"
                   : "bg-primary hover:bg-primary-dark shadow-xl disabled:opacity-30 disabled:cursor-not-allowed"
@@ -298,6 +300,7 @@ export function AISearchDialog({ onSearch }: VoiceSearchDialogProps) {
                     </div>
                     <button
                       onClick={clearQuery}
+                      aria-label="Clear search"
                       className="text-gray-600 hover:text-primary"
                     >
                       <CloseOutlined style={{ fontSize: '16px' }} />
