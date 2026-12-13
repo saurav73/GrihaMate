@@ -1,5 +1,11 @@
 # GrihaMate Changelog
 
+## 2026-12-13
+- Frontend README: documented the `lint` script (`eslint .`, flat config in `eslint.config.js`, `dist/` ignored, no `--fix` script) and the Vite dev-server port fallback (`strictPort: false` in `vite.config.ts`, so a busy 3000 falls back to 3001+; `host: true` exposes it on the LAN; the backend `cors.allowed-origins` is configured for `http://localhost:3000`, so a fallback origin needs a backend config update); Known Issues now records that `npm run lint` currently reports 230 problems (225 errors, 5 warnings, verified today)
+- Root `.gitignore`: added the missing frontend/tooling patterns — `griha-mate-react/coverage/`, `griha-mate-react/.vite/`, `*.tsbuildinfo`, and root `.DS_Store`/`Thumbs.db` (env variants were already covered by `griha-mate-react/.gitignore`; the root file now states `.env.*` with the `.env.example` negation explicitly too, verified with `git check-ignore`)
+- a11y: icon-only buttons now carry `aria-label`s — the 360 viewer controls (zoom in/out, reset view, fullscreen, tour hotspot), the AI search dialog mic toggle (with `aria-pressed`) and clear-search button, the mobile filter-sidebar close button, and both map clear-route buttons; targeted ESLint on the touched files shows only pre-existing `no-explicit-any` errors, none on the changed lines
+- No repo-relevant work shipped since 2026-12-12 — only maintenance commits; no user-facing change
+
 ## 2026-12-12
 - Frontend README: API Configuration now states `VITE_API_URL` is read independently in `src/lib/api.ts`, `src/lib/emailService.ts` (its own `API_BASE_URL` copy) and `src/lib/config.ts`, each defaulting to `http://localhost:8081/api` — so the env var is the way to change it, not editing one constant; the Gemini keys (`VITE_GEMINI_API_KEY_1/2/3` plus legacy fallback, read only in `config.ts`) are documented there too
 - Backend README: Security Configuration completed against `SecurityConfig` — landlord property-request routes, seeker `my-requests`, authenticated payment/contact, and the `anyRequest().authenticated()` catch-all (which is what covers `GET /api/properties/city/{city}`); noted `/api/auth/profile` sits after the `/api/auth/**` permitAll matcher, so its controller check is the real guard
