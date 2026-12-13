@@ -9,8 +9,15 @@ griha-mate-react/node_modules/
 griha-mate-react/dist/
 griha-mate-react/build/
 griha-mate-react/.env
-griha-mate-react/.env.local
-griha-mate-react/.DS_Store
+griha-mate-react/.env.*
+!griha-mate-react/.env.example
+griha-mate-react/coverage/
+griha-mate-react/.vite/
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
 
 # IDEs
 .idea/
