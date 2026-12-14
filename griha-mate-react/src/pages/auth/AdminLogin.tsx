@@ -95,6 +95,8 @@ export default function AdminLoginPage() {
                                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                                         <Input
                                             id="email"
+                                            name="email"
+                                            autoComplete="email"
                                             type="email"
                                             placeholder="admin@grihamate.com"
                                             className="pl-10 border-primary-lightest h-12 rounded-xl"
@@ -111,6 +113,8 @@ export default function AdminLoginPage() {
                                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                                         <Input
                                             id="password"
+                                            name="password"
+                                            autoComplete="current-password"
                                             type="password"
                                             className="pl-10 border-primary-lightest h-12 rounded-xl"
                                             value={password}

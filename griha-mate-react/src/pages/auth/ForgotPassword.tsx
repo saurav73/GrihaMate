@@ -112,6 +112,8 @@ export default function ForgotPasswordPage() {
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                     <Input
                       id="email"
+                      name="email"
+                      autoComplete="email"
                       type="email"
                       placeholder="name@example.com"
                       className="pl-10 border-primary-lightest h-12 rounded-xl"

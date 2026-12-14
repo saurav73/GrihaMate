@@ -556,6 +556,8 @@ export default function RegisterPage() {
                 <User className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
                 <Input
                   id="name"
+                  name="name"
+                  autoComplete="name"
                   placeholder="Enter your full name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -639,6 +641,8 @@ export default function RegisterPage() {
                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
                 <Input
                   id="email"
+                  name="email"
+                  autoComplete="email"
                   type="email"
                   placeholder="name@example.com"
                   value={formData.email}
@@ -675,6 +679,8 @@ export default function RegisterPage() {
                   <CheckCircle2 className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
                   <Input
                     id="otp"
+                    name="otp"
+                    autoComplete="one-time-code"
                     type="text"
                     placeholder="Enter 6-digit code"
                     value={formData.emailOtp}
@@ -739,6 +745,8 @@ export default function RegisterPage() {
                 <Phone className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
                 <Input
                   id="phone"
+                  name="phone"
+                  autoComplete="tel"
                   type="tel"
                   placeholder="+977 98XXXXXXXX"
                   value={formData.phone}
@@ -773,6 +781,8 @@ export default function RegisterPage() {
                   <Lock className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
                   <Input
                     id="password"
+                    name="password"
+                    autoComplete="new-password"
                     type="password"
                     placeholder="Enter your password"
                     value={formData.password}
@@ -802,6 +812,8 @@ export default function RegisterPage() {
                   <Lock className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
                   <Input
                     id="confirmPassword"
+                    name="confirmPassword"
+                    autoComplete="new-password"
                     type="password"
                     placeholder="Re-enter your password"
                     value={formData.confirmPassword}

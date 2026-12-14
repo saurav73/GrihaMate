@@ -203,6 +203,8 @@ export default function ResetPasswordPage() {
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                     <Input
                       id="password"
+                      name="password"
+                      autoComplete="new-password"
                       type={showPassword ? "text" : "password"}
                       className="pl-10 pr-10 border-primary-lightest h-12 rounded-xl"
                       value={password}
@@ -228,6 +230,8 @@ export default function ResetPasswordPage() {
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                     <Input
                       id="confirmPassword"
+                      name="confirmPassword"
+                      autoComplete="new-password"
                       type={showConfirmPassword ? "text" : "password"}
                       className="pl-10 pr-10 border-primary-lightest h-12 rounded-xl"
                       value={confirmPassword}
