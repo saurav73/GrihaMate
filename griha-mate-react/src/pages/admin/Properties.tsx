@@ -11,18 +11,11 @@ import {
     ShieldCheck,
     ShieldAlert,
     Eye,
-    ExternalLink,
     MapPin,
-    DollarSign,
-    Maximize2,
     Bed,
     Bath,
     User,
-    Calendar,
-    CheckCircle2,
-    XCircle,
-    Building2,
-    FileText
+    Building2
 } from "lucide-react"
 import { toast } from "react-toastify"
 import { Input } from "@/components/ui/input"

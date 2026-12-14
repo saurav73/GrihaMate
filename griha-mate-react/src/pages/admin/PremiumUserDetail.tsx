@@ -13,7 +13,6 @@ import {
     Clock,
     ShieldCheck,
     Calendar,
-    User as UserIcon,
     Award,
     CheckCircle,
     XCircle,

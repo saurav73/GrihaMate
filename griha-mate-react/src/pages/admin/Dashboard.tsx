@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react"
 import { AdminLayout } from "@/components/admin/AdminLayout"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { adminAPI, propertyRequestAPI } from "@/lib/api"
+import { adminAPI } from "@/lib/api"
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
 import { Users, Clock, CheckCircle2, MapPin } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
 
 export default function AdminDashboard() {
     const [stats, setStats] = useState<any>(null)

@@ -3,10 +3,8 @@ import { cn } from "@/lib/utils"
 import {
     LayoutDashboard,
     Users,
-    MapPin,
     MessageSquare,
     LogOut,
-    ShieldCheck,
     Home,
     Crown
 } from "lucide-react"

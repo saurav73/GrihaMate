@@ -15,13 +15,10 @@ import {
     ShieldCheck,
     CheckCircle2,
     XCircle,
-    Building2,
     User,
     Mail,
-    Phone,
     DollarSign,
     ExternalLink,
-    Image as ImageIcon,
     Maximize2,
     Share2
 } from "lucide-react"
