@@ -348,6 +348,8 @@ export function PropertyMap({
           size="icon"
           className="bg-white hover:bg-gray-100 text-gray-700 shadow-lg"
           onClick={() => setMapZoom(prev => Math.min(prev + 1, 18))}
+          aria-label="Zoom map in"
+          title="Zoom in"
         >
           +
         </Button>
@@ -355,6 +357,8 @@ export function PropertyMap({
           size="icon"
           className="bg-white hover:bg-gray-100 text-gray-700 shadow-lg"
           onClick={() => setMapZoom(prev => Math.max(prev - 1, 8))}
+          aria-label="Zoom map out"
+          title="Zoom out"
         >
           −
         </Button>

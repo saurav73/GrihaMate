@@ -114,6 +114,7 @@ export function Pagination({
           disabled={currentPage === 1}
           className="h-9 w-9 hidden sm:inline-flex"
           title="First page"
+          aria-label="First page"
         >
           <ChevronsLeft className="h-4 w-4" />
         </Button>
@@ -126,6 +127,7 @@ export function Pagination({
           disabled={currentPage === 1}
           className="h-9 w-9"
           title="Previous page"
+          aria-label="Previous page"
         >
           <ChevronLeft className="h-4 w-4" />
         </Button>
@@ -150,6 +152,8 @@ export function Pagination({
                 variant={currentPage === page ? 'default' : 'outline'}
                 size="icon"
                 onClick={() => onPageChange(page as number)}
+                aria-label={`Page ${page}`}
+                aria-current={currentPage === page ? 'page' : undefined}
                 className={`h-9 w-9 ${
                   currentPage === page
                     ? 'bg-primary text-white hover:bg-primary-dark'
@@ -170,6 +174,7 @@ export function Pagination({
           disabled={currentPage === totalPages}
           className="h-9 w-9"
           title="Next page"
+          aria-label="Next page"
         >
           <ChevronRight className="h-4 w-4" />
         </Button>
@@ -182,6 +187,7 @@ export function Pagination({
           disabled={currentPage === totalPages}
           className="h-9 w-9 hidden sm:inline-flex"
           title="Last page"
+          aria-label="Last page"
         >
           <ChevronsRight className="h-4 w-4" />
         </Button>

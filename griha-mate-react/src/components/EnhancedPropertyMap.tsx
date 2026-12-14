@@ -567,6 +567,7 @@ export function EnhancedPropertyMap({
           className="bg-white hover:bg-gray-100 text-gray-700 shadow-lg"
           onClick={centerOnUser}
           title="Center on my location"
+          aria-label="Center map on my location"
         >
           <Locate className="size-5" />
         </Button>
@@ -579,6 +580,7 @@ export function EnhancedPropertyMap({
           className="bg-white hover:bg-gray-100 text-gray-700 shadow-lg"
           onClick={() => setMapZoom(prev => Math.min(prev + 1, 18))}
           title="Zoom in"
+          aria-label="Zoom map in"
         >
           <ZoomIn className="size-5" />
         </Button>
@@ -587,6 +589,7 @@ export function EnhancedPropertyMap({
           className="bg-white hover:bg-gray-100 text-gray-700 shadow-lg"
           onClick={() => setMapZoom(prev => Math.max(prev - 1, 8))}
           title="Zoom out"
+          aria-label="Zoom map out"
         >
           <ZoomOut className="size-5" />
         </Button>
