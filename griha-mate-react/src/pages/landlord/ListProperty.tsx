@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent } from "@/components/ui/card"
 import { useState, useEffect } from "react"
-import { authAPI, propertiesAPI, imageAPI, subscriptionAPI } from "@/lib/api" // Added API imports
+import { authAPI, propertiesAPI, imageAPI } from "@/lib/api" // Added API imports
 import { toast } from "react-toastify" // Added toast
 import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'

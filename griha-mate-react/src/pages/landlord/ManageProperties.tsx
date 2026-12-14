@@ -4,8 +4,6 @@ import {
   Home, Plus, Edit, Trash2, Eye, EyeOff, MapPin,
   Bed, Bath, Square, Calendar, TrendingUp, AlertCircle, CheckCircle, MoreVertical
 } from "lucide-react"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"

@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { XCircle, ChevronRight, Home, RefreshCw } from "lucide-react"
+import { XCircle, Home, RefreshCw } from "lucide-react"
 
 export default function PaymentFailurePage() {
     const navigate = useNavigate()

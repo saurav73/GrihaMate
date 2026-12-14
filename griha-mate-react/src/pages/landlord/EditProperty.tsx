@@ -1,4 +1,4 @@
-import { MapPin, DollarSign, Camera, Video, CheckCircle2, AlertTriangle, Crown, Lock, ArrowLeft } from "lucide-react"
+import { MapPin, DollarSign, Camera, CheckCircle2, AlertTriangle, ArrowLeft } from "lucide-react"
 import { useNavigate, useParams, Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"

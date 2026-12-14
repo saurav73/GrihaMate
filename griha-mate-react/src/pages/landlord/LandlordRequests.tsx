@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react"
-import { LandlordLayout } from "@/components/landlord/LandlordLayout"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { propertyRequestAPI, type PropertyRequestDto } from "@/lib/api"
 import { toast } from "react-toastify"
-import { Check, X, MessageSquare, Calendar, User, Home, Phone, Mail, ArrowRight, ExternalLink, Loader2 } from "lucide-react"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { Check, X, MessageSquare, Calendar, User, Home, Phone, Mail, ArrowRight, Loader2 } from "lucide-react"
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 
 export default function LandlordRequestsPage() {

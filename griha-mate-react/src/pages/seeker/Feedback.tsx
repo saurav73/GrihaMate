@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { Star, Send, CheckCircle2, Info } from "lucide-react"
+import { Star, Send, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
