@@ -1052,7 +1052,7 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
                   setProcessingPayment(true)
                   try {
                     const result = await paymentAPI.initiateStripe(property.price, property.id)
-                    await paymentAPI.processStripe(result.transactionId, cardDetails)
+                    await paymentAPI.processStripe(result.transactionId, cardDetails, 'booking', property.id)
                     toast.success("Payment processed successfully!", {
                       position: "top-right",
                       autoClose: 5000,

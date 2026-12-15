@@ -16,11 +16,11 @@ import { propertyRequestAPI, type PropertyRequestDto } from "@/lib/api"
 
 export default function DashboardSeekerPage() {
   const [properties, setProperties] = useState<PropertyDto[]>([])
-  const [requests, setRequests] = useState<PropertyRequestDto[]>([])
+  const [, setRequests] = useState<PropertyRequestDto[]>([])
   const [loading, setLoading] = useState(true)
   const [user, setUser] = useState<any>(null)
   const [paymentModalOpen, setPaymentModalOpen] = useState(false)
-  const [selectedRequest, setSelectedRequest] = useState<PropertyRequestDto | null>(null)
+  const [selectedRequest] = useState<PropertyRequestDto | null>(null)
 
   const navigate = useNavigate()
 
@@ -95,11 +95,6 @@ export default function DashboardSeekerPage() {
     fetchProperties()
     fetchRequests()
   }, [navigate])
-
-  const handlePayClick = (request: PropertyRequestDto) => {
-    setSelectedRequest(request)
-    setPaymentModalOpen(true)
-  }
 
   const handlePaymentSuccess = () => {
     // In a real app, verify transaction
