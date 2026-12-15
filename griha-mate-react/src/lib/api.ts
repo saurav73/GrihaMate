@@ -47,6 +47,8 @@ export interface PropertyDto {
   verified: boolean;
   landlordId: number;
   landlordName: string;
+  landlordEmail?: string;
+  landlordPhone?: string;
   features?: string[];
   createdAt: string;
   updatedAt: string;
