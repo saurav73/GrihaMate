@@ -232,8 +232,8 @@ This React app was migrated from Next.js with the following changes:
 
 ## 🐛 Known Issues
 
-- **Lint currently fails**: `npm run lint` reports 198 problems (193 errors, 5 warnings; verified 2026-12-14, down from 230 on 2026-12-13 after removing 32 unused imports) — mostly `@typescript-eslint/no-explicit-any` (138) and unused-variable errors (40), the same pre-existing backlog behind the build failure below. Only 2 are auto-fixable.
-- **Build currently fails**: `npm run build` stops at `tsc -b` with 7 pre-existing TypeScript errors (verified 2026-12-14, down from 39 on 2026-12-06 as unused imports were removed) — 4 unused declarations (TS6133: `navigate` in `ForgotPassword.tsx`, `paymentStatus` in `PaymentSuccess.tsx`, `requests` and `handlePayClick` in `DashboardSeeker.tsx`), 2 references to a non-existent `landlordEmail` property on `PropertyDto` (TS2551, `AdminPropertyDetail.tsx`), and one wrong-arity call (TS2554) in `src/pages/property/PropertyDetail.tsx`. `npm run dev` still serves the app, since Vite does not type-check. The remaining `tsc` errors are left for a later pass.
+- **Lint currently fails**: `npm run lint` reports 193 problems (188 errors, 5 warnings; verified 2026-12-15, down from 198 on 2026-12-14) — mostly `@typescript-eslint/no-explicit-any` (138) and unused-variable errors (35). Only 2 are auto-fixable.
+- **Type-check passes**: `npx tsc -b` is clean as of 2026-12-15 (was 7 errors on 2026-12-14, 39 on 2026-12-06) after adding `landlordEmail`/`landlordPhone` to the frontend `PropertyDto`, removing the unused declarations, and fixing the `processStripe` call arity in `PropertyDetail.tsx`. The lint backlog above remains.
 
 If you encounter any other issues, please report them.
 

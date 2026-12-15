@@ -1,5 +1,12 @@
 # GrihaMate Changelog
 
+## 2026-12-15
+- types: frontend `PropertyDto` now declares `landlordEmail`/`landlordPhone` (optional), matching the backend DTO that sends both when a landlord exists — fixes the 2 TS2551 errors in `AdminPropertyDetail.tsx`
+- a11y: the five admin images with empty `alt=""` now carry meaningful text — user profile photos name the user (`Users`, `PremiumUsers`, `AdminUserDetail`, `PremiumUserDetail`) and the `Requests` property thumbnail uses the property title
+- fix: cleared the remaining `tsc` errors — `PropertyDetail`'s inline card payment now passes `'booking'` and `property.id` to `processStripe` (was 2 of 4 arguments, mirroring `PaymentModal`), and unused declarations were removed (`navigate` in `ForgotPassword`, the never-read `paymentStatus` decode in `PaymentSuccess`, `requests`/`handlePayClick`/`setSelectedRequest` in `DashboardSeeker`); `npx tsc -b` passes clean, `npm run lint` drops 198 to 193 problems (188 errors, 5 warnings)
+- Frontend README Known Issues updated to match (lint 193, type-check clean)
+- No repo-relevant work shipped since 2026-12-14 — only maintenance commits; no user-facing change
+
 ## 2026-12-14
 - lint: removed 32 unused imports — admin area (`Properties.tsx` 7, `AdminPropertyDetail.tsx` 3, `Dashboard.tsx` 2, `PremiumUserDetail.tsx` 1, admin `Sidebar.tsx` 2) and landlord/seeker/payment pages (`DashboardLandlord.tsx` 3, `EditProperty.tsx` 3, `LandlordRequests.tsx` 4, `ListProperty.tsx` 1, `ManageProperties.tsx` 2, `AvailabilitySubscriptions.tsx` 1, `DashboardSeeker.tsx` 1, `Feedback.tsx` 1, `PaymentFailure.tsx` 1); `npm run lint` drops from 230 problems (225 errors, 5 warnings) to 198 (193 errors, 5 warnings), with `no-unused-vars` down from 72 to 40 — the remaining backlog is mostly `no-explicit-any` (138)
 - a11y: pagination first/previous/next/last icon buttons now carry `aria-label`s (they only had `title`s), page-number buttons get `aria-label="Page N"` plus `aria-current="page"` on the active page; map zoom/locate icon buttons in `EnhancedPropertyMap.tsx` and the `+`/`−` zoom buttons in `PropertyMap.tsx` now carry `aria-label`s
