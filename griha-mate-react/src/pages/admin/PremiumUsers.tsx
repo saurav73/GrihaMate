@@ -96,7 +96,7 @@ function UserCard({ user, onOpenDetails, style }: any) {
                     <div className="relative shrink-0">
                         <div className="size-16 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center text-amber-700 font-black text-xl group-hover:scale-110 transition-transform duration-700 shadow-inner overflow-hidden border-2 border-white">
                             {user.profileImageUrl ? (
-                                <img src={user.profileImageUrl} alt="" className="size-full object-cover" />
+                                <img src={user.profileImageUrl} alt={`${user.fullName} profile photo`} className="size-full object-cover" />
                             ) : (
                                 user.fullName[0].toUpperCase()
                             )}

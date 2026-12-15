@@ -132,7 +132,7 @@ export default function AdminUsers() {
                         <div className="relative shrink-0">
                             <div className="size-14 rounded-xl bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center text-slate-700 font-black text-lg group-hover:rotate-6 transition-transform duration-700 shadow-inner overflow-hidden border-2 border-white">
                                 {user.profileImageUrl ? (
-                                    <img src={user.profileImageUrl} alt="" className="size-full object-cover" />
+                                    <img src={user.profileImageUrl} alt={`${user.fullName} profile photo`} className="size-full object-cover" />
                                 ) : (
                                     user.fullName[0].toUpperCase()
                                 )}

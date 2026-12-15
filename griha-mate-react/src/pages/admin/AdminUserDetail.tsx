@@ -144,7 +144,7 @@ export default function AdminUserDetailPage() {
                                 <div className="flex flex-col items-center">
                                     <div className="size-24 rounded-3xl bg-gradient-to-br from-slate-50 to-slate-100 shadow-xl mb-4 border-4 border-white overflow-hidden">
                                         {user.profileImageUrl ? (
-                                            <img src={user.profileImageUrl} alt="" className="size-full object-cover" />
+                                            <img src={user.profileImageUrl} alt={`${user.fullName} profile photo`} className="size-full object-cover" />
                                         ) : (
                                             <div className="size-full flex items-center justify-center text-4xl font-black text-slate-700">
                                                 {user.fullName[0].toUpperCase()}

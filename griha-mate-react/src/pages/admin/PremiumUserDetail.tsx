@@ -137,7 +137,7 @@ export default function PremiumUserDetailPage() {
                                     <div className="absolute -bottom-12 left-1/2 -translate-x-1/2">
                                         <div className="size-32 rounded-[32px] bg-white p-2 shadow-2xl shadow-amber-900/10 border-4 border-white">
                                             {user.profileImageUrl ? (
-                                                <img src={user.profileImageUrl} alt="" className="size-full rounded-3xl object-cover" />
+                                                <img src={user.profileImageUrl} alt={`${user.fullName} profile photo`} className="size-full rounded-3xl object-cover" />
                                             ) : (
                                                 <div className="size-full rounded-3xl bg-amber-50 flex items-center justify-center text-amber-600 text-4xl font-black">
                                                     {user.fullName[0].toUpperCase()}

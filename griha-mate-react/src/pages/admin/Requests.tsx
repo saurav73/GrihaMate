@@ -163,7 +163,7 @@ function PropertyInquiryCard({ inquiry, index }: { inquiry: PropertyRequestDto, 
                         <div className="flex items-center gap-4">
                             <div className="size-12 rounded-xl bg-blue-50 flex items-center justify-center text-[#2E5E99] border border-blue-100 overflow-hidden">
                                 {inquiry.propertyImage ? (
-                                    <img src={inquiry.propertyImage} alt="" className="w-full h-full object-cover" />
+                                    <img src={inquiry.propertyImage} alt={inquiry.propertyTitle} className="w-full h-full object-cover" />
                                 ) : (
                                     <Building2 className="size-6" />
                                 )}
