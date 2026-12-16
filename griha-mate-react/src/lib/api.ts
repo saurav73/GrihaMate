@@ -70,6 +70,66 @@ export interface RegisterRequest {
   propertyDocumentUrl?: string;
 }
 
+export interface PropertySearchParams {
+  city?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  propertyType?: string;
+  minBedrooms?: number;
+}
+
+/** Mirrors backend FeedbackDto (seekerName falls back to "Anonymous"). */
+export interface FeedbackDto {
+  id: number;
+  seekerName: string;
+  comment: string;
+  rating: number;
+  createdAt: string;
+}
+
+/** Mirrors backend AvailabilitySubscription entity (seeker is @JsonIgnore'd). */
+export interface AvailabilitySubscriptionDto {
+  id: number;
+  preferredCity: string;
+  preferredDistrict?: string;
+  active: boolean;
+  createdAt: string;
+}
+
+/** eSewa form fields from PaymentController; every value is a string, posted as hidden inputs. */
+export interface EsewaInitiateResponse {
+  [key: string]: string;
+  action: string;
+  amount: string;
+  total_amount: string;
+  transaction_uuid: string;
+  product_code: string;
+  signature: string;
+  signed_field_names: string;
+}
+
+export interface StripeInitiateResponse {
+  transactionId: string;
+  amount: number;
+  status: string;
+  paymentUrl: string;
+  message: string;
+}
+
+export interface PaymentStatusResponse {
+  status: string;
+  message: string;
+  data?: string;
+  transactionId?: string;
+}
+
+export interface CardDetails {
+  cardNumber: string;
+  expiryDate: string;
+  cvv: string;
+  cardholderName: string;
+}
+
 // Get auth token from localStorage
 const getToken = (): string | null => {
   if (typeof window !== 'undefined') {
@@ -225,7 +285,7 @@ export const propertiesAPI = {
     });
   },
 
-  search: async (params: any): Promise<PropertyDto[]> => {
+  search: async (params: PropertySearchParams): Promise<PropertyDto[]> => {
     const queryParams = new URLSearchParams();
     if (params.city) queryParams.append('city', params.city);
     if (params.minPrice) queryParams.append('minPrice', params.minPrice.toString());
@@ -250,14 +310,14 @@ export const propertiesAPI = {
 
 // Feedback API
 export const feedbackAPI = {
-  submit: async (comment: string, rating: number): Promise<any> => {
-    return apiRequest<any>('/feedbacks/submit', {
+  submit: async (comment: string, rating: number): Promise<FeedbackDto> => {
+    return apiRequest<FeedbackDto>('/feedbacks/submit', {
       method: 'POST',
       body: JSON.stringify({ comment, rating }),
     });
   },
-  getAll: async (): Promise<any[]> => {
-    return apiRequest<any[]>('/feedbacks');
+  getAll: async (): Promise<FeedbackDto[]> => {
+    return apiRequest<FeedbackDto[]>('/feedbacks');
   },
   delete: async (id: number): Promise<{ message: string }> => {
     return apiRequest<{ message: string }>(`/feedbacks/${id}`, {
@@ -271,14 +331,14 @@ export const feedbackAPI = {
 
 // Availability Subscription API
 export const availabilitySubscriptionAPI = {
-  subscribe: async (city: string, district: string): Promise<any> => {
-    return apiRequest<any>('/availability-subscriptions/subscribe', {
+  subscribe: async (city: string, district: string): Promise<AvailabilitySubscriptionDto> => {
+    return apiRequest<AvailabilitySubscriptionDto>('/availability-subscriptions/subscribe', {
       method: 'POST',
       body: JSON.stringify({ city, district }),
     });
   },
-  getMySubscriptions: async (): Promise<any[]> => {
-    return apiRequest<any[]>('/availability-subscriptions/my-subscriptions');
+  getMySubscriptions: async (): Promise<AvailabilitySubscriptionDto[]> => {
+    return apiRequest<AvailabilitySubscriptionDto[]>('/availability-subscriptions/my-subscriptions');
   },
   unsubscribe: async (id: number): Promise<{ message: string }> => {
     return apiRequest<{ message: string }>(`/availability-subscriptions/${id}`, {
@@ -299,28 +359,28 @@ export const contactAPI = {
 
 // Payment API
 export const paymentAPI = {
-  initiateEsewa: async (amount: number, requestId?: number, type: 'booking' | 'subscription' = 'booking'): Promise<any> => {
-    return apiRequest<any>('/payment/esewa', {
+  initiateEsewa: async (amount: number, requestId?: number, type: 'booking' | 'subscription' = 'booking'): Promise<EsewaInitiateResponse> => {
+    return apiRequest<EsewaInitiateResponse>('/payment/esewa', {
       method: 'POST',
       body: JSON.stringify({ amount, request_id: requestId, type }),
     });
   },
-  verifyEsewa: async (data: string, signature: string = ''): Promise<any> => {
+  verifyEsewa: async (data: string, signature: string = ''): Promise<PaymentStatusResponse> => {
     const url = signature 
       ? `/payment/verify?data=${encodeURIComponent(data)}&signature=${encodeURIComponent(signature)}`
       : `/payment/verify?data=${encodeURIComponent(data)}`
-    return apiRequest<any>(url, {
+    return apiRequest<PaymentStatusResponse>(url, {
       method: 'POST',
     });
   },
-  initiateStripe: async (amount: number, requestId?: number, type: 'booking' | 'subscription' = 'booking'): Promise<any> => {
-    return apiRequest<any>('/payment/stripe/initiate', {
+  initiateStripe: async (amount: number, requestId?: number, type: 'booking' | 'subscription' = 'booking'): Promise<StripeInitiateResponse> => {
+    return apiRequest<StripeInitiateResponse>('/payment/stripe/initiate', {
       method: 'POST',
       body: JSON.stringify({ amount, request_id: requestId, type }),
     });
   },
-  processStripe: async (transactionId: string, cardDetails: any, type: string, requestId: number): Promise<any> => {
-    return apiRequest<any>('/payment/stripe/process', {
+  processStripe: async (transactionId: string, cardDetails: CardDetails, type: string, requestId: number): Promise<PaymentStatusResponse> => {
+    return apiRequest<PaymentStatusResponse>('/payment/stripe/process', {
       method: 'POST',
       body: JSON.stringify({ transactionId, ...cardDetails, type, requestId }),
     });
@@ -557,13 +617,13 @@ export const imageAPI = {
         throw new Error('No URL returned from upload');
       }
       return { url: result.url };
-    } catch (error: any) {
+    } catch (error: unknown) {
       // Handle network errors
-      if (error.name === 'TypeError' && error.message.includes('fetch')) {
+      if (error instanceof TypeError && error.message.includes('fetch')) {
         throw new Error('Cannot connect to server. Please ensure the backend is running on http://localhost:8081');
       }
       // Re-throw with more context
-      throw new Error(error.message || 'Failed to upload image');
+      throw new Error(error instanceof Error ? error.message : 'Failed to upload image');
     }
   },
 
