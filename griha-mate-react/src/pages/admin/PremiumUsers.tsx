@@ -20,7 +20,7 @@ export default function PremiumUsersPage() {
             setLoading(true)
             const data = await adminAPI.getPremiumUsers()
             setUsers(data)
-        } catch (err: any) {
+        } catch {
             toast.error("Failed to load premium users")
         } finally {
             setLoading(false)

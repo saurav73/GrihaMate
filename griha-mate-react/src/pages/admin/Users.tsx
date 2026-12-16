@@ -21,7 +21,7 @@ export default function AdminUsers() {
         try {
             const data = await adminAPI.getAllUsers()
             setUsers(data)
-        } catch (err: any) {
+        } catch {
             toast.error("Failed to load users")
         }
     }

@@ -50,7 +50,7 @@ export default function AdminUserDetailPage() {
             setLoading(true)
             const userData = await adminAPI.getUserById(parseInt(id))
             setUser(userData)
-        } catch (err: any) {
+        } catch {
             toast.error("Failed to load user details")
             navigate("/admin/users")
         } finally {
@@ -70,7 +70,7 @@ export default function AdminUserDetailPage() {
             await adminAPI.verifyUser(user.id)
             toast.success("User verified successfully")
             await fetchUser()
-        } catch (err) {
+        } catch {
             toast.error("Failed to verify user")
         } finally {
             setVerifying(false)
@@ -85,7 +85,7 @@ export default function AdminUserDetailPage() {
             await adminAPI.rejectUser(user.id)
             toast.success("User rejected")
             await fetchUser()
-        } catch (err) {
+        } catch {
             toast.error("Failed to reject user")
         } finally {
             setRejecting(false)
@@ -100,7 +100,7 @@ export default function AdminUserDetailPage() {
             await adminAPI.resetUserVerificationStatus(user.id)
             toast.success("User verification status reset to pending")
             await fetchUser()
-        } catch (err) {
+        } catch {
             toast.error("Failed to reset verification status")
         } finally {
             setResetting(false)

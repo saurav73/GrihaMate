@@ -23,7 +23,7 @@ export default function AdminSettingsPage() {
             setLoading(true)
             const data = await feedbackAPI.getAll()
             setFeedbacks(data)
-        } catch (error: any) {
+        } catch {
             toast.error("Failed to load feedbacks")
         } finally {
             setLoading(false)
@@ -44,7 +44,7 @@ export default function AdminSettingsPage() {
             if (currentPage > totalPages && totalPages > 0) {
                 setCurrentPage(totalPages)
             }
-        } catch (error: any) {
+        } catch {
             toast.error("Failed to delete feedback")
         }
     }

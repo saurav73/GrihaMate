@@ -170,7 +170,7 @@ const apiRequest = async <T>(
       } else if (error.error) {
         errorMessage = error.error;
       }
-    } catch (e) {
+    } catch {
       // If JSON parsing fails, use status text
       errorMessage = response.statusText || `Request failed with status ${response.status}`;
     }
@@ -602,7 +602,7 @@ export const imageAPI = {
         try {
           const error = await response.json();
           errorMessage = error.message || errorMessage;
-        } catch (e) {
+        } catch {
           if (response.status === 0 || response.status === 404) {
             errorMessage = 'Backend server is not running. Please start the backend server.';
           } else {

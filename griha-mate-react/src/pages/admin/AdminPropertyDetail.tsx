@@ -56,7 +56,7 @@ export default function AdminPropertyDetailPage() {
                 return
             }
             setProperty(foundProperty)
-        } catch (err: any) {
+        } catch {
             toast.error("Failed to load property details")
             navigate("/admin/properties")
         } finally {
@@ -75,7 +75,7 @@ export default function AdminPropertyDetailPage() {
             await adminAPI.verifyProperty(property.id)
             toast.success("Property verified successfully")
             fetchProperty()
-        } catch (err) {
+        } catch {
             toast.error("Failed to verify property")
         }
     }
@@ -87,7 +87,7 @@ export default function AdminPropertyDetailPage() {
             await adminAPI.rejectProperty(property.id)
             toast.success("Property rejected")
             fetchProperty()
-        } catch (err) {
+        } catch {
             toast.error("Failed to reject property")
         }
     }

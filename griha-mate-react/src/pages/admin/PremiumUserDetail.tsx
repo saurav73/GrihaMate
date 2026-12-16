@@ -40,7 +40,7 @@ export default function PremiumUserDetailPage() {
             ])
             setUser(userData)
             setProperties(propData)
-        } catch (err: any) {
+        } catch {
             toast.error("Failed to load details")
             navigate("/admin/premium-users")
         } finally {
@@ -59,7 +59,7 @@ export default function PremiumUserDetailPage() {
             toast.success("Property verified successfully")
             // Update local state instead of refetching everything
             setProperties(prev => prev.map(p => p.id === propId ? { ...p, verified: true } : p))
-        } catch (err: any) {
+        } catch {
             toast.error("Failed to verify property")
         } finally {
             setActionLoading(null)
@@ -73,7 +73,7 @@ export default function PremiumUserDetailPage() {
             toast.info("Property listing rejected")
             // Update local state
             setProperties(prev => prev.map(p => p.id === propId ? { ...p, verified: false } : p))
-        } catch (err: any) {
+        } catch {
             toast.error("Failed to reject property")
         } finally {
             setActionLoading(null)
@@ -87,7 +87,7 @@ export default function PremiumUserDetailPage() {
             await adminAPI.downgradeSubscription(parseInt(id))
             toast.success("User downgraded to free subscription")
             navigate("/admin/premium-users")
-        } catch (err: any) {
+        } catch {
             toast.error("Failed to downgrade subscription")
         } finally {
             setDowngrading(false)

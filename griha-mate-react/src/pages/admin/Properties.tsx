@@ -37,7 +37,7 @@ export default function AdminProperties() {
             setIsLoading(true)
             const data = await adminAPI.getAllProperties()
             setProperties(data)
-        } catch (err) {
+        } catch {
             toast.error("Failed to load properties")
         } finally {
             setIsLoading(false)

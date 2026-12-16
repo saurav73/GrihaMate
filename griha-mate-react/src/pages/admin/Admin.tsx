@@ -52,7 +52,7 @@ export default function AdminPage() {
         navigate('/')
         return
       }
-    } catch (e) {
+    } catch {
       navigate('/login')
       return
     }
