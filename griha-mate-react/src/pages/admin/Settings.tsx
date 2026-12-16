@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { AdminLayout } from "@/components/admin/AdminLayout"
-import { feedbackAPI } from "@/lib/api"
+import { feedbackAPI, type FeedbackDto } from "@/lib/api"
 import { Card, CardContent } from "@/components/ui/card"
 import { Star, MessageSquare, User, Calendar, Loader2, Trash2 } from "lucide-react"
 import { toast } from "react-toastify"
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Pagination } from "@/components/Pagination"
 
 export default function AdminSettingsPage() {
-    const [feedbacks, setFeedbacks] = useState<any[]>([])
+    const [feedbacks, setFeedbacks] = useState<FeedbackDto[]>([])
     const [loading, setLoading] = useState(true)
     const [currentPage, setCurrentPage] = useState(1)
     const [pageSize, setPageSize] = useState(10)

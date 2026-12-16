@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { availabilitySubscriptionAPI } from "@/lib/api"
+import { availabilitySubscriptionAPI, type AvailabilitySubscriptionDto } from "@/lib/api"
 import { toast } from "react-toastify"
 import { motion, AnimatePresence } from "framer-motion"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 
 export default function AvailabilitySubscriptionsPage() {
-    const [subscriptions, setSubscriptions] = useState<any[]>([])
+    const [subscriptions, setSubscriptions] = useState<AvailabilitySubscriptionDto[]>([])
     const [loading, setLoading] = useState(true)
     const [submitting, setSubmitting] = useState(false)
     const [city, setCity] = useState("")
