@@ -1,5 +1,11 @@
 # GrihaMate Changelog
 
+## 2026-12-16
+- types: `src/lib/api.ts` no longer uses `any` (19 removed) — property search takes `PropertySearchParams`; feedback and availability-subscription clients return `FeedbackDto`/`AvailabilitySubscriptionDto` mirroring the backend DTO/entity; eSewa/Stripe initiate and payment-status responses and `CardDetails` are typed from `PaymentController`'s response maps; the image-upload catch narrows `unknown`. Admin Settings and AvailabilitySubscriptions list state now use those DTOs instead of `any[]`
+- lint: dropped 19 unused catch bindings (admin pages plus the two in `api.ts`) whose blocks only show a fixed toast/fallback; 10 were `catch (err: any)`, so those `no-explicit-any` errors clear too. `npm run lint` drops 193 to 143 problems (138 errors, 5 warnings), `no-explicit-any` 138 to 107 and `no-unused-vars` 35 to 16; `npx tsc -b` stays clean
+- Frontend README Known Issues updated to match (lint 143, type-check clean)
+- No repo-relevant work shipped since 2026-12-15 — only maintenance commits; no user-facing change
+
 ## 2026-12-15
 - types: frontend `PropertyDto` now declares `landlordEmail`/`landlordPhone` (optional), matching the backend DTO that sends both when a landlord exists — fixes the 2 TS2551 errors in `AdminPropertyDetail.tsx`
 - a11y: the five admin images with empty `alt=""` now carry meaningful text — user profile photos name the user (`Users`, `PremiumUsers`, `AdminUserDetail`, `PremiumUserDetail`) and the `Requests` property thumbnail uses the property title
