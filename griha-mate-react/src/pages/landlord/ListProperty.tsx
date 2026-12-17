@@ -26,6 +26,30 @@ export default function ListPropertyPage() {
   const [user, setUser] = useState<any>(null)
   const navigate = useNavigate()
 
+  // Form State
+  const [formData, setFormData] = useState({
+    propertyType: "Apartment",
+    bedrooms: "",
+    bathrooms: "",
+    area: "",
+    address: "",
+    city: "Kathmandu", // Default city
+    district: "Kathmandu",
+    province: "Bagmati",
+    description: "",
+    price: "",
+    availableFrom: "",
+    leaseTerm: "",
+    images: [] as File[],
+    imageUrls: [] as string[],
+    video: null as File | null,
+    videoUrl: "",
+    virtualTourUrl: "",
+    features: [] as string[],
+    latitude: 27.7172, // Default Kathmandu
+    longitude: 85.3240
+  })
+
   useEffect(() => {
     const checkLimit = async () => {
       try {
@@ -91,30 +115,6 @@ export default function ListPropertyPage() {
     setUserStatus('PREMIUM')
     toast.success("Welcome to Premium! Your account has been upgraded.")
   }
-
-  // Form State
-  const [formData, setFormData] = useState({
-    propertyType: "Apartment",
-    bedrooms: "",
-    bathrooms: "",
-    area: "",
-    address: "",
-    city: "Kathmandu", // Default city
-    district: "Kathmandu",
-    province: "Bagmati",
-    description: "",
-    price: "",
-    availableFrom: "",
-    leaseTerm: "",
-    images: [] as File[],
-    imageUrls: [] as string[],
-    video: null as File | null,
-    videoUrl: "",
-    virtualTourUrl: "",
-    features: [] as string[],
-    latitude: 27.7172, // Default Kathmandu
-    longitude: 85.3240
-  })
 
   // Location Picker Component
   function LocationMarker() {
