@@ -31,7 +31,7 @@ export default function ProfilePage() {
     try {
       const parsedUser = JSON.parse(userData)
       setUser(parsedUser)
-    } catch (e) {
+    } catch {
       toast.error("Invalid session. Please login again", {
         position: "top-right",
         autoClose: 3000,

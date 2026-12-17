@@ -70,7 +70,7 @@ const makeApiCall = async (prompt: string): Promise<string | null> => {
     const result = await model.generateContent(prompt)
     const response = await result.response
     return response.text().trim().replace(/['"]/g, '')
-  } catch (error: any) {
+  } catch {
     // Mark current key as failed
     const currentKey = validApiKeys[currentKeyIndex]
     failedKeys.add(currentKey)
@@ -82,7 +82,7 @@ const makeApiCall = async (prompt: string): Promise<string | null> => {
         const result = await model.generateContent(prompt)
         const response = await result.response
         return response.text().trim().replace(/['"]/g, '')
-      } catch (retryError) {
+      } catch {
         // Second key also failed
         return null
       }

@@ -45,7 +45,7 @@ export default function DashboardSeekerPage() {
         navigate('/dashboard/landlord')
         return
       }
-    } catch (e) {
+    } catch {
       toast.error("Invalid session. Please login again", {
         position: "top-right",
         autoClose: 3000,

@@ -70,7 +70,7 @@ function extractPrice(query: string): { minPrice?: string; maxPrice?: string } {
     const lowerQuery = query.toLowerCase()
 
     // Convert "k" to thousands
-    let processedQuery = lowerQuery
+    const processedQuery = lowerQuery
         .replace(/(\d+)k/g, (_, num) => String(parseInt(num) * 1000))
         .replace(/(\d+)\s*thousand/g, (_, num) => String(parseInt(num) * 1000))
 

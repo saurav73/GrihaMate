@@ -66,7 +66,7 @@ export default function ManagePropertiesPage() {
         navigate("/dashboard/seeker")
         return
       }
-    } catch (e) {
+    } catch {
       navigate("/login")
       return
     }

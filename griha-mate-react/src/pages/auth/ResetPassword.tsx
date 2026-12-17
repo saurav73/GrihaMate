@@ -35,7 +35,7 @@ export default function ResetPasswordPage() {
       try {
         const response = await authAPI.validateResetToken(token)
         setTokenValid(response.valid)
-      } catch (err: any) {
+      } catch {
         setTokenValid(false)
       } finally {
         setValidating(false)

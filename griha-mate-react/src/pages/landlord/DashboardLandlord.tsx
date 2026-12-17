@@ -35,7 +35,7 @@ export default function DashboardLandlordPage() {
         navigate('/dashboard/seeker')
         return
       }
-    } catch (e) {
+    } catch {
       navigate('/login')
       return
     }

@@ -118,7 +118,7 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
             const user = JSON.parse(userData)
             userIsOwner = user.role === 'LANDLORD' && user.id === data.landlordId
             setIsOwner(userIsOwner)
-          } catch (e) {
+          } catch {
             setIsOwner(false)
           }
         }

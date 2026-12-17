@@ -32,7 +32,7 @@ export function Navbar() {
         const parsedUser = JSON.parse(userData)
         setUser(parsedUser)
         setIsLoggedIn(true)
-      } catch (e) {
+      } catch {
         setIsLoggedIn(false)
       }
     } else {

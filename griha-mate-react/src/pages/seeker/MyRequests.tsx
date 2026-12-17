@@ -54,7 +54,7 @@ export default function MyRequestsPage() {
         navigate('/dashboard/landlord')
         return
       }
-    } catch (e) {
+    } catch {
       navigate('/login')
       return
     }

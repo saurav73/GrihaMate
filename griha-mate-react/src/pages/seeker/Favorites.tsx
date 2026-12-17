@@ -53,7 +53,7 @@ export default function FavoritesPage() {
           favoriteIds.includes(property.id)
         )
         setFavorites(favoriteProperties)
-      } catch (apiError) {
+      } catch {
         // Fallback to mock data
         console.log("API error, using mock data for favorites")
         const favoriteProperties = mockProperties.filter((property) =>

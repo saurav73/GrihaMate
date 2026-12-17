@@ -73,7 +73,7 @@ export default function EditPropertyPage() {
                     latitude: data.latitude || 27.7172,
                     longitude: data.longitude || 85.3240
                 })
-            } catch (err: any) {
+            } catch {
                 toast.error("Failed to load property details")
                 navigate("/dashboard/landlord/manage-properties")
             } finally {

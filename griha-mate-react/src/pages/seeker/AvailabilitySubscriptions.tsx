@@ -64,7 +64,7 @@ export default function AvailabilitySubscriptionsPage() {
             await availabilitySubscriptionAPI.unsubscribe(id)
             toast.success("Unsubscribed successfully")
             setSubscriptions(subscriptions.filter(s => s.id !== id))
-        } catch (error: any) {
+        } catch {
             toast.error("Failed to unsubscribe")
         }
     }
