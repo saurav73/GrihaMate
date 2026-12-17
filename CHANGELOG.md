@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-17
+- lint: dropped the remaining 14 unused catch bindings (navbar, humanLanguage, ResetPassword, landlord Dashboard/EditProperty/ManageProperties/Profile, PropertyDetail, seeker AvailabilitySubscriptions/Dashboard/Favorites/MyRequests, user Profile) whose blocks only show a fixed toast/fallback/redirect — 4 were `catch (x: any)`, clearing those `no-explicit-any` errors too — and made `processedQuery` (nlpParser) and `DefaultIcon` (RoomRequest) `const`, clearing both `prefer-const` errors. The only remaining `no-unused-vars` are the two `use-toast` `actionTypes` constants, used only as types
+- fix: `ListProperty`'s `formData` `useState` sat after the unverified-account early return, so a landlord whose profile loaded as unverified rendered fewer hooks than the loading render (`react-hooks/rules-of-hooks`); the state declaration now sits with the other hooks at the top
+- types: `Register` no longer uses `catch (err: any)` (9 removed) — a `getErrorMessage(err: unknown, fallback)` helper narrows with `instanceof Error` (what `api.ts` and `location.ts` throw) and keeps each existing fallback message; non-Error throws now show the fallback instead of `undefined`
+- `npm run lint` drops 143 to 113 problems (108 errors, 5 warnings), `no-explicit-any` 107 to 94, `no-unused-vars` 16 to 2, `prefer-const` and `rules-of-hooks` cleared, 0 auto-fixable left; `npx tsc -b` stays clean
+- Frontend README Known Issues updated to match (lint 113, type-check clean)
+- No repo-relevant work shipped since 2026-12-16 — only maintenance commits; no user-facing change
+
 ## 2026-12-16
 - types: `src/lib/api.ts` no longer uses `any` (19 removed) — property search takes `PropertySearchParams`; feedback and availability-subscription clients return `FeedbackDto`/`AvailabilitySubscriptionDto` mirroring the backend DTO/entity; eSewa/Stripe initiate and payment-status responses and `CardDetails` are typed from `PaymentController`'s response maps; the image-upload catch narrows `unknown`. Admin Settings and AvailabilitySubscriptions list state now use those DTOs instead of `any[]`
 - lint: dropped 19 unused catch bindings (admin pages plus the two in `api.ts`) whose blocks only show a fixed toast/fallback; 10 were `catch (err: any)`, so those `no-explicit-any` errors clear too. `npm run lint` drops 193 to 143 problems (138 errors, 5 warnings), `no-explicit-any` 138 to 107 and `no-unused-vars` 35 to 16; `npx tsc -b` stays clean
