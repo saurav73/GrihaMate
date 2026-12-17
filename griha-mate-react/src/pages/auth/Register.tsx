@@ -35,6 +35,10 @@ import { getCurrentLocationDetails } from "@/lib/location"
 
 type UserType = "seeker" | "landlord" | null
 
+/** Message from a caught value; api.ts and location.ts throw Error, anything else gets the fallback. */
+const getErrorMessage = (err: unknown, fallback: string): string =>
+  err instanceof Error && err.message ? err.message : fallback
+
 interface FormData {
   userType: UserType
   name: string
@@ -224,8 +228,8 @@ export default function RegisterPage() {
         position: "top-right",
         autoClose: 3000,
       })
-    } catch (err: any) {
-      toast.error(err.message || "Failed to send verification code", {
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to send verification code"), {
         position: "top-right",
         autoClose: 5000,
       })
@@ -257,8 +261,8 @@ export default function RegisterPage() {
           setCurrentStep(6)
         }, 1000)
       }
-    } catch (err: any) {
-      toast.error(err.message || "Invalid verification code", {
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Invalid verification code"), {
         position: "top-right",
         autoClose: 5000,
       })
@@ -277,8 +281,8 @@ export default function RegisterPage() {
         propertyAddress: locationData.address
       })
       toast.success("Location address auto-filled!")
-    } catch (err: any) {
-      toast.error(err.message || "Failed to get location")
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to get location"))
     } finally {
       setLocationLoading(false)
     }
@@ -334,8 +338,8 @@ export default function RegisterPage() {
             position: "top-right",
             autoClose: 2000,
           })
-        } catch (err: any) {
-          const errorMessage = err.message || "Failed to upload profile photo"
+        } catch (err) {
+          const errorMessage = getErrorMessage(err, "Failed to upload profile photo")
           toast.error(errorMessage, {
             position: "top-right",
             autoClose: 5000,
@@ -360,8 +364,8 @@ export default function RegisterPage() {
               position: "top-right",
               autoClose: 3000,
             })
-          } catch (err: any) {
-            toast.error("Failed to upload citizenship front document: " + err.message, {
+          } catch (err) {
+            toast.error("Failed to upload citizenship front document: " + getErrorMessage(err, "unknown error"), {
               position: "top-right",
               autoClose: 5000,
             })
@@ -376,8 +380,8 @@ export default function RegisterPage() {
               position: "top-right",
               autoClose: 3000,
             })
-          } catch (err: any) {
-            toast.error("Failed to upload citizenship back document: " + err.message, {
+          } catch (err) {
+            toast.error("Failed to upload citizenship back document: " + getErrorMessage(err, "unknown error"), {
               position: "top-right",
               autoClose: 5000,
             })
@@ -395,8 +399,8 @@ export default function RegisterPage() {
               position: "top-right",
               autoClose: 3000,
             })
-          } catch (err: any) {
-            toast.error("Failed to upload KYC document: " + err.message, {
+          } catch (err) {
+            toast.error("Failed to upload KYC document: " + getErrorMessage(err, "unknown error"), {
               position: "top-right",
               autoClose: 5000,
             })
@@ -411,8 +415,8 @@ export default function RegisterPage() {
               position: "top-right",
               autoClose: 3000,
             })
-          } catch (err: any) {
-            toast.error("Failed to upload property document: " + err.message, {
+          } catch (err) {
+            toast.error("Failed to upload property document: " + getErrorMessage(err, "unknown error"), {
               position: "top-right",
               autoClose: 5000,
             })
@@ -451,8 +455,8 @@ export default function RegisterPage() {
       setTimeout(() => {
         navigate("/login")
       }, 2000)
-    } catch (err: any) {
-      const errorMessage = err.message || "Registration failed. Please try again."
+    } catch (err) {
+      const errorMessage = getErrorMessage(err, "Registration failed. Please try again.")
 
       // Show specific error messages
       if (errorMessage.includes("Email already exists")) {
