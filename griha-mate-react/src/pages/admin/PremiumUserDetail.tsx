@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { AdminLayout } from "@/components/admin/AdminLayout"
 import { adminAPI } from "@/lib/api"
@@ -30,7 +30,7 @@ export default function PremiumUserDetailPage() {
     const [actionLoading, setActionLoading] = useState<number | null>(null)
     const [downgrading, setDowngrading] = useState(false)
 
-    const fetchData = async () => {
+    const fetchData = useCallback(async () => {
         if (!id) return
         try {
             setLoading(true)
@@ -46,11 +46,11 @@ export default function PremiumUserDetailPage() {
         } finally {
             setLoading(false)
         }
-    }
+    }, [id, navigate])
 
     useEffect(() => {
         fetchData()
-    }, [id, navigate])
+    }, [fetchData])
 
     const handleVerifyProperty = async (propId: number) => {
         try {

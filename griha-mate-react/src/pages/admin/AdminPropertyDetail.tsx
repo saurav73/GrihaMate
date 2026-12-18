@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { AdminLayout } from "@/components/admin/AdminLayout"
 import { adminAPI, type PropertyDto } from "@/lib/api"
@@ -44,7 +44,7 @@ export default function AdminPropertyDetailPage() {
     const [showVerifyDialog, setShowVerifyDialog] = useState(false)
     const [showRejectDialog, setShowRejectDialog] = useState(false)
 
-    const fetchProperty = async () => {
+    const fetchProperty = useCallback(async () => {
         if (!id) return
         try {
             setLoading(true)
@@ -62,11 +62,11 @@ export default function AdminPropertyDetailPage() {
         } finally {
             setLoading(false)
         }
-    }
+    }, [id, navigate])
 
     useEffect(() => {
         fetchProperty()
-    }, [id, navigate])
+    }, [fetchProperty])
 
     const handleVerify = async () => {
         setShowVerifyDialog(false)

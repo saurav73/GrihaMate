@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { AdminLayout } from "@/components/admin/AdminLayout"
 import { adminAPI } from "@/lib/api"
@@ -44,7 +44,7 @@ export default function AdminUserDetailPage() {
     const [showRejectDialog, setShowRejectDialog] = useState(false)
     const [showResetDialog, setShowResetDialog] = useState(false)
 
-    const fetchUser = async () => {
+    const fetchUser = useCallback(async () => {
         if (!id) return
         try {
             setLoading(true)
@@ -56,11 +56,11 @@ export default function AdminUserDetailPage() {
         } finally {
             setLoading(false)
         }
-    }
+    }, [id, navigate])
 
     useEffect(() => {
         fetchUser()
-    }, [id, navigate])
+    }, [fetchUser])
 
     const handleVerify = async () => {
         setShowVerifyDialog(false)
