@@ -244,7 +244,7 @@ export default function AdminProperties() {
                                 <span className="text-xs font-bold">{property.bathrooms}</span>
                             </div>
                         </div>
-                        <Button variant="ghost" className="size-8 rounded-full p-0 text-slate-400 group-hover:text-[#2E5E99] group-hover:bg-blue-50 transition-all">
+                        <Button variant="ghost" aria-label={`View ${property.title}`} className="size-8 rounded-full p-0 text-slate-400 group-hover:text-[#2E5E99] group-hover:bg-blue-50 transition-all">
                             <Eye className="size-4" />
                         </Button>
                     </div>

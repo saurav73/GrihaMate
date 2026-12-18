@@ -294,6 +294,7 @@ function InfoCard({ icon: Icon, label, value, description, highlight }: any) {
 }
 
 function PropertyCard({ property, onVerify, onReject, isProcessing }: any) {
+    const navigate = useNavigate()
     const isVerified = property.verified;
 
     return (
@@ -364,7 +365,7 @@ function PropertyCard({ property, onVerify, onReject, isProcessing }: any) {
                                 </Button>
                             )}
                         </div>
-                        <Button variant="ghost" className="size-10 rounded-xl p-0 text-slate-300 hover:text-amber-500 hover:bg-amber-50 flex items-center justify-center transition-all bg-slate-50/50">
+                        <Button variant="ghost" aria-label={`View ${property.title}`} onClick={() => navigate(`/admin/properties/${property.id}`)} className="size-10 rounded-xl p-0 text-slate-300 hover:text-amber-500 hover:bg-amber-50 flex items-center justify-center transition-all bg-slate-50/50">
                             <Eye className="size-5" />
                         </Button>
                     </div>

@@ -272,7 +272,7 @@ export default function AdminPropertyDetailPage() {
                                                 <div key={idx} className="relative aspect-square rounded-2xl overflow-hidden group cursor-pointer">
                                                     <img src={url} alt={`Property ${idx + 2}`} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                                                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                                        <a href={url} target="_blank" rel="noopener noreferrer" className="size-10 rounded-xl bg-white flex items-center justify-center text-primary hover:scale-110 transition-transform">
+                                                        <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open property image ${idx + 2} in a new tab`} className="size-10 rounded-xl bg-white flex items-center justify-center text-primary hover:scale-110 transition-transform">
                                                             <ExternalLink className="size-5" />
                                                         </a>
                                                     </div>

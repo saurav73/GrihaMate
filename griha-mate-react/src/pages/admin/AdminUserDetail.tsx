@@ -474,6 +474,7 @@ function DocumentCard({ title, url }: { title: string; url?: string }) {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`Open ${title} in a new tab`}
                         className="size-10 rounded-xl bg-white flex items-center justify-center text-[#2E5E99] hover:bg-[#2E5E99] hover:text-white transition-all duration-300"
                         onClick={(e) => e.stopPropagation()}
                     >
