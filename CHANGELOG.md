@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-18
+- hooks: the admin detail pages (`AdminPropertyDetail`, `AdminUserDetail`, `PremiumUserDetail`) recreated their fetch functions every render and omitted them from the `useEffect` dependency arrays; each fetcher is now wrapped in `useCallback([id, navigate])` and the effect depends on it — same fetch-on-id-change behavior, 3 `exhaustive-deps` warnings cleared (2 remain: `Explore`, `ai-search-dialog`)
+- types: `Login`, `AdminLogin`, `ForgotPassword` and `ResetPassword` no longer use `catch (err: any)` (4 removed) — the `getErrorMessage` helper `Register` defined locally now lives in `src/lib/errors.ts` (`instanceof Error` narrowing, caller fallback otherwise) and all five auth pages import it; non-Error throws now show the fallback instead of `undefined`. `src/lib/` grows to 10 modules
+- a11y: icon-only admin controls now carry `aria-label`s — the property-gallery and KYC-document external-link icons name the image/document, and the Eye buttons in the admin property lists name the property; the `PremiumUserDetail` Eye button also had no `onClick` at all and now navigates to `/admin/properties/:id`
+- `npm run lint` drops 113 to 106 problems (104 errors, 2 warnings), `no-explicit-any` 94 to 90, `exhaustive-deps` 5 to 2, 0 auto-fixable; `npx tsc -b` stays clean
+- Frontend README Known Issues and the `lib/` module count updated to match (lint 106, 10 modules)
+- No repo-relevant work shipped since 2026-12-17 — only maintenance commits; no user-facing change beyond the previously dead Eye button now working
+
 ## 2026-12-17
 - lint: dropped the remaining 14 unused catch bindings (navbar, humanLanguage, ResetPassword, landlord Dashboard/EditProperty/ManageProperties/Profile, PropertyDetail, seeker AvailabilitySubscriptions/Dashboard/Favorites/MyRequests, user Profile) whose blocks only show a fixed toast/fallback/redirect — 4 were `catch (x: any)`, clearing those `no-explicit-any` errors too — and made `processedQuery` (nlpParser) and `DefaultIcon` (RoomRequest) `const`, clearing both `prefer-const` errors. The only remaining `no-unused-vars` are the two `use-toast` `actionTypes` constants, used only as types
 - fix: `ListProperty`'s `formData` `useState` sat after the unverified-account early return, so a landlord whose profile loaded as unverified rendered fewer hooks than the loading render (`react-hooks/rules-of-hooks`); the state declaration now sits with the other hooks at the top

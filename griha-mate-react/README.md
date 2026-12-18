@@ -81,9 +81,10 @@ griha-mate-react/
 │   │   ├── payment/     # Payment result pages (2)
 │   │   ├── property/    # Property detail (1)
 │   │   └── user/        # User profile (1)
-│   ├── lib/             # Utility functions and API (9 modules)
+│   ├── lib/             # Utility functions and API (10 modules)
 │   │   ├── api.ts       # API client
 │   │   ├── config.ts    # Env config (VITE_API_URL, Gemini keys)
+│   │   ├── errors.ts    # getErrorMessage catch narrowing
 │   │   └── utils.ts     # Helper functions
 │   ├── hooks/           # Custom React hooks (use-mobile, use-toast, useIdleTimer)
 │   ├── App.tsx          # Main app component with routing
@@ -232,8 +233,8 @@ This React app was migrated from Next.js with the following changes:
 
 ## 🐛 Known Issues
 
-- **Lint currently fails**: `npm run lint` reports 113 problems (108 errors, 5 warnings; verified 2026-12-17, down from 143 on 2026-12-16) — mostly `@typescript-eslint/no-explicit-any` (94); unused-variable errors are down to 2 (the `use-toast` `actionTypes` constants, used only as types). None are auto-fixable.
-- **Type-check passes**: `npx tsc -b` is clean as of 2026-12-17 (was 7 errors on 2026-12-14, 39 on 2026-12-06) after adding `landlordEmail`/`landlordPhone` to the frontend `PropertyDto`, removing the unused declarations, and fixing the `processStripe` call arity in `PropertyDetail.tsx`. The lint backlog above remains.
+- **Lint currently fails**: `npm run lint` reports 106 problems (104 errors, 2 warnings; verified 2026-12-18, down from 113 on 2026-12-17) — mostly `@typescript-eslint/no-explicit-any` (90); unused-variable errors are down to 2 (the `use-toast` `actionTypes` constants, used only as types) and `exhaustive-deps` warnings to 2 (`Explore`, `ai-search-dialog`). None are auto-fixable.
+- **Type-check passes**: `npx tsc -b` is clean as of 2026-12-18 (was 7 errors on 2026-12-14, 39 on 2026-12-06) after adding `landlordEmail`/`landlordPhone` to the frontend `PropertyDto`, removing the unused declarations, and fixing the `processStripe` call arity in `PropertyDetail.tsx`. The lint backlog above remains.
 
 If you encounter any other issues, please report them.
 
