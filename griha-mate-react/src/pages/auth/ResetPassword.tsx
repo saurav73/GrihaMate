@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { authAPI } from "@/lib/api"
+import { getErrorMessage } from "@/lib/errors"
 import { useState, useEffect } from "react"
 import { toast } from "react-toastify"
 
@@ -86,8 +87,8 @@ export default function ResetPasswordPage() {
       setTimeout(() => {
         navigate('/login')
       }, 2000)
-    } catch (err: any) {
-      toast.error(err.message || "Failed to reset password. Please try again.", {
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to reset password. Please try again."), {
         position: "top-right",
         autoClose: 5000,
       })

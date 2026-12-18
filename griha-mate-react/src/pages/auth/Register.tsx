@@ -32,12 +32,9 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { toast } from "react-toastify"
 import { getCurrentLocationDetails } from "@/lib/location"
+import { getErrorMessage } from "@/lib/errors"
 
 type UserType = "seeker" | "landlord" | null
-
-/** Message from a caught value; api.ts and location.ts throw Error, anything else gets the fallback. */
-const getErrorMessage = (err: unknown, fallback: string): string =>
-  err instanceof Error && err.message ? err.message : fallback
 
 interface FormData {
   userType: UserType

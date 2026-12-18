@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { authAPI } from "@/lib/api"
+import { getErrorMessage } from "@/lib/errors"
 import { useState } from "react"
 import { toast } from "react-toastify"
 
@@ -26,8 +27,8 @@ export default function ForgotPasswordPage() {
         position: "top-right",
         autoClose: 5000,
       })
-    } catch (err: any) {
-      toast.error(err.message || "Failed to send reset email. Please try again.", {
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to send reset email. Please try again."), {
         position: "top-right",
         autoClose: 5000,
       })

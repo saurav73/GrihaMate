@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { authAPI } from "@/lib/api"
+import { getErrorMessage } from "@/lib/errors"
 import { sendLoginNotification } from "@/lib/emailService"
 import { generateSuccessMessage, generateErrorMessage } from "@/lib/humanLanguage"
 import { useState } from "react"
@@ -52,8 +53,8 @@ export default function LoginPage() {
       } else {
         navigate('/dashboard')
       }
-    } catch (err: any) {
-      const errorMessage = err.message || 'Login failed. Please check your credentials.'
+    } catch (err) {
+      const errorMessage = getErrorMessage(err, 'Login failed. Please check your credentials.')
 
       // Show specific error messages with human-like language
       if (errorMessage.includes('Invalid email or password') || errorMessage.includes('Bad credentials')) {
