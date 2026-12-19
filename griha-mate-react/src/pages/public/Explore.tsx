@@ -11,7 +11,7 @@ import { MapViewSplit } from "@/components/MapViewSplit"
 import { PropertyCard } from "@/components/PropertyCard"
 import { FilterSidebar } from "@/components/FilterSidebar"
 import { propertiesAPI } from "@/lib/api"
-import type { PropertyDto } from "@/lib/api"
+import type { PropertyDto, PropertySearchParams } from "@/lib/api"
 import { useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
@@ -99,12 +99,12 @@ export default function ExplorePage() {
       const activeQuery = customSearchQuery !== undefined ? customSearchQuery : searchQuery
 
       // Build API params
-      const apiParams: any = {}
+      const apiParams: PropertySearchParams = {}
       if (activeFilters.city) apiParams.city = activeFilters.city
       if (activeFilters.propertyType) apiParams.propertyType = activeFilters.propertyType
-      if (activeFilters.minPrice) apiParams.minPrice = activeFilters.minPrice
-      if (activeFilters.maxPrice) apiParams.maxPrice = activeFilters.maxPrice
-      if (activeFilters.minBedrooms) apiParams.minBedrooms = activeFilters.minBedrooms
+      if (activeFilters.minPrice) apiParams.minPrice = Number(activeFilters.minPrice)
+      if (activeFilters.maxPrice) apiParams.maxPrice = Number(activeFilters.maxPrice)
+      if (activeFilters.minBedrooms) apiParams.minBedrooms = Number(activeFilters.minBedrooms)
 
       // Call Search API
       const data = await propertiesAPI.search(apiParams)

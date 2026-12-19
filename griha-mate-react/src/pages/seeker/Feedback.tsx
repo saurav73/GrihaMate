@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { feedbackAPI } from "@/lib/api"
 import { toast } from "react-toastify"
+import { getErrorMessage } from "@/lib/errors"
 import { motion } from "framer-motion"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
@@ -30,7 +31,7 @@ export default function SeekerFeedbackPage() {
                 setAlreadySubmitted(true)
                 setSubmitted(true)
             }
-        } catch (error: any) {
+        } catch (error) {
             // If check fails, allow user to try submitting
             console.warn("Could not check feedback status:", error)
         } finally {
@@ -49,8 +50,8 @@ export default function SeekerFeedbackPage() {
             await feedbackAPI.submit(comment, rating)
             setSubmitted(true)
             toast.success("Thank you for your feedback!")
-        } catch (error: any) {
-            const errorMessage = error.message || "Failed to submit feedback"
+        } catch (error) {
+            const errorMessage = getErrorMessage(error, "Failed to submit feedback")
             if (errorMessage.includes("already submitted") || errorMessage.includes("already submitted feedback")) {
                 setAlreadySubmitted(true)
                 setSubmitted(true)

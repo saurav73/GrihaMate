@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge"
 import { MapPin, DollarSign, ArrowRight, ArrowLeft, CheckCircle2, Search, ClipboardCheck, Loader2, Bell, AlertCircle, XCircle } from "lucide-react"
 import { roomRequestAPI, type RoomRequestDto } from "@/lib/api"
 import { toast } from "react-toastify"
+import { getErrorMessage } from "@/lib/errors"
 import { motion, AnimatePresence } from "framer-motion"
 import { MapContainer, TileLayer, Marker, useMapEvents, useMap } from 'react-leaflet'
 import L from 'leaflet'
@@ -198,8 +199,8 @@ export default function RoomRequestPage() {
       await roomRequestAPI.create(formData)
       toast.success("Request submitted! We'll notify you when a match is found.")
       navigate("/dashboard/seeker")
-    } catch (err: any) {
-      const errorMessage = err.message || "Failed to submit request"
+    } catch (err) {
+      const errorMessage = getErrorMessage(err, "Failed to submit request")
       if (errorMessage.includes("already have an active")) {
         toast.error(errorMessage)
         // Refresh existing request check
@@ -302,8 +303,8 @@ export default function RoomRequestPage() {
                           })
                           setExistingRequest(null)
                           // Reset form to allow creating new request
-                        } catch (err: any) {
-                          toast.error(err.message || "Failed to cancel request", {
+                        } catch (err) {
+                          toast.error(getErrorMessage(err, "Failed to cancel request"), {
                             position: "top-right",
                             autoClose: 3000,
                           })

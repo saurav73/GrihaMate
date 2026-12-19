@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { availabilitySubscriptionAPI, type AvailabilitySubscriptionDto } from "@/lib/api"
 import { toast } from "react-toastify"
+import { getErrorMessage } from "@/lib/errors"
 import { motion, AnimatePresence } from "framer-motion"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
@@ -27,9 +28,9 @@ export default function AvailabilitySubscriptionsPage() {
             setLoading(true)
             const data = await availabilitySubscriptionAPI.getMySubscriptions()
             setSubscriptions(data || [])
-        } catch (error: any) {
+        } catch (error) {
             console.error("Error fetching subscriptions:", error) // Debug log
-            toast.error(error.message || "Failed to load your subscriptions")
+            toast.error(getErrorMessage(error, "Failed to load your subscriptions"))
         } finally {
             setLoading(false)
         }
@@ -51,9 +52,9 @@ export default function AvailabilitySubscriptionsPage() {
             setTimeout(() => {
                 fetchSubscriptions()
             }, 500)
-        } catch (error: any) {
+        } catch (error) {
             console.error("Error subscribing:", error) // Debug log
-            toast.error(error.message || "Failed to subscribe")
+            toast.error(getErrorMessage(error, "Failed to subscribe"))
         } finally {
             setSubmitting(false)
         }

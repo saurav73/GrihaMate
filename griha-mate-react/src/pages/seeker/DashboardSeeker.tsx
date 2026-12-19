@@ -11,6 +11,7 @@ import { Link } from "react-router-dom"
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { toast } from "react-toastify"
+import { getErrorMessage } from "@/lib/errors"
 import { PaymentModal } from "@/components/payment/PaymentModal"
 import { propertyRequestAPI, type PropertyRequestDto } from "@/lib/api"
 
@@ -61,9 +62,9 @@ export default function DashboardSeekerPage() {
         setUser(profile)
         // Update localStorage with fresh profile data
         localStorage.setItem('user', JSON.stringify(profile))
-      } catch (err: any) {
+      } catch (err) {
         // If profile fetch fails, continue with localStorage data
-        console.warn("Failed to fetch profile:", err.message)
+        console.warn("Failed to fetch profile:", getErrorMessage(err, "Unknown error"))
       }
     }
 
@@ -71,8 +72,8 @@ export default function DashboardSeekerPage() {
       try {
         const data = await propertiesAPI.getAll()
         setProperties(data.slice(0, 3)) // Show 3 properties
-      } catch (err: any) {
-        toast.error("Failed to load properties: " + (err.message || "Unknown error"), {
+      } catch (err) {
+        toast.error("Failed to load properties: " + getErrorMessage(err, "Unknown error"), {
           position: "top-right",
           autoClose: 5000,
         })

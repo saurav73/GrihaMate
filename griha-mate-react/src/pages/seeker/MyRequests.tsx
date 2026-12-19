@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { propertyRequestAPI, type PropertyRequestDto } from "@/lib/api"
 import { toast } from "react-toastify"
+import { getErrorMessage } from "@/lib/errors"
 import { PaymentModal } from "@/components/payment/PaymentModal"
 import { Calendar, Home, CheckCircle2, XCircle, Clock, DollarSign, ArrowLeft, Trash2 } from "lucide-react"
 import { useNavigate, Link } from "react-router-dom"
@@ -24,9 +25,9 @@ export default function MyRequestsPage() {
       setLoading(true)
       const data = await propertyRequestAPI.getMyRequests()
       setRequests(data)
-    } catch (err: any) {
+    } catch (err) {
       console.error("Failed to load requests", err)
-      toast.error("Failed to load requests: " + (err.message || "Unknown error"), {
+      toast.error("Failed to load requests: " + getErrorMessage(err, "Unknown error"), {
         position: "top-right",
         autoClose: 5000,
       })
@@ -229,8 +230,8 @@ export default function MyRequestsPage() {
                       })
                       // Refresh the list to ensure we have latest data
                       await fetchRequests()
-                    } catch (err: any) {
-                      toast.error(err.message || "Failed to delete rejected requests", {
+                    } catch (err) {
+                      toast.error(getErrorMessage(err, "Failed to delete rejected requests"), {
                         position: "top-right",
                         autoClose: 3000,
                       })
@@ -411,8 +412,8 @@ export default function MyRequestsPage() {
                                     })
                                     // Refresh the list to ensure we have latest data
                                     await fetchRequests()
-                                  } catch (err: any) {
-                                    toast.error(err.message || "Failed to delete request", {
+                                  } catch (err) {
+                                    toast.error(getErrorMessage(err, "Failed to delete request"), {
                                       position: "top-right",
                                       autoClose: 3000,
                                     })
