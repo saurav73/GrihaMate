@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-19
+- hooks: `ai-search-dialog` created its speech recognizer once, so the `onend` callback captured the first render's `onSearch` prop (the remaining `exhaustive-deps` warning there); the prop is now mirrored into a ref the callback reads, so voice search always calls the current handler without recreating the recognizer on every parent render — `exhaustive-deps` down to 1 (`Explore`'s initial-load effect)
+- types: the five seeker pages (`AvailabilitySubscriptions`, `DashboardSeeker`, `Feedback`, `MyRequests`, `RoomRequest`) no longer use `catch (err: any)` (11 removed) — they use the shared `getErrorMessage` helper, keeping each existing fallback; `Explore` builds its search query as `PropertySearchParams` instead of `any`, converting the string filter values to numbers as the API client expects
+- a11y: the `Explore` search input now carries an `aria-label` (it relied on its placeholder as its only name), and the Search Nearby toggle plus Grid/Map view switcher expose `aria-pressed`
+- `npm run lint` drops 106 to 93 problems (92 errors, 1 warning), `no-explicit-any` 90 to 78, `exhaustive-deps` 2 to 1, 0 auto-fixable; `npx tsc -b` stays clean
+- Frontend README Known Issues updated to match (lint 93)
+- No repo-relevant work shipped since 2026-12-18 — only maintenance commits; no user-facing change beyond the voice-search handler no longer being stale
+
 ## 2026-12-18
 - hooks: the admin detail pages (`AdminPropertyDetail`, `AdminUserDetail`, `PremiumUserDetail`) recreated their fetch functions every render and omitted them from the `useEffect` dependency arrays; each fetcher is now wrapped in `useCallback([id, navigate])` and the effect depends on it — same fetch-on-id-change behavior, 3 `exhaustive-deps` warnings cleared (2 remain: `Explore`, `ai-search-dialog`)
 - types: `Login`, `AdminLogin`, `ForgotPassword` and `ResetPassword` no longer use `catch (err: any)` (4 removed) — the `getErrorMessage` helper `Register` defined locally now lives in `src/lib/errors.ts` (`instanceof Error` narrowing, caller fallback otherwise) and all five auth pages import it; non-Error throws now show the fallback instead of `undefined`. `src/lib/` grows to 10 modules
