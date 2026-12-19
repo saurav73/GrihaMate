@@ -366,6 +366,7 @@ export default function ExplorePage() {
                 <div className="relative flex-[4] w-full min-w-0">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-gray-400" />
                   <Input
+                    aria-label="Search properties by location or title"
                     placeholder="Search by location, title..."
                     className="pl-12 h-12 bg-primary-lightest/50 border-primary-lightest rounded-full text-base shadow-none hover:bg-white hover:border-primary/30 focus:bg-white focus:border-primary transition-all w-full"
                     value={searchQuery}
@@ -383,6 +384,7 @@ export default function ExplorePage() {
                     variant={searchNearby ? "default" : "outline"}
                     size="sm"
                     onClick={handleSearchNearby}
+                    aria-pressed={searchNearby}
                     className={`h-11 rounded-full px-4 ${searchNearby ? 'bg-primary text-white' : 'border-primary-lightest hover:bg-primary-lightest/60 hover:text-primary-dark'}`}
                     title={searchNearby ? "Showing properties within 5km. Click to disable." : "Click to show properties within 5km of your location"}
                   >
@@ -413,6 +415,7 @@ export default function ExplorePage() {
                       size="sm"
                       variant="ghost"
                       className={`rounded-full h-8 px-4 text-xs font-semibold transition-all ${viewMode === 'grid' ? 'bg-white shadow-sm text-primary' : 'text-gray-500 hover:text-gray-900'}`}
+                      aria-pressed={viewMode === 'grid'}
                       onClick={() => setViewMode('grid')}
                     >
                       <Grid className="size-3.5 mr-2" /> Grid
@@ -421,6 +424,7 @@ export default function ExplorePage() {
                       size="sm"
                       variant="ghost"
                       className={`rounded-full h-8 px-4 text-xs font-semibold transition-all ${viewMode === 'split' ? 'bg-white shadow-sm text-primary' : 'text-gray-500 hover:text-gray-900'}`}
+                      aria-pressed={viewMode === 'split'}
                       onClick={() => setViewMode('split')}
                     >
                       <MapIcon className="size-3.5 mr-2" /> Map
