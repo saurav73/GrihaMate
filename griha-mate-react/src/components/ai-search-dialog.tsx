@@ -21,6 +21,14 @@ export function AISearchDialog({ onSearch }: VoiceSearchDialogProps) {
   const [speechFailed, setSpeechFailed] = React.useState(false)
   const recognitionRef = React.useRef<any>(null)
   const latestQueryRef = React.useRef<string>("")
+  // Latest onSearch for the recognition callbacks below: the recognizer is
+  // created once, so reading the prop directly would freeze the first
+  // render's callback (and adding it to the deps would recreate the
+  // recognizer on every parent render).
+  const onSearchRef = React.useRef(onSearch)
+  React.useEffect(() => {
+    onSearchRef.current = onSearch
+  }, [onSearch])
 
   // Check if browser supports Speech Recognition
   const isSpeechRecognitionSupported = React.useMemo(() => {
@@ -116,7 +124,7 @@ export function AISearchDialog({ onSearch }: VoiceSearchDialogProps) {
         const currentQuery = latestQueryRef.current
 
         if (currentQuery && currentQuery.trim()) {
-          onSearch?.(currentQuery.trim())
+          onSearchRef.current?.(currentQuery.trim())
           setIsOpen(false)
 
           // Check if it's a nearby search
