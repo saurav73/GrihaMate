@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-20
+- types: the five landlord pages (`DashboardLandlord`, `EditProperty`, `ListProperty`, `ManageProperties`, `Profile`) no longer use `catch (err: any)` (10 removed) — they use the shared `getErrorMessage` helper, keeping each existing fallback; `ListProperty`'s free-plan-limit check now tests the narrowed message, so a non-Error throw no longer crashes on `err.message.includes`
+- types: `Admin`, `PaymentModal` and `PaymentSuccess` no longer use `catch (err: any)` (7 removed) — same `getErrorMessage` narrowing where a message is shown, plain `catch (err)` where the block only logs
+- fix: `Explore`'s reset fetched with the pre-reset filters — `setTimeout(fetchProperties, 0)` kept the old closure, so clearing filters refetched the old search; `fetchProperties` now takes filters/query explicitly as a stable `useCallback`, reset fetches the cleared values directly, and the initial-load effect lists its real deps (the last `exhaustive-deps` warning) without refetching on every keystroke; the mock fallback moved to module scope
+- `npm run lint` drops 93 to 75 problems (75 errors, 0 warnings), `no-explicit-any` 78 to 61, `exhaustive-deps` 1 to 0, 0 auto-fixable; `npx tsc -b` stays clean
+- Frontend README Known Issues updated to match (lint 75)
+- No repo-relevant work shipped since 2026-12-19 — only maintenance commits; no user-facing change beyond Explore reset now actually clearing the search
+
 ## 2026-12-19
 - hooks: `ai-search-dialog` created its speech recognizer once, so the `onend` callback captured the first render's `onSearch` prop (the remaining `exhaustive-deps` warning there); the prop is now mirrored into a ref the callback reads, so voice search always calls the current handler without recreating the recognizer on every parent render — `exhaustive-deps` down to 1 (`Explore`'s initial-load effect)
 - types: the five seeker pages (`AvailabilitySubscriptions`, `DashboardSeeker`, `Feedback`, `MyRequests`, `RoomRequest`) no longer use `catch (err: any)` (11 removed) — they use the shared `getErrorMessage` helper, keeping each existing fallback; `Explore` builds its search query as `PropertySearchParams` instead of `any`, converting the string filter values to numbers as the API client expects

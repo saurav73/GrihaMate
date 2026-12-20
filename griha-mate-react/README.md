@@ -233,8 +233,8 @@ This React app was migrated from Next.js with the following changes:
 
 ## 🐛 Known Issues
 
-- **Lint currently fails**: `npm run lint` reports 93 problems (92 errors, 1 warning; verified 2026-12-19, down from 106 on 2026-12-18) — mostly `@typescript-eslint/no-explicit-any` (78); unused-variable errors are down to 2 (the `use-toast` `actionTypes` constants, used only as types) and `exhaustive-deps` warnings to 1 (`Explore`'s initial-load effect). None are auto-fixable.
-- **Type-check passes**: `npx tsc -b` is clean as of 2026-12-19 (was 7 errors on 2026-12-14, 39 on 2026-12-06) after adding `landlordEmail`/`landlordPhone` to the frontend `PropertyDto`, removing the unused declarations, and fixing the `processStripe` call arity in `PropertyDetail.tsx`. The lint backlog above remains.
+- **Lint currently fails**: `npm run lint` reports 75 problems (75 errors, 0 warnings; verified 2026-12-20, down from 93 on 2026-12-19) — mostly `@typescript-eslint/no-explicit-any` (61); unused-variable errors are down to 2 (the `use-toast` `actionTypes` constants, used only as types) and `exhaustive-deps` warnings are cleared. None are auto-fixable.
+- **Type-check passes**: `npx tsc -b` is clean as of 2026-12-20 (was 7 errors on 2026-12-14, 39 on 2026-12-06) after adding `landlordEmail`/`landlordPhone` to the frontend `PropertyDto`, removing the unused declarations, and fixing the `processStripe` call arity in `PropertyDetail.tsx`. The lint backlog above remains.
 
 If you encounter any other issues, please report them.
 
