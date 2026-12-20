@@ -12,7 +12,7 @@ import { PropertyCard } from "@/components/PropertyCard"
 import { FilterSidebar } from "@/components/FilterSidebar"
 import { propertiesAPI } from "@/lib/api"
 import type { PropertyDto, PropertySearchParams } from "@/lib/api"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Card } from "@/components/ui/card"
@@ -47,6 +47,33 @@ function PropertyCardSkeleton({ variant }: { variant: 'grid' | 'list' }) {
   )
 }
 
+/** Fallback shown when the property API is unreachable. */
+const fallbackProperties: PropertyDto[] = [
+  {
+    id: 1,
+    title: "Luxury Apartment in Thamel",
+    description: "Beautiful apartment",
+    address: "Thamel Marg",
+    city: "Kathmandu",
+    district: "Kathmandu",
+    province: "Bagmati",
+    price: 45000,
+    bedrooms: 2,
+    bathrooms: 1,
+    area: 1200,
+    propertyType: "APARTMENT",
+    status: "AVAILABLE",
+    imageUrls: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80"],
+    verified: true,
+    landlordId: 1,
+    landlordName: "Test",
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    features: ["WiFi", "Parking"]
+  },
+  // ... more mock data if needed for fallback
+];
+
 export default function ExplorePage() {
   const [properties, setProperties] = useState<PropertyDto[]>([])
   const [loading, setLoading] = useState(true)
@@ -54,49 +81,24 @@ export default function ExplorePage() {
   const [searchParams] = useSearchParams()
   const [showMobileFilters, setShowMobileFilters] = useState(false)
 
-  // Filter State
-  const [filters, setFilters] = useState({
+  // Filter State (initial values come from the URL once, on first render)
+  const [initialFilters] = useState(() => ({
     city: searchParams.get('city') || "",
     propertyType: searchParams.get('type') || "",
     minPrice: searchParams.get('minPrice') || "",
     maxPrice: searchParams.get('maxPrice') || "",
     minBedrooms: searchParams.get('minBedrooms') || ""
-  })
+  }))
+  const [filters, setFilters] = useState(initialFilters)
 
-  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || "")
+  const [initialSearchQuery] = useState(() => searchParams.get('q') || "")
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery)
 
-  const mockProperties: PropertyDto[] = [
-    {
-      id: 1,
-      title: "Luxury Apartment in Thamel",
-      description: "Beautiful apartment",
-      address: "Thamel Marg",
-      city: "Kathmandu",
-      district: "Kathmandu",
-      province: "Bagmati",
-      price: 45000,
-      bedrooms: 2,
-      bathrooms: 1,
-      area: 1200,
-      propertyType: "APARTMENT",
-      status: "AVAILABLE",
-      imageUrls: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80"],
-      verified: true,
-      landlordId: 1,
-      landlordName: "Test",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      features: ["WiFi", "Parking"]
-    },
-    // ... more mock data if needed for fallback
-  ];
-
-  const fetchProperties = async (customFilters?: typeof filters, customSearchQuery?: string) => {
+  // Callers pass the filters/query to search with explicitly, so this
+  // callback never reads stale state and stays stable across renders.
+  const fetchProperties = useCallback(async (activeFilters: typeof filters, activeQuery: string) => {
     setLoading(true)
     try {
-      // Use custom filters if provided, otherwise use state filters
-      const activeFilters = customFilters || filters
-      const activeQuery = customSearchQuery !== undefined ? customSearchQuery : searchQuery
 
       // Build API params
       const apiParams: PropertySearchParams = {}
@@ -126,21 +128,21 @@ export default function ExplorePage() {
     } catch (error) {
       console.error("Failed to fetch properties:", error)
       // Fallback to mock data on error (optional)
-      setProperties(mockProperties)
+      setProperties(fallbackProperties)
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
   useEffect(() => {
-    fetchProperties()
-  }, []) // Initial load
+    fetchProperties(initialFilters, initialSearchQuery)
+  }, [fetchProperties, initialFilters, initialSearchQuery]) // Initial load
 
   const handleApplyFilters = () => {
     // Disable location-based filtering when applying filters manually
     // User is searching by city/filters, not by location
     setSearchNearby(false)
-    fetchProperties()
+    fetchProperties(filters, searchQuery)
     setShowMobileFilters(false)
   }
 
@@ -151,7 +153,7 @@ export default function ExplorePage() {
       // Wait a bit for location to be set, then enable searchNearby
       setTimeout(() => {
         setSearchNearby(true)
-        fetchProperties()
+        fetchProperties(filters, searchQuery)
       }, 1000)
     } else {
       // Toggle searchNearby mode
@@ -168,20 +170,23 @@ export default function ExplorePage() {
           autoClose: 2000,
         })
       }
-      fetchProperties()
+      fetchProperties(filters, searchQuery)
     }
   }
 
   const handleResetFilters = () => {
-    setFilters({
+    const clearedFilters = {
       city: "",
       propertyType: "",
       minPrice: "",
       maxPrice: "",
       minBedrooms: ""
-    })
+    }
+    setFilters(clearedFilters)
     setSearchQuery("")
-    setTimeout(fetchProperties, 0) // Fetch after state update cycle
+    // Fetch with the cleared values directly: reading state here (even in
+    // a setTimeout) would still see the pre-reset filters/query.
+    fetchProperties(clearedFilters, "")
   }
 
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null)
@@ -371,7 +376,7 @@ export default function ExplorePage() {
                     className="pl-12 h-12 bg-primary-lightest/50 border-primary-lightest rounded-full text-base shadow-none hover:bg-white hover:border-primary/30 focus:bg-white focus:border-primary transition-all w-full"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && fetchProperties()}
+                    onKeyDown={(e) => e.key === 'Enter' && fetchProperties(filters, searchQuery)}
                   />
                 </div>
 
