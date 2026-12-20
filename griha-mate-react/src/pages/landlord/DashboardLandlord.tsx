@@ -10,6 +10,7 @@ import { Home, Wallet, Clock, Plus, Crown, MessageSquare, Eye } from "lucide-rea
 import { Link } from "react-router-dom"
 import { PaymentModal } from "@/components/payment/PaymentModal"
 import { cn } from "@/lib/utils"
+import { getErrorMessage } from "@/lib/errors"
 
 export default function DashboardLandlordPage() {
   const [properties, setProperties] = useState<PropertyDto[]>([])
@@ -50,7 +51,7 @@ export default function DashboardLandlordPage() {
         setUser(profile)
         setProperties(props)
         setRequests(reqs)
-      } catch (err: any) {
+      } catch (err) {
         console.error("Failed to load dashboard data", err)
       } finally {
         setLoading(false)
@@ -258,8 +259,8 @@ export default function DashboardLandlordPage() {
             localStorage.setItem('user', JSON.stringify(updatedUser))
             toast.success("Upgraded to Premium successfully!")
             setPaymentModalOpen(false)
-          } catch (error: any) {
-            toast.error(error.message || "Failed to upgrade")
+          } catch (error) {
+            toast.error(getErrorMessage(error, "Failed to upgrade"))
           }
         }}
         type="subscription"

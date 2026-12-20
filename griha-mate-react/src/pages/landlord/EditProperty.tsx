@@ -12,6 +12,7 @@ import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { getCurrentLocationDetails } from "@/lib/location"
+import { getErrorMessage } from "@/lib/errors"
 
 export default function EditPropertyPage() {
     const { id } = useParams()
@@ -136,8 +137,8 @@ export default function EditPropertyPage() {
                 mapInstance.flyTo([location.latitude, location.longitude], 15)
             }
             toast.success("Location and address detected!")
-        } catch (error: any) {
-            toast.error(error.message || "Could not detect location. Please pin it manually.")
+        } catch (error) {
+            toast.error(getErrorMessage(error, "Could not detect location. Please pin it manually."))
         }
     }
 
@@ -207,8 +208,8 @@ export default function EditPropertyPage() {
             toast.success("Property updated successfully!")
             navigate("/dashboard/landlord/manage-properties")
 
-        } catch (err: any) {
-            toast.error(err.message || "Failed to update property")
+        } catch (err) {
+            toast.error(getErrorMessage(err, "Failed to update property"))
         } finally {
             setLoading(false)
         }

@@ -12,6 +12,7 @@ import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { getCurrentLocationDetails } from "@/lib/location" // Added location utility
+import { getErrorMessage } from "@/lib/errors"
 import { PaymentModal } from "@/components/payment/PaymentModal"
 
 export default function ListPropertyPage() {
@@ -169,9 +170,9 @@ export default function ListPropertyPage() {
         mapInstance.flyTo([location.latitude, location.longitude], 15)
       }
       toast.success("Location and address detected!")
-    } catch (error: any) {
-      console.warn("Location detection failed:", error.message)
-      toast.error(error.message || "Could not detect location. Please pin it manually.")
+    } catch (error) {
+      console.warn("Location detection failed:", getErrorMessage(error, "Unknown error"))
+      toast.error(getErrorMessage(error, "Could not detect location. Please pin it manually."))
     }
   }
 
@@ -256,9 +257,9 @@ export default function ListPropertyPage() {
       toast.success("Property submitted for verification!")
       navigate("/dashboard/landlord")
 
-    } catch (err: any) {
+    } catch (err) {
       console.error(err)
-      if (err.message.includes("Free plan limit reached")) {
+      if (getErrorMessage(err, "").includes("Free plan limit reached")) {
         toast.error(
           <div className="flex flex-col gap-1">
             <span className="font-bold">Limit Reached!</span>
@@ -267,7 +268,7 @@ export default function ListPropertyPage() {
           { autoClose: 8000 }
         )
       } else {
-        toast.error(err.message || "Failed to list property")
+        toast.error(getErrorMessage(err, "Failed to list property"))
       }
     } finally {
       setLoading(false)

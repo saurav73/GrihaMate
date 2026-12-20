@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { propertiesAPI } from "@/lib/api"
 import type { PropertyDto } from "@/lib/api"
+import { getErrorMessage } from "@/lib/errors"
 import { toast } from "react-toastify"
 
 export default function ManagePropertiesPage() {
@@ -88,8 +89,8 @@ export default function ManagePropertiesPage() {
       const data = await propertiesAPI.getMyProperties()
       setProperties(data)
       setFilteredProperties(data)
-    } catch (err: any) {
-      toast.error("Failed to load properties: " + (err.message || "Unknown error"), {
+    } catch (err) {
+      toast.error("Failed to load properties: " + getErrorMessage(err, "Unknown error"), {
         position: "top-center",
       })
     } finally {
@@ -117,8 +118,8 @@ export default function ManagePropertiesPage() {
       })
       setDeleteDialogOpen(false)
       setPropertyToDelete(null)
-    } catch (err: any) {
-      toast.error("Failed to delete property: " + (err.message || "Unknown error"), {
+    } catch (err) {
+      toast.error("Failed to delete property: " + getErrorMessage(err, "Unknown error"), {
         position: "top-center",
       })
     } finally {
@@ -158,8 +159,8 @@ export default function ManagePropertiesPage() {
           autoClose: 2000,
         }
       )
-    } catch (err: any) {
-      toast.error(err.message || "Failed to update status", {
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to update status"), {
         position: "top-center",
         autoClose: 5000,
       })
