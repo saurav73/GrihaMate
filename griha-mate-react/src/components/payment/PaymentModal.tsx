@@ -57,7 +57,7 @@ export function PaymentModal({ isOpen, onClose, amount, propertyId, requestId, p
 
             onClose()
             toast.info("Redirecting to eSewa...")
-        } catch (err: any) {
+        } catch (err) {
             console.error("eSewa Error", err)
             toast.error("Failed to initiate eSewa payment")
         } finally {
@@ -80,7 +80,7 @@ export function PaymentModal({ isOpen, onClose, amount, propertyId, requestId, p
             } else {
                 toast.error("Payment failed: " + data.message)
             }
-        } catch (err: any) {
+        } catch (err) {
             console.error("Stripe Error", err)
             toast.error("Payment failed. Please try again.")
         } finally {

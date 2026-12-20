@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CheckCircle2, XCircle, Clock, Users, MapPin, Home as HomeIcon } from "lucide-react"
 import { toast } from "react-toastify"
 import { adminAPI, roomRequestAPI, type RoomRequestDto } from "@/lib/api"
+import { getErrorMessage } from "@/lib/errors"
 
 interface User {
   id: number
@@ -61,8 +62,8 @@ export default function AdminPage() {
       try {
         const data = await adminAPI.getAllUsers()
         setUsers(data)
-      } catch (err: any) {
-        toast.error("Failed to load users: " + (err.message || "Unknown error"), {
+      } catch (err) {
+        toast.error("Failed to load users: " + getErrorMessage(err, "Unknown error"), {
           position: "top-right",
           autoClose: 5000,
         })
@@ -75,7 +76,7 @@ export default function AdminPage() {
       try {
         const data = await roomRequestAPI.getAll()
         setRoomRequests(data)
-      } catch (err: any) {
+      } catch (err) {
         console.error("Failed to load room requests:", err)
       }
     }
@@ -94,8 +95,8 @@ export default function AdminPage() {
       // Refresh users list
       const data = await adminAPI.getAllUsers()
       setUsers(data)
-    } catch (err: any) {
-      toast.error(err.message || "Failed to verify user", {
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to verify user"), {
         position: "top-right",
         autoClose: 5000,
       })
@@ -112,8 +113,8 @@ export default function AdminPage() {
       // Refresh users list
       const data = await adminAPI.getAllUsers()
       setUsers(data)
-    } catch (err: any) {
-      toast.error(err.message || "Failed to reject user", {
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to reject user"), {
         position: "top-right",
         autoClose: 5000,
       })

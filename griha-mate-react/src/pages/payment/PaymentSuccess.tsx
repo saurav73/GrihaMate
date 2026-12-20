@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react"
 import { useSearchParams, useNavigate } from "react-router-dom"
 import { paymentAPI } from "@/lib/api"
+import { getErrorMessage } from "@/lib/errors"
 import { Button } from "@/components/ui/button"
 import { CheckCircle2, ChevronRight, Home } from "lucide-react"
 import { toast } from "react-toastify"
@@ -30,9 +31,9 @@ export default function PaymentSuccessPage() {
                 await paymentAPI.verifyEsewa(data, signature || '')
                 toast.success("Payment confirmed successfully!")
                 setStatus('success')
-            } catch (err: any) {
+            } catch (err) {
                 console.error("Verification failed", err)
-                toast.error(err.message || "Payment verification failed")
+                toast.error(getErrorMessage(err, "Payment verification failed"))
                 setStatus('error')
             } finally {
                 setVerifying(false)
