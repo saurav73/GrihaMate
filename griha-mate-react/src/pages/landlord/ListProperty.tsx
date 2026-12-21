@@ -5,8 +5,9 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent } from "@/components/ui/card"
-import { useState, useEffect } from "react"
+import { useState, useEffect, type ChangeEvent } from "react"
 import { authAPI, propertiesAPI, imageAPI } from "@/lib/api" // Added API imports
+import type { PropertyDto } from "@/lib/api"
 import { toast } from "react-toastify" // Added toast
 import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
@@ -183,7 +184,7 @@ export default function ListPropertyPage() {
     "Hot Water", "Balcony", "Garden"
   ]
 
-  const handleChange = (e: any) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target
     setFormData(prev => ({ ...prev, [id]: value }))
   }
@@ -199,16 +200,17 @@ export default function ListPropertyPage() {
     })
   }
 
-  const handleImageUpload = (e: any) => {
+  const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
-      const newFiles = Array.from(e.target.files) as File[]
+      const newFiles = Array.from(e.target.files)
       setFormData(prev => ({ ...prev, images: [...prev.images, ...newFiles] }))
     }
   }
 
-  const handleVideoUpload = (e: any) => {
-    if (e.target.files && e.target.files[0]) {
-      setFormData(prev => ({ ...prev, video: e.target.files[0] }))
+  const handleVideoUpload = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      setFormData(prev => ({ ...prev, video: file }))
     }
   }
 
@@ -231,7 +233,7 @@ export default function ListPropertyPage() {
       }
 
       // 3. Prepare Property DTO
-      const propertyData: any = { // Using any to bypass partial type strictness for now
+      const propertyData: Partial<PropertyDto> = {
         title: `${formData.bedrooms} BHK ${formData.propertyType} in ${formData.address}`,
         description: formData.description,
         address: formData.address,
@@ -242,7 +244,7 @@ export default function ListPropertyPage() {
         bedrooms: parseInt(formData.bedrooms),
         bathrooms: parseInt(formData.bathrooms),
         area: parseFloat(formData.area),
-        propertyType: formData.propertyType.toUpperCase(),
+        propertyType: formData.propertyType.toUpperCase() as PropertyDto['propertyType'],
         status: "AVAILABLE",
         imageUrls: uploadedUrls,
         virtualTourUrl: uploadedVideoUrl,
