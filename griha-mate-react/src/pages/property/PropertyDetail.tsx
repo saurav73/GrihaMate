@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer"
 import { propertiesAPI, paymentAPI, propertyRequestAPI } from "@/lib/api"
 import type { PropertyDto } from "@/lib/api"
 import { generateSuccessMessage } from "@/lib/humanLanguage"
+import { getErrorMessage } from "@/lib/errors"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -130,10 +131,10 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
             if (request) {
               setRequestStatus(request.status)
             }
-          } catch (err: any) {
+          } catch (err) {
             // Silently handle error - user may not have a request yet
             // This prevents error notifications for expected scenarios
-            if (!err.message?.includes("Query did not return")) {
+            if (!getErrorMessage(err, "").includes("Query did not return")) {
               console.error("Failed to check request status", err)
             }
           }
@@ -143,8 +144,8 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
         const savedFavorites = localStorage.getItem("favorites")
         const favoriteIds: number[] = savedFavorites ? JSON.parse(savedFavorites) : []
         setIsFavorite(favoriteIds.includes(data.id))
-      } catch (err: any) {
-        toast.error(err.message || "Failed to load property", {
+      } catch (err) {
+        toast.error(getErrorMessage(err, "Failed to load property"), {
           position: "top-right",
           autoClose: 5000,
         })
@@ -231,8 +232,8 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
       })
       setRequestStatus('PENDING')
       setIsRequestModalOpen(false)
-    } catch (err: any) {
-      toast.error(err.message || "Failed to send request", {
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to send request"), {
         position: "top-right",
         autoClose: 5000,
       })
@@ -273,8 +274,8 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
           autoClose: 2000,
         })
       }
-    } catch (err: any) {
-      toast.error(err.message || "Failed to initiate payment", {
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to initiate payment"), {
         position: "top-right",
         autoClose: 5000,
       })
@@ -1059,8 +1060,8 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
                     })
                     setShowPayment(false)
                     setCardDetails({ cardNumber: '', expiryDate: '', cvv: '', cardholderName: '' })
-                  } catch (err: any) {
-                    toast.error(err.message || "Payment failed", {
+                  } catch (err) {
+                    toast.error(getErrorMessage(err, "Payment failed"), {
                       position: "top-right",
                       autoClose: 5000,
                     })

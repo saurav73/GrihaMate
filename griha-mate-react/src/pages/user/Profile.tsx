@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { authAPI } from "@/lib/api"
+import { getErrorMessage } from "@/lib/errors"
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Link } from "react-router-dom"
@@ -45,8 +46,8 @@ export default function ProfilePage() {
         const profile = await authAPI.getProfile()
         setUser(profile)
         localStorage.setItem('user', JSON.stringify(profile))
-      } catch (err: any) {
-        toast.error("Failed to load profile: " + (err.message || "Unknown error"), {
+      } catch (err) {
+        toast.error("Failed to load profile: " + getErrorMessage(err, "Unknown error"), {
           position: "top-right",
           autoClose: 5000,
         })
