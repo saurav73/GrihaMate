@@ -1,4 +1,5 @@
 /** Search filter sidebar for city, price, and property type. */
+import type { Dispatch, SetStateAction } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -11,9 +12,18 @@ import {
 } from "@/components/ui/select"
 import { X } from "lucide-react"
 
+/** Explore filter state; every value stays a string until the API call. */
+export interface ExploreFilters {
+    city: string
+    propertyType: string
+    minPrice: string
+    maxPrice: string
+    minBedrooms: string
+}
+
 interface FilterSidebarProps {
-    filters: any
-    setFilters: (filters: any) => void
+    filters: ExploreFilters
+    setFilters: Dispatch<SetStateAction<ExploreFilters>>
     onApply: () => void
     onReset: () => void
     showMobile?: boolean
@@ -29,8 +39,8 @@ export function FilterSidebar({
     onCloseMobile
 }: FilterSidebarProps) {
 
-    const handleChange = (key: string, value: any) => {
-        setFilters((prev: any) => ({ ...prev, [key]: value }))
+    const handleChange = (key: keyof ExploreFilters, value: string) => {
+        setFilters((prev) => ({ ...prev, [key]: value }))
     }
 
     return (
@@ -73,8 +83,10 @@ export function FilterSidebar({
                     <Label>Property Type</Label>
                     <div className="flex flex-wrap gap-2">
                         {["ROOM", "FLAT", "APARTMENT", "HOUSE"].map((type) => (
-                            <div
+                            <button
+                                type="button"
                                 key={type}
+                                aria-pressed={filters.propertyType === type}
                                 onClick={() => handleChange('propertyType', filters.propertyType === type ? "" : type)}
                                 className={`
                   cursor-pointer px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors
@@ -84,7 +96,7 @@ export function FilterSidebar({
                 `}
                             >
                                 {type}
-                            </div>
+                            </button>
                         ))}
                     </div>
                 </div>
