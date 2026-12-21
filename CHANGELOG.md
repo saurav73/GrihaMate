@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-21
+- types: `PropertyDetail` and the user `Profile` page no longer use `catch (err: any)` (6 removed) — they use the shared `getErrorMessage` helper, keeping each existing fallback; the request-status check now tests the narrowed message instead of `err.message?.includes`
+- types/a11y: `FilterSidebar` takes a typed `ExploreFilters` state (all-string values, `Dispatch<SetStateAction<...>>` setter, `keyof` change handler) instead of `any` (4 removed), and the property-type chips are real toggle `<button>`s with `aria-pressed` instead of clickable `<div>`s, so they are keyboard-operable
+- types: landlord `EditProperty`/`ListProperty` form handlers take `ChangeEvent<...>` instead of `any` and build `Partial<PropertyDto>` payloads (the type `propertiesAPI.create`/`update` already accept) instead of `any` objects (7 removed); the video upload narrows `files?.[0]` once
+- `npm run lint` drops 75 to 58 problems (58 errors, 0 warnings), `no-explicit-any` 61 to 44, 0 auto-fixable; `npx tsc -b` stays clean
+- Frontend README Known Issues updated to match (lint 58)
+- No repo-relevant work shipped since 2026-12-20 — only maintenance commits; no user-facing change beyond keyboard-operable property-type filter chips
+
 ## 2026-12-20
 - types: the five landlord pages (`DashboardLandlord`, `EditProperty`, `ListProperty`, `ManageProperties`, `Profile`) no longer use `catch (err: any)` (10 removed) — they use the shared `getErrorMessage` helper, keeping each existing fallback; `ListProperty`'s free-plan-limit check now tests the narrowed message, so a non-Error throw no longer crashes on `err.message.includes`
 - types: `Admin`, `PaymentModal` and `PaymentSuccess` no longer use `catch (err: any)` (7 removed) — same `getErrorMessage` narrowing where a message is shown, plain `catch (err)` where the block only logs
