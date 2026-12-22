@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-22
+- types: signed-in user state is `UserDto | null` instead of `any` (8 removed) in the navbar, landlord dashboard/list/manage/profile, seeker dashboard, user profile and admin shell — the type `authAPI.getProfile` already returns, so role, verification and subscription access is checked
+- types: admin `Users`/`PremiumUsers` lists, both user-detail pages and the admin dashboard no longer hold API results or card props as `any` (14 removed) — they use `UserDto`/`PropertyDto`/`AdminStats`, `CSSProperties` for animation-delay styles and `LucideIcon` for card icons; frontend `UserDto` gains `subscriptionExpiry`, which the backend DTO sends and the premium pages already read
+- types: remaining helper/card `any`s narrowed (7 removed) — `chatWithAI` context is `unknown` (only JSON-stringified), the humanLanguage fallback takes the string its caller passes, `RoomRequest` property types are a const tuple so no cast is needed, OSRM route coordinates are `[lon, lat]` tuples, and admin `Properties`/`Requests` plus landlord `StatsCard` take `CSSProperties`, string class names and `LucideIcon` props
+- `npm run lint` drops 58 to 29 problems (29 errors, 0 warnings), `no-explicit-any` 44 to 15, 0 auto-fixable; `npx tsc -b` stays clean
+- Frontend README Known Issues updated to match (lint 29)
+- No repo-relevant work shipped since 2026-12-21 — only maintenance commits; no user-facing change
+
 ## 2026-12-21
 - types: `PropertyDetail` and the user `Profile` page no longer use `catch (err: any)` (6 removed) — they use the shared `getErrorMessage` helper, keeping each existing fallback; the request-status check now tests the narrowed message instead of `err.message?.includes`
 - types/a11y: `FilterSidebar` takes a typed `ExploreFilters` state (all-string values, `Dispatch<SetStateAction<...>>` setter, `keyof` change handler) instead of `any` (4 removed), and the property-type chips are real toggle `<button>`s with `aria-pressed` instead of clickable `<div>`s, so they are keyboard-operable
