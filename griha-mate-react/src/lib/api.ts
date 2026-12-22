@@ -23,6 +23,7 @@ export interface UserDto {
   kycDocumentUrl?: string;
   verificationStatus: 'PENDING' | 'VERIFIED' | 'REJECTED';
   subscriptionStatus?: 'FREE' | 'PREMIUM';
+  subscriptionExpiry?: string;
   createdAt: string;
 }
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { AdminLayout } from "@/components/admin/AdminLayout"
-import { adminAPI } from "@/lib/api"
+import { adminAPI, type PropertyDto, type UserDto } from "@/lib/api"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
@@ -20,12 +20,13 @@ import {
     Eye
 } from "lucide-react"
 import { toast } from "react-toastify"
+import type { LucideIcon } from "lucide-react"
 
 export default function PremiumUserDetailPage() {
     const { id } = useParams<{ id: string }>()
     const navigate = useNavigate()
-    const [user, setUser] = useState<any>(null)
-    const [properties, setProperties] = useState<any[]>([])
+    const [user, setUser] = useState<UserDto | null>(null)
+    const [properties, setProperties] = useState<PropertyDto[]>([])
     const [loading, setLoading] = useState(true)
     const [actionLoading, setActionLoading] = useState<number | null>(null)
     const [downgrading, setDowngrading] = useState(false)
@@ -274,7 +275,7 @@ export default function PremiumUserDetailPage() {
     )
 }
 
-function InfoCard({ icon: Icon, label, value, description, highlight }: any) {
+function InfoCard({ icon: Icon, label, value, description, highlight }: { icon: LucideIcon, label: string, value: string, description: string, highlight?: boolean }) {
     return (
         <Card className={`border-none shadow-xl shadow-slate-900/5 rounded-[32px] overflow-hidden ${highlight ? 'bg-amber-50/50' : 'bg-white'}`}>
             <CardContent className="p-6 space-y-4">
@@ -293,7 +294,7 @@ function InfoCard({ icon: Icon, label, value, description, highlight }: any) {
     )
 }
 
-function PropertyCard({ property, onVerify, onReject, isProcessing }: any) {
+function PropertyCard({ property, onVerify, onReject, isProcessing }: { property: PropertyDto, onVerify: () => void, onReject: () => void, isProcessing: boolean }) {
     const navigate = useNavigate()
     const isVerified = property.verified;
 

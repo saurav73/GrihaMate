@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react"
 import { AdminLayout } from "@/components/admin/AdminLayout"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { adminAPI } from "@/lib/api"
+import { adminAPI, type AdminStats } from "@/lib/api"
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
-import { Users, Clock, CheckCircle2, MapPin } from "lucide-react"
+import { Users, Clock, CheckCircle2, MapPin, type LucideIcon } from "lucide-react"
 
 export default function AdminDashboard() {
-    const [stats, setStats] = useState<any>(null)
+    const [stats, setStats] = useState<AdminStats | null>(null)
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
@@ -179,8 +179,8 @@ export default function AdminDashboard() {
     )
 }
 
-function StatsCard({ title, value, icon: Icon, color, description, pulse }: any) {
-    const colorMap: any = {
+function StatsCard({ title, value, icon: Icon, color, description, pulse }: { title: string, value: number, icon: LucideIcon, color: "blue" | "orange" | "green" | "purple", description: string, pulse?: boolean }) {
+    const colorMap: Record<string, string> = {
         blue: "bg-blue-50 text-blue-600 border-blue-100 shadow-blue-600/5",
         orange: "bg-orange-50 text-orange-600 border-orange-100 shadow-orange-600/5",
         green: "bg-green-50 text-green-600 border-green-100 shadow-green-600/5",
@@ -219,6 +219,6 @@ function StatsCard({ title, value, icon: Icon, color, description, pulse }: any)
     )
 }
 
-function cn(...classes: any[]) {
+function cn(...classes: (string | false | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }

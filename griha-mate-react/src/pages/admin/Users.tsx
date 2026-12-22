@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 import { useNavigate } from "react-router-dom"
 import { AdminLayout } from "@/components/admin/AdminLayout"
-import { adminAPI } from "@/lib/api"
+import { adminAPI, type UserDto } from "@/lib/api"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils"
 
 export default function AdminUsers() {
     const navigate = useNavigate()
-    const [users, setUsers] = useState<any[]>([])
+    const [users, setUsers] = useState<UserDto[]>([])
     const [search, setSearch] = useState("")
 
     const fetchUsers = async () => {
@@ -38,7 +38,7 @@ export default function AdminUsers() {
     const landlords = filteredUsers.filter(u => u.role === 'LANDLORD')
     const seekers = filteredUsers.filter(u => u.role === 'SEEKER')
 
-    const openDetails = (user: any) => {
+    const openDetails = (user: UserDto) => {
         navigate(`/admin/users/${user.id}`)
     }
 
@@ -124,7 +124,7 @@ export default function AdminUsers() {
     )
 }
 
-            function UserCard({user, onOpenDetails, style}: any) {
+            function UserCard({user, onOpenDetails, style}: { user: UserDto, onOpenDetails: () => void, style?: CSSProperties }) {
     return (
             <Card className="bg-white shadow-md shadow-blue-900/5 hover:shadow-lg hover:shadow-blue-900/10 transition-all duration-700 rounded-2xl group overflow-hidden border border-gray-100 animate-in fade-in slide-in-from-bottom-2" style={style}>
                 <CardContent className="p-5 flex flex-col lg:flex-row items-center justify-between gap-4">

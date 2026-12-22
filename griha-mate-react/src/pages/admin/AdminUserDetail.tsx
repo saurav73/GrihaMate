@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { AdminLayout } from "@/components/admin/AdminLayout"
-import { adminAPI } from "@/lib/api"
+import { adminAPI, type UserDto } from "@/lib/api"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
@@ -35,7 +35,7 @@ import {
 export default function AdminUserDetailPage() {
     const { id } = useParams<{ id: string }>()
     const navigate = useNavigate()
-    const [user, setUser] = useState<any>(null)
+    const [user, setUser] = useState<UserDto | null>(null)
     const [loading, setLoading] = useState(true)
     const [verifying, setVerifying] = useState(false)
     const [rejecting, setRejecting] = useState(false)

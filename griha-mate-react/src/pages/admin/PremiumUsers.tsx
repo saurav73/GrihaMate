@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 import { useNavigate } from "react-router-dom"
 import { AdminLayout } from "@/components/admin/AdminLayout"
-import { adminAPI } from "@/lib/api"
+import { adminAPI, type UserDto } from "@/lib/api"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Search, Clock, Mail, ExternalLink, Crown } from "lucide-react"
@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 
 export default function PremiumUsersPage() {
-    const [users, setUsers] = useState<any[]>([])
+    const [users, setUsers] = useState<UserDto[]>([])
     const [search, setSearch] = useState("")
     const [loading, setLoading] = useState(true)
     const navigate = useNavigate()
@@ -88,7 +88,7 @@ export default function PremiumUsersPage() {
     )
 }
 
-function UserCard({ user, onOpenDetails, style }: any) {
+function UserCard({ user, onOpenDetails, style }: { user: UserDto, onOpenDetails: () => void, style?: CSSProperties }) {
     return (
         <Card className="bg-white shadow-xl shadow-amber-900/5 hover:shadow-2xl hover:shadow-amber-900/10 transition-all duration-700 rounded-2xl group overflow-hidden border border-amber-50 animate-in fade-in slide-in-from-bottom-2" style={style}>
             <CardContent className="p-6 flex flex-col lg:flex-row items-center justify-between gap-5">
