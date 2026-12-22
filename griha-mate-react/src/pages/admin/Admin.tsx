@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CheckCircle2, XCircle, Clock, Users, MapPin, Home as HomeIcon } from "lucide-react"
 import { toast } from "react-toastify"
-import { adminAPI, roomRequestAPI, type RoomRequestDto } from "@/lib/api"
+import { adminAPI, roomRequestAPI, type RoomRequestDto, type UserDto } from "@/lib/api"
 import { getErrorMessage } from "@/lib/errors"
 
 interface User {
@@ -26,7 +26,7 @@ export default function AdminPage() {
   const [users, setUsers] = useState<User[]>([])
   const [roomRequests, setRoomRequests] = useState<RoomRequestDto[]>([])
   const [loading, setLoading] = useState(true)
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<UserDto | null>(null)
 
   useEffect(() => {
     const token = localStorage.getItem('token')

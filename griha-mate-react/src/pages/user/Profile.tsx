@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { authAPI } from "@/lib/api"
+import { authAPI, type UserDto } from "@/lib/api"
 import { getErrorMessage } from "@/lib/errors"
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
@@ -12,7 +12,7 @@ import { Link } from "react-router-dom"
 import { toast } from "react-toastify"
 
 export default function ProfilePage() {
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<UserDto | null>(null)
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
 

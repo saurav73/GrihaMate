@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent } from "@/components/ui/card"
 import { useState, useEffect, type ChangeEvent } from "react"
 import { authAPI, propertiesAPI, imageAPI } from "@/lib/api" // Added API imports
-import type { PropertyDto } from "@/lib/api"
+import type { PropertyDto, UserDto } from "@/lib/api"
 import { toast } from "react-toastify" // Added toast
 import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
@@ -25,7 +25,7 @@ export default function ListPropertyPage() {
   const [isLimitReached, setIsLimitReached] = useState(false)
   const [mapInstance, setMapInstance] = useState<L.Map | null>(null)
   const [paymentModalOpen, setPaymentModalOpen] = useState(false)
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<UserDto | null>(null)
   const navigate = useNavigate()
 
   // Form State

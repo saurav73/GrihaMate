@@ -30,7 +30,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { propertiesAPI } from "@/lib/api"
-import type { PropertyDto } from "@/lib/api"
+import type { PropertyDto, UserDto } from "@/lib/api"
 import { getErrorMessage } from "@/lib/errors"
 import { toast } from "react-toastify"
 
@@ -42,7 +42,7 @@ export default function ManagePropertiesPage() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [propertyToDelete, setPropertyToDelete] = useState<PropertyDto | null>(null)
   const [deleting, setDeleting] = useState(false)
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<UserDto | null>(null)
   const navigate = useNavigate()
 
   useEffect(() => {

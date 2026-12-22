@@ -2,7 +2,7 @@ import { Search, Heart, Settings, LogOut, MapPin, Star, Calendar, TrendingUp } f
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { propertiesAPI, authAPI } from "@/lib/api"
-import type { PropertyDto } from "@/lib/api"
+import type { PropertyDto, UserDto } from "@/lib/api"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -19,7 +19,7 @@ export default function DashboardSeekerPage() {
   const [properties, setProperties] = useState<PropertyDto[]>([])
   const [, setRequests] = useState<PropertyRequestDto[]>([])
   const [loading, setLoading] = useState(true)
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<UserDto | null>(null)
   const [paymentModalOpen, setPaymentModalOpen] = useState(false)
   const [selectedRequest] = useState<PropertyRequestDto | null>(null)
 

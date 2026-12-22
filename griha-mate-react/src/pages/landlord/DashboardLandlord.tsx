@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { propertiesAPI, authAPI, subscriptionAPI, propertyRequestAPI, type PropertyDto, type PropertyRequestDto } from "@/lib/api"
+import { propertiesAPI, authAPI, subscriptionAPI, propertyRequestAPI, type PropertyDto, type PropertyRequestDto, type UserDto } from "@/lib/api"
 import { toast } from "react-toastify"
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { Home, Wallet, Clock, Plus, Crown, MessageSquare, Eye } from "lucide-react"
@@ -16,7 +16,7 @@ export default function DashboardLandlordPage() {
   const [properties, setProperties] = useState<PropertyDto[]>([])
   const [requests, setRequests] = useState<PropertyRequestDto[]>([])
   const [loading, setLoading] = useState(true)
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<UserDto | null>(null)
   const [paymentModalOpen, setPaymentModalOpen] = useState(false)
   const navigate = useNavigate()
 

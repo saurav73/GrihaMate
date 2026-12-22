@@ -3,14 +3,14 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { authAPI } from "@/lib/api"
+import { authAPI, type UserDto } from "@/lib/api"
 import { getErrorMessage } from "@/lib/errors"
 import { useEffect, useState } from "react"
 import { useNavigate, Link } from "react-router-dom"
 import { toast } from "react-toastify"
 
 export default function LandlordProfilePage() {
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<UserDto | null>(null)
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
 
