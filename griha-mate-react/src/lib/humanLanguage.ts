@@ -226,7 +226,7 @@ function getFallbackSuccessMessage(action: string): string {
   return messages[action] || '✓ Done! That went well!'
 }
 
-function getFallbackErrorMessage(error: any): string {
+function getFallbackErrorMessage(error: string): string {
   const messages: Record<string, string> = {
     'network': '😕 Connection hiccup. Check your internet?',
     'auth': '🔐 Hmm, credentials don\'t match. Try again?',

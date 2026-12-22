@@ -238,6 +238,6 @@ function EmptyState({ message }: { message: string }) {
     )
 }
 
-function cn(...classes: any[]) {
+function cn(...classes: (string | false | undefined)[]) {
     return classes.filter(Boolean).join(' ')
 }

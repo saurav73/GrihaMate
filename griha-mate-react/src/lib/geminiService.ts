@@ -165,7 +165,7 @@ Write in a way that works for Nepal's rental market.
 /**
  * Chat with AI assistant about properties
  */
-export async function chatWithAI(userMessage: string, context?: any): Promise<string> {
+export async function chatWithAI(userMessage: string, context?: unknown): Promise<string> {
   try {
     const model = genAI.getGenerativeModel({ model: 'gemini-pro' })
 

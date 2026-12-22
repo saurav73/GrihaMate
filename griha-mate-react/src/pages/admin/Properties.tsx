@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 import { useNavigate } from "react-router-dom"
 import { AdminLayout } from "@/components/admin/AdminLayout"
 import { adminAPI, type PropertyDto } from "@/lib/api"
@@ -184,7 +184,7 @@ export default function AdminProperties() {
     )
 }
 
-            function PropertyReviewCard({property, onClick, style}: {property: PropertyDto, onClick: () => void, style?: any }) {
+            function PropertyReviewCard({property, onClick, style}: {property: PropertyDto, onClick: () => void, style?: CSSProperties }) {
     return (
             <Card
                 className="group overflow-hidden border-none bg-white shadow-md shadow-blue-900/5 hover:shadow-xl hover:shadow-blue-900/10 transition-all duration-500 rounded-[32px] cursor-pointer"

@@ -480,11 +480,11 @@ export default function RoomRequestPage() {
                         <div className="space-y-4">
                           <Label className="text-lg font-bold text-gray-900">Property Type</Label>
                           <div className="grid grid-cols-2 gap-3">
-                            {['ROOM', 'FLAT', 'APARTMENT', 'HOUSE'].map(type => (
+                            {(['ROOM', 'FLAT', 'APARTMENT', 'HOUSE'] as const).map(type => (
                               <button
                                 key={type}
                                 type="button"
-                                onClick={() => setFormData({ ...formData, propertyType: type as any })}
+                                onClick={() => setFormData({ ...formData, propertyType: type })}
                                 className={cn(
                                   "p-4 rounded-2xl border-2 transition-all text-left font-bold capitalize",
                                   formData.propertyType === type

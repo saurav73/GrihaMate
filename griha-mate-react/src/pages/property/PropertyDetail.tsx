@@ -79,7 +79,7 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
         .then(data => {
           if (data.routes && data.routes[0]) {
             // OSRM returns [lon, lat], Leaflet needs [lat, lon]
-            const coords = data.routes[0].geometry.coordinates.map((c: any) => [c[1], c[0]] as [number, number])
+            const coords = data.routes[0].geometry.coordinates.map((c: [number, number]) => [c[1], c[0]] as [number, number])
             setRouteCoordinates(coords)
             setRouteInfo({ distance: data.routes[0].distance, duration: data.routes[0].duration })
           }

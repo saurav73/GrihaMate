@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { propertiesAPI, authAPI, subscriptionAPI, propertyRequestAPI, type PropertyDto, type PropertyRequestDto, type UserDto } from "@/lib/api"
 import { toast } from "react-toastify"
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
-import { Home, Wallet, Clock, Plus, Crown, MessageSquare, Eye } from "lucide-react"
+import { Home, Wallet, Clock, Plus, Crown, MessageSquare, Eye, type LucideIcon } from "lucide-react"
 import { Link } from "react-router-dom"
 import { PaymentModal } from "@/components/payment/PaymentModal"
 import { cn } from "@/lib/utils"
@@ -269,7 +269,7 @@ export default function DashboardLandlordPage() {
   )
 }
 
-function StatsCard({ title, value, icon: Icon, color, bgColor }: any) {
+function StatsCard({ title, value, icon: Icon, color, bgColor }: { title: string, value: string | number, icon: LucideIcon, color: string, bgColor?: string }) {
   return (
     <Card className="border-none shadow-md hover:shadow-lg transition-all rounded-2xl">
       <CardContent className="p-6">
