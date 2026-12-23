@@ -85,6 +85,16 @@ const createUserIcon = () => {
   })
 }
 
+// A property plus the distance from the user computed below (km);
+// the API itself does not send a distance field.
+type MapProperty = PropertyDto & { distance?: number }
+
+// The slice of leaflet.markercluster's cluster object the icon factory
+// uses; @types/leaflet does not declare the plugin's cluster type here.
+interface MarkerCluster {
+  getChildCount: () => number
+}
+
 interface MapViewSplitProps {
   properties: PropertyDto[]
   userLocation?: { lat: number; lng: number } | null
@@ -144,7 +154,7 @@ export function MapViewSplit({ properties, userLocation, searchNearby = false, o
       // If no user location, show all properties with valid coordinates
       return p.latitude && p.longitude
     })
-    .map((p) => {
+    .map((p): MapProperty => {
     // Calculate distance if user location is available
     if (userLocation && p.latitude && p.longitude) {
       const distance = calculateDistance(
@@ -213,7 +223,7 @@ export function MapViewSplit({ properties, userLocation, searchNearby = false, o
         <MarkerClusterGroup
           chunkedLoading
           maxClusterRadius={50}
-          iconCreateFunction={(cluster: any) => {
+          iconCreateFunction={(cluster: MarkerCluster) => {
             const count = cluster.getChildCount()
             return L.divIcon({
               html: `<div style="
@@ -264,12 +274,12 @@ export function MapViewSplit({ properties, userLocation, searchNearby = false, o
                         <MapPin className="size-3 inline mr-1" />
                         {property.address}, {property.city}
                       </p>
-                      {(property as any).distance && (
+                      {property.distance !== undefined && (
                         <p className="text-xs text-blue-600 font-medium">
                           <Navigation className="size-3 inline mr-1" />
-                          {Number((property as any).distance) < 1
-                            ? `${(Number((property as any).distance) * 1000).toFixed(0)}m away`
-                            : `${Number((property as any).distance).toFixed(1)} km away`}
+                          {property.distance < 1
+                            ? `${(property.distance * 1000).toFixed(0)}m away`
+                            : `${property.distance.toFixed(1)} km away`}
                         </p>
                       )}
                     </div>
