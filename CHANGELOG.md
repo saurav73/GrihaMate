@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-23
+- types: `ai-search-dialog` no longer uses `any` for voice search (6 removed) — lib.dom ships no SpeechRecognition types, so the dialog now declares the minimal Web Speech surface it uses (recognizer, result/error events, window constructors) and narrows the start-listening catch with `instanceof Error` before reading `error.name`
+- types: `MapViewSplit`'s popup reads the locally computed distance through a typed `MapProperty` (`PropertyDto & { distance?: number }`) instead of `(property as any).distance` (4 removed), and its cluster icon factory takes the `getChildCount` slice it uses; a distance of exactly 0 now renders instead of being treated as absent
+- types: the Leaflet maps drop the last `any` casts (5 removed) — the default-icon fix deletes Leaflet's undeclared `_getIconUrl` through a typed prototype slice in `EnhancedPropertyMap`/`PropertyMap`, the enhanced map's cluster factory is typed, and `PropertyMap`'s `onPropertySelect` admits `null` (as the other maps already did) instead of passing `null as any`. No explicit `any` remains in `src`
+- `npm run lint` drops 29 to 14 problems (14 errors, 0 warnings), `no-explicit-any` 15 to 0; the rest is `react-refresh/only-export-components` (7), `set-state-in-effect` (4), the 2 `use-toast` unused vars and 1 `purity`; `npx tsc -b` stays clean
+- Frontend README Known Issues updated to match (lint 14)
+- No repo-relevant work shipped since 2026-12-22 — only maintenance commits; no user-facing change beyond a 0 km distance now showing in the split-map popup
+
 ## 2026-12-22
 - types: signed-in user state is `UserDto | null` instead of `any` (8 removed) in the navbar, landlord dashboard/list/manage/profile, seeker dashboard, user profile and admin shell — the type `authAPI.getProfile` already returns, so role, verification and subscription access is checked
 - types: admin `Users`/`PremiumUsers` lists, both user-detail pages and the admin dashboard no longer hold API results or card props as `any` (14 removed) — they use `UserDto`/`PropertyDto`/`AdminStats`, `CSSProperties` for animation-delay styles and `LucideIcon` for card icons; frontend `UserDto` gains `subscriptionExpiry`, which the backend DTO sends and the premium pages already read

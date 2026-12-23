@@ -233,8 +233,8 @@ This React app was migrated from Next.js with the following changes:
 
 ## 🐛 Known Issues
 
-- **Lint currently fails**: `npm run lint` reports 29 problems (29 errors, 0 warnings; verified 2026-12-22, down from 58 on 2026-12-21) — mostly `@typescript-eslint/no-explicit-any` (15); unused-variable errors are down to 2 (the `use-toast` `actionTypes` constants, used only as types) and `exhaustive-deps` warnings are cleared. None are auto-fixable.
-- **Type-check passes**: `npx tsc -b` is clean as of 2026-12-22 (was 7 errors on 2026-12-14, 39 on 2026-12-06) after adding `landlordEmail`/`landlordPhone` to the frontend `PropertyDto`, removing the unused declarations, and fixing the `processStripe` call arity in `PropertyDetail.tsx`. The lint backlog above remains.
+- **Lint currently fails**: `npm run lint` reports 14 problems (14 errors, 0 warnings; verified 2026-12-23, down from 29 on 2026-12-22) — `react-refresh/only-export-components` (7, in `components/ui/`), `react-hooks/set-state-in-effect` (4), unused-variable errors down to 2 (the `use-toast` `actionTypes` constants, used only as types) and 1 `react-hooks/purity`. `@typescript-eslint/no-explicit-any` and `exhaustive-deps` are cleared; no explicit `any` remains in `src`. None are auto-fixable.
+- **Type-check passes**: `npx tsc -b` is clean as of 2026-12-23 (was 7 errors on 2026-12-14, 39 on 2026-12-06) after adding `landlordEmail`/`landlordPhone` to the frontend `PropertyDto`, removing the unused declarations, and fixing the `processStripe` call arity in `PropertyDetail.tsx`. The lint backlog above remains.
 
 If you encounter any other issues, please report them.
 
