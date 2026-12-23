@@ -12,6 +12,51 @@ interface VoiceSearchDialogProps {
   onSearch?: (query: string) => void
 }
 
+// Minimal Web Speech API types: lib.dom does not ship SpeechRecognition,
+// so the dialog previously reached for `any` for the recognizer and events.
+interface SpeechRecognitionAlternative {
+  transcript: string
+}
+
+interface SpeechRecognitionResult {
+  isFinal: boolean
+  length: number
+  [index: number]: SpeechRecognitionAlternative
+}
+
+interface SpeechRecognitionResultList {
+  length: number
+  [index: number]: SpeechRecognitionResult
+}
+
+interface SpeechRecognitionEvent {
+  resultIndex: number
+  results: SpeechRecognitionResultList
+}
+
+interface SpeechRecognitionErrorEvent {
+  error: string
+}
+
+interface SpeechRecognitionInstance {
+  continuous: boolean
+  interimResults: boolean
+  lang: string
+  onstart: (() => void) | null
+  onresult: ((event: SpeechRecognitionEvent) => void) | null
+  onerror: ((event: SpeechRecognitionErrorEvent) => void) | null
+  onend: (() => void) | null
+  start: () => void
+  stop: () => void
+}
+
+type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance
+
+interface WindowWithSpeechRecognition extends Window {
+  SpeechRecognition?: SpeechRecognitionConstructor
+  webkitSpeechRecognition?: SpeechRecognitionConstructor
+}
+
 export function AISearchDialog({ onSearch }: VoiceSearchDialogProps) {
   const [isListening, setIsListening] = React.useState(false)
   const [query, setQuery] = React.useState("")
@@ -19,7 +64,7 @@ export function AISearchDialog({ onSearch }: VoiceSearchDialogProps) {
   const [permissionDenied, setPermissionDenied] = React.useState(false)
   const [isOpen, setIsOpen] = React.useState(false)
   const [speechFailed, setSpeechFailed] = React.useState(false)
-  const recognitionRef = React.useRef<any>(null)
+  const recognitionRef = React.useRef<SpeechRecognitionInstance | null>(null)
   const latestQueryRef = React.useRef<string>("")
   // Latest onSearch for the recognition callbacks below: the recognizer is
   // created once, so reading the prop directly would freeze the first
@@ -40,7 +85,9 @@ export function AISearchDialog({ onSearch }: VoiceSearchDialogProps) {
     if (!isSpeechRecognitionSupported) return
 
     // Initialize Speech Recognition
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+    const speechWindow = window as WindowWithSpeechRecognition
+    const SpeechRecognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition
+    if (!SpeechRecognition) return
     const recognition = new SpeechRecognition()
 
     recognition.continuous = false
@@ -56,7 +103,7 @@ export function AISearchDialog({ onSearch }: VoiceSearchDialogProps) {
       })
     }
 
-    recognition.onresult = (event: any) => {
+    recognition.onresult = (event) => {
       let interimTranscript = ''
       let finalTranscript = ''
 
@@ -79,7 +126,7 @@ export function AISearchDialog({ onSearch }: VoiceSearchDialogProps) {
       }
     }
 
-    recognition.onerror = (event: any) => {
+    recognition.onerror = (event) => {
       setIsListening(false)
 
       if (event.error === 'not-allowed' || event.error === 'permission-denied') {
@@ -190,16 +237,17 @@ export function AISearchDialog({ onSearch }: VoiceSearchDialogProps) {
       if (recognitionRef.current) {
         recognitionRef.current.start()
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error starting recognition:', error)
+      const errorName = error instanceof Error ? error.name : ''
 
-      if (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError') {
+      if (errorName === 'NotAllowedError' || errorName === 'PermissionDeniedError') {
         setPermissionDenied(true)
         toast.error("Microphone permission denied. Please allow microphone access and try again.", {
           position: "top-center",
           autoClose: 5000,
         })
-      } else if (error.name === 'NotFoundError') {
+      } else if (errorName === 'NotFoundError') {
         toast.error("No microphone found. Please connect a microphone and try again.", {
           position: "top-center",
           autoClose: 4000,
