@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-24
+- hooks: the navbar no longer copies the stored session into state from effects (2 `set-state-in-effect` cleared) — `readStoredUser()` seeds the initial state (no logged-out flash on first render), `isLoggedIn` is derived from `user !== null` instead of a parallel boolean, and the session re-read plus mobile-menu close on route change use React's adjust-state-during-render pattern; a missing token or unparseable stored user now also clears the stale user instead of only flipping the boolean
+- hooks: `MapViewSplit` derives its center/zoom from the `userLocation` prop (`useMemo`, Kathmandu/12 without a location, user/13 with one) instead of copying them into state in an effect (1 `set-state-in-effect` cleared); the memoized center keeps `MapController` from re-centering on unrelated renders
+- lint: the byte-identical duplicate `components/ui/use-toast.ts` (nothing imported it; `toaster.tsx` uses `hooks/use-toast`) is deleted, and in the kept copy `actionTypes` — only ever used as a type — is declared as a type instead of a runtime constant, clearing both remaining `no-unused-vars` errors
+- `npm run lint` drops 14 to 9 problems (9 errors, 0 warnings), `set-state-in-effect` 4 to 1 (admin `Users`), `no-unused-vars` 2 to 0; the rest is `react-refresh/only-export-components` (7) and 1 `purity`; `npx tsc -b` stays clean
+- Frontend README Known Issues updated to match (lint 9); root README frontend counts refreshed — 73 component files (56 `ui/`, after the duplicate's removal) and 10 `lib/` modules (was 9, stale since `errors.ts` landed), page/hook counts re-verified
+- No repo-relevant work shipped since 2026-12-23 — only maintenance commits; no user-facing change beyond the navbar rendering the correct signed-in state on first paint
+
 ## 2026-12-23
 - types: `ai-search-dialog` no longer uses `any` for voice search (6 removed) — lib.dom ships no SpeechRecognition types, so the dialog now declares the minimal Web Speech surface it uses (recognizer, result/error events, window constructors) and narrows the start-listening catch with `instanceof Error` before reading `error.name`
 - types: `MapViewSplit`'s popup reads the locally computed distance through a typed `MapProperty` (`PropertyDto & { distance?: number }`) instead of `(property as any).distance` (4 removed), and its cluster icon factory takes the `getChildCount` slice it uses; a distance of exactly 0 now renders instead of being treated as absent
