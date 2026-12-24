@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Bell, User, Menu, X, Home, Compass, PlusCircle, LogOut, Settings, LayoutDashboard, Heart, Info, HelpCircle, MessageSquare } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   DropdownMenu,
@@ -18,39 +18,41 @@ import { generateSuccessMessage } from "@/lib/humanLanguage"
 import { toast } from "react-toastify"
 import type { UserDto } from "@/lib/api"
 
+// The signed-in user persisted at login, or null when there is no
+// usable session (missing token/user, or unparseable stored JSON).
+function readStoredUser(): UserDto | null {
+  const token = localStorage.getItem('token')
+  const userData = localStorage.getItem('user')
+  if (!token || !userData) return null
+  try {
+    return JSON.parse(userData) as UserDto
+  } catch {
+    return null
+  }
+}
+
 export function Navbar() {
   const location = useLocation()
   const navigate = useNavigate()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [user, setUser] = useState<UserDto | null>(null)
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [user, setUser] = useState<UserDto | null>(readStoredUser)
+  const isLoggedIn = user !== null
 
-  useEffect(() => {
-    const token = localStorage.getItem('token')
-    const userData = localStorage.getItem('user')
-    if (token && userData) {
-      try {
-        const parsedUser = JSON.parse(userData)
-        setUser(parsedUser)
-        setIsLoggedIn(true)
-      } catch {
-        setIsLoggedIn(false)
-      }
-    } else {
-      setIsLoggedIn(false)
-    }
-  }, [location.pathname])
-
-  // Close the mobile menu whenever the route changes
-  useEffect(() => {
+  // Login/logout elsewhere update localStorage and then navigate, so
+  // re-read the session (and close the mobile menu) when the route
+  // changes. Adjusting state during render is React's recommended
+  // alternative to an effect for state derived from a changed prop.
+  const [prevPathname, setPrevPathname] = useState(location.pathname)
+  if (prevPathname !== location.pathname) {
+    setPrevPathname(location.pathname)
+    setUser(readStoredUser())
     setIsMenuOpen(false)
-  }, [location.pathname])
+  }
 
   const handleLogout = async () => {
     localStorage.removeItem('token')
     localStorage.removeItem('user')
     setUser(null)
-    setIsLoggedIn(false)
     const msg = await generateSuccessMessage("logout", `goodbye ${user?.fullName?.split(' ')[0] || 'friend'}`)
     toast.success(msg, {
       position: "top-right",
