@@ -1,5 +1,5 @@
 /** Split-view layout pairing listings with a clustered property map. */
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-leaflet'
 import MarkerClusterGroup from 'react-leaflet-cluster'
 import L from 'leaflet'
@@ -112,18 +112,18 @@ function MapController({ center, zoom }: { center: [number, number]; zoom: numbe
 }
 
 export function MapViewSplit({ properties, userLocation, searchNearby = false, onPropertySelect, onRequestLocation }: MapViewSplitProps) {
-  const [mapCenter, setMapCenter] = useState<[number, number]>([27.7172, 85.3240])
-  const [mapZoom, setMapZoom] = useState(12)
   const [selectedProperty, setSelectedProperty] = useState<PropertyDto | null>(null)
   const [hoveredProperty, setHoveredProperty] = useState<number | null>(null)
 
-  // Center map on user location when available
-  useEffect(() => {
-    if (userLocation) {
-      setMapCenter([userLocation.lat, userLocation.lng])
-      setMapZoom(13) // Zoom level that shows ~5km radius nicely
-    }
-  }, [userLocation])
+  // Center on the user when their location is known (zoom 13 shows the
+  // ~5km radius nicely), otherwise on Kathmandu. Derived from the prop
+  // rather than copied into state by an effect; memoized so
+  // MapController only re-centers when the location actually changes.
+  const mapCenter = useMemo<[number, number]>(
+    () => (userLocation ? [userLocation.lat, userLocation.lng] : [27.7172, 85.3240]),
+    [userLocation],
+  )
+  const mapZoom = userLocation ? 13 : 12
 
   // Calculate distance between two points (Haversine formula)
   const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
