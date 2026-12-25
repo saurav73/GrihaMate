@@ -233,8 +233,8 @@ This React app was migrated from Next.js with the following changes:
 
 ## 🐛 Known Issues
 
-- **Lint currently fails**: `npm run lint` reports 9 problems (9 errors, 0 warnings; verified 2026-12-24, down from 14 on 2026-12-23) — `react-refresh/only-export-components` (7, in `components/ui/`), `react-hooks/set-state-in-effect` (1, admin `Users`) and 1 `react-hooks/purity` (the sidebar skeleton's `Math.random` width). `@typescript-eslint/no-explicit-any`, `exhaustive-deps` and `no-unused-vars` are cleared; no explicit `any` remains in `src`. None are auto-fixable.
-- **Type-check passes**: `npx tsc -b` is clean as of 2026-12-24 (was 7 errors on 2026-12-14, 39 on 2026-12-06) after adding `landlordEmail`/`landlordPhone` to the frontend `PropertyDto`, removing the unused declarations, and fixing the `processStripe` call arity in `PropertyDetail.tsx`. The lint backlog above remains.
+- **Lint currently fails**: `npm run lint` reports 6 problems (6 errors, 0 warnings; verified 2026-12-25, down from 9 on 2026-12-24) — all `react-refresh/only-export-components` in `components/ui/` (badge, button-group, form, navigation-menu, sidebar, toggle). `react-hooks/set-state-in-effect`, `react-hooks/purity`, `@typescript-eslint/no-explicit-any`, `exhaustive-deps` and `no-unused-vars` are cleared; no explicit `any` remains in `src`. None are auto-fixable.
+- **Type-check passes**: `npx tsc -b` is clean as of 2026-12-25 (was 7 errors on 2026-12-14, 39 on 2026-12-06) after adding `landlordEmail`/`landlordPhone` to the frontend `PropertyDto`, removing the unused declarations, and fixing the `processStripe` call arity in `PropertyDetail.tsx`. The lint backlog above remains.
 
 If you encounter any other issues, please report them.
 

@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-25
+- hooks: admin `Users` fetches through a stable `useCallback` the effect depends on (matching the admin detail pages), clearing the last `react-hooks/set-state-in-effect` error; the page also gains the loading spinner its sibling admin lists already have, so it no longer flashes "No Seekers Found" with zero counts while the request is in flight
+- fix: `SidebarMenuSkeleton` no longer calls `Math.random` during render (the last `react-hooks/purity` error) — its 50-89% width is hashed from `React.useId()`, so render is pure and stable while skeletons in a list still vary
+- lint: `buttonVariants` moves from `components/ui/button.tsx` to a new `components/ui/button-variants.ts` (consumers `alert-dialog`, `calendar`, `pagination` updated), clearing one `react-refresh/only-export-components` error; no class strings changed
+- `npm run lint` drops 9 to 6 problems (6 errors, 0 warnings), all remaining `react-refresh/only-export-components` in `components/ui/`; `set-state-in-effect` and `purity` are cleared; `npx tsc -b` stays clean
+- Frontend README Known Issues updated to match (lint 6); root README frontend counts refreshed — 74 component files (57 `ui/`, after `button-variants.ts` was added)
+- No repo-relevant work shipped since 2026-12-24 — only maintenance commits; no user-facing change beyond the admin Users loading spinner
+
 ## 2026-12-24
 - hooks: the navbar no longer copies the stored session into state from effects (2 `set-state-in-effect` cleared) — `readStoredUser()` seeds the initial state (no logged-out flash on first render), `isLoggedIn` is derived from `user !== null` instead of a parallel boolean, and the session re-read plus mobile-menu close on route change use React's adjust-state-during-render pattern; a missing token or unparseable stored user now also clears the stale user instead of only flipping the boolean
 - hooks: `MapViewSplit` derives its center/zoom from the `userLocation` prop (`useMemo`, Kathmandu/12 without a location, user/13 with one) instead of copying them into state in an effect (1 `set-state-in-effect` cleared); the memoized center keeps `MapController` from re-centering on unrelated renders
