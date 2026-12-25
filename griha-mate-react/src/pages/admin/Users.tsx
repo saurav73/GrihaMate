@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react"
+import { useCallback, useEffect, useState, type CSSProperties } from "react"
 import { useNavigate } from "react-router-dom"
 import { AdminLayout } from "@/components/admin/AdminLayout"
 import { adminAPI, type UserDto } from "@/lib/api"
@@ -16,19 +16,23 @@ export default function AdminUsers() {
     const navigate = useNavigate()
     const [users, setUsers] = useState<UserDto[]>([])
     const [search, setSearch] = useState("")
+    const [loading, setLoading] = useState(true)
 
-    const fetchUsers = async () => {
+    const fetchUsers = useCallback(async () => {
         try {
+            setLoading(true)
             const data = await adminAPI.getAllUsers()
             setUsers(data)
         } catch {
             toast.error("Failed to load users")
+        } finally {
+            setLoading(false)
         }
-    }
+    }, [])
 
     useEffect(() => {
         fetchUsers()
-    }, [])
+    }, [fetchUsers])
 
     const filteredUsers = users.filter(u =>
     (u.fullName.toLowerCase().includes(search.toLowerCase()) ||
@@ -61,6 +65,12 @@ export default function AdminUsers() {
                     </div>
                 </div>
 
+                {loading ? (
+                    <div className="py-40 flex flex-col items-center" role="status" aria-label="Loading users">
+                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2E5E99]"></div>
+                        <p className="mt-4 text-[#2E5E99] font-bold uppercase tracking-widest text-xs">Accessing Personnel Registry...</p>
+                    </div>
+                ) : (
                 <Tabs defaultValue="seekers" className="w-full">
                     <TabsList className="bg-blue-50/30 p-2 rounded-[32px] h-20 mb-12 flex gap-2 ring-1 ring-blue-100/50 backdrop-blur-sm">
                         <TabsTrigger
@@ -119,6 +129,7 @@ export default function AdminUsers() {
                         </div>
                     </TabsContent>
                 </Tabs>
+                )}
             </div>
         </AdminLayout>
     )
