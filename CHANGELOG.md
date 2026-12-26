@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-26
+- lint: `badgeVariants` moves from `components/ui/badge.tsx` to a new `components/ui/badge-variants.ts`, clearing one `react-refresh/only-export-components` error; no class strings changed and nothing imported it externally
+- lint: `toggleVariants` moves from `components/ui/toggle.tsx` to a new `components/ui/toggle-variants.ts` (consumer `toggle-group` updated), clearing one `react-refresh/only-export-components` error; no class strings changed
+- lint: `navigationMenuTriggerStyle` moves from `components/ui/navigation-menu.tsx` to a new `components/ui/navigation-menu-variants.ts`, clearing one `react-refresh/only-export-components` error; no class strings changed and nothing imported it externally
+- `npm run lint` drops 6 to 3 problems (3 errors, 0 warnings), all remaining `react-refresh/only-export-components` in `components/ui/` (button-group, form, sidebar); `npx tsc -b` stays clean
+- Frontend README Known Issues updated to match (lint 3); root README frontend counts refreshed — 77 component files (60 `ui/`, after the three variant files were added)
+- No repo-relevant work shipped since 2026-12-25 — only maintenance commits; no user-facing change
+
 ## 2026-12-25
 - hooks: admin `Users` fetches through a stable `useCallback` the effect depends on (matching the admin detail pages), clearing the last `react-hooks/set-state-in-effect` error; the page also gains the loading spinner its sibling admin lists already have, so it no longer flashes "No Seekers Found" with zero counts while the request is in flight
 - fix: `SidebarMenuSkeleton` no longer calls `Math.random` during render (the last `react-hooks/purity` error) — its 50-89% width is hashed from `React.useId()`, so render is pure and stable while skeletons in a list still vary
