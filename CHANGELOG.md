@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-27
+- lint: `buttonGroupVariants` moves from `components/ui/button-group.tsx` to a new `components/ui/button-group-variants.ts`, clearing one `react-refresh/only-export-components` error; no class strings changed and nothing imported it externally
+- lint: `useFormField` and the form field/item contexts move from `components/ui/form.tsx` to a new `components/ui/form-context.ts`, clearing one `react-refresh/only-export-components` error; hook logic unchanged and nothing imported it externally
+- lint: `useSidebar` and `SidebarContext` move from `components/ui/sidebar.tsx` to a new `components/ui/sidebar-context.ts`, clearing the last `react-refresh/only-export-components` error; hook logic unchanged and nothing imported it externally
+- `npm run lint` drops 3 to 0 problems and now passes; `npx tsc -b` stays clean
+- Frontend README Known Issues updated to match (lint passes); root README frontend counts refreshed — 80 component files (63 `ui/`, after the three new variant/context files were added)
+- No repo-relevant work shipped since 2026-12-26 — only maintenance commits; no user-facing change
+
 ## 2026-12-26
 - lint: `badgeVariants` moves from `components/ui/badge.tsx` to a new `components/ui/badge-variants.ts`, clearing one `react-refresh/only-export-components` error; no class strings changed and nothing imported it externally
 - lint: `toggleVariants` moves from `components/ui/toggle.tsx` to a new `components/ui/toggle-variants.ts` (consumer `toggle-group` updated), clearing one `react-refresh/only-export-components` error; no class strings changed
