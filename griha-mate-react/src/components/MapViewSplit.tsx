@@ -317,7 +317,7 @@ export function MapViewSplit({ properties, userLocation, searchNearby = false, o
             <div className="h-4 w-px bg-gray-300" />
             <div className="flex items-center gap-2 text-sm text-gray-600">
               <Navigation className="size-4 text-blue-500" />
-              <span className="cursor-pointer hover:text-blue-600" onClick={() => {
+              <button type="button" className="cursor-pointer hover:text-blue-600" onClick={() => {
                 // Trigger radar animation manually
                 const radar = document.getElementById('radar-overlay');
                 if (radar) {
@@ -331,7 +331,7 @@ export function MapViewSplit({ properties, userLocation, searchNearby = false, o
                 }
               }}>
                     {userLocation ? 'Update Location' : 'Search Nearby (5km)'}
-              </span>
+              </button>
             </div>
               </>
             )}
