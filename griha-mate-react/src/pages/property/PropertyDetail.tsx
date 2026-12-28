@@ -315,7 +315,21 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
           <div className="lg:col-span-2 space-y-6">
             {/* Images */}
             <div className="space-y-4">
-              <div className="relative h-[480px] rounded-2xl overflow-hidden shadow-2xl group cursor-pointer" onClick={() => setIsImageLightboxOpen(true)}>
+              <div
+                className="relative h-[480px] rounded-2xl overflow-hidden shadow-2xl group cursor-pointer"
+                role="button"
+                tabIndex={0}
+                aria-label="Open property images in full screen"
+                onClick={() => setIsImageLightboxOpen(true)}
+                onKeyDown={(e) => {
+                  // Ignore keys from the nested prev/next/dot buttons
+                  if (e.target !== e.currentTarget) return
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setIsImageLightboxOpen(true)
+                  }
+                }}
+              >
                 <img
                   src={property.imageUrls?.[selectedImageIndex] || property.imageUrls?.[0] || "/placeholder.svg"}
                   alt={property.title}
@@ -370,9 +384,12 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
               {property.imageUrls && property.imageUrls.length > 1 && (
                 <div className="grid grid-cols-4 gap-2">
                   {property.imageUrls.slice(0, 4).map((url, idx) => (
-                    <div
+                    <button
+                      type="button"
                       key={idx}
-                      className={`relative aspect-square rounded-lg overflow-hidden cursor-pointer border-2 transition-all ${
+                      aria-label={`Show image ${idx + 1}`}
+                      aria-pressed={idx === selectedImageIndex}
+                      className={`relative block w-full aspect-square rounded-lg overflow-hidden cursor-pointer border-2 transition-all ${
                         idx === selectedImageIndex ? 'border-primary ring-2 ring-primary/20' : 'border-transparent hover:border-primary/50'
                       }`}
                       onClick={() => setSelectedImageIndex(idx)}
@@ -385,18 +402,20 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
                       {idx === selectedImageIndex && (
                         <div className="absolute inset-0 bg-primary/10" />
                       )}
-                    </div>
+                    </button>
                   ))}
                   {property.imageUrls.length > 4 && (
-                    <div
-                      className="relative aspect-square rounded-lg overflow-hidden cursor-pointer border-2 border-transparent hover:border-primary/50 transition-all bg-gray-100 flex items-center justify-center"
+                    <button
+                      type="button"
+                      aria-label="Open all property images in full screen"
+                      className="relative w-full aspect-square rounded-lg overflow-hidden cursor-pointer border-2 border-transparent hover:border-primary/50 transition-all bg-gray-100 flex items-center justify-center"
                       onClick={() => setIsImageLightboxOpen(true)}
                     >
                       <div className="text-center">
                         <p className="text-2xl font-bold text-gray-600">+{property.imageUrls.length - 4}</p>
                         <p className="text-xs text-gray-500">More</p>
                       </div>
-                    </div>
+                    </button>
                   )}
                 </div>
               )}
