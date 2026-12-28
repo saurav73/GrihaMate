@@ -1,5 +1,13 @@
 # GrihaMate Changelog
 
+## 2026-12-28
+- a11y: `PropertyDetail` gallery is keyboard-operable — the hero image is a focusable `role="button"` (Enter/Space opens the lightbox, keys from the nested prev/next/dot buttons ignored), and the thumbnails plus the +N tile are real buttons with aria-labels (`aria-pressed` on the selected thumbnail) instead of clickable divs
+- a11y: `MapViewSplit` "Update Location / Search Nearby" is a real `type="button"` instead of a clickable span, so it is focusable and Enter/Space-operable; handler unchanged
+- chore: the 0-byte `griha-mate-react/postcss.config.js` is removed — it sat next to the real `postcss.config.mjs` (@tailwindcss/postcss) and config loaders search `.js` first, risking Tailwind being silently dropped; `vite build` verified after removal (237 kB stylesheet with utilities)
+- `npm run lint` stays at 0 problems and `npx tsc -b` stays clean
+- Frontend README project-structure count refreshed — `components/ui/` is 63 files (was 57, stale since the variant/context files landed)
+- No repo-relevant work shipped since 2026-12-27 — only maintenance commits; no user-facing change beyond keyboard access to the gallery and map location action
+
 ## 2026-12-27
 - lint: `buttonGroupVariants` moves from `components/ui/button-group.tsx` to a new `components/ui/button-group-variants.ts`, clearing one `react-refresh/only-export-components` error; no class strings changed and nothing imported it externally
 - lint: `useFormField` and the form field/item contexts move from `components/ui/form.tsx` to a new `components/ui/form-context.ts`, clearing one `react-refresh/only-export-components` error; hook logic unchanged and nothing imported it externally

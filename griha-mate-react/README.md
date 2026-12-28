@@ -65,7 +65,7 @@ npm run preview
 griha-mate-react/
 ├── src/
 │   ├── components/      # Reusable UI components
-│   │   ├── ui/          # Shadcn/ui components (57 files)
+│   │   ├── ui/          # Shadcn/ui components (63 files)
 │   │   ├── admin/       # Admin layout + sidebar
 │   │   ├── landlord/    # Landlord layout + sidebar
 │   │   ├── payment/     # Payment modal
