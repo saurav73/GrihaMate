@@ -456,19 +456,21 @@ export default function EditPropertyPage() {
 
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                                     {AMENITIES.map((feature) => (
-                                        <div
+                                        <button
+                                            type="button"
                                             key={feature}
+                                            aria-pressed={formData.features.includes(feature)}
                                             onClick={() => handleFeatureToggle(feature)}
                                             className={`
-                        cursor-pointer px-4 py-3 rounded-xl border transition-all flex items-center justify-between
+                        cursor-pointer px-4 py-3 rounded-xl border transition-all flex items-center justify-between text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5E99] focus-visible:ring-offset-2
                         ${formData.features.includes(feature)
                                                     ? "bg-[#0D2440] border-[#0D2440] text-white"
                                                     : "bg-white border-[#A9CBF0] text-gray-600 hover:border-[#0D2440]"}
                       `}
                                         >
                                             <span className="text-sm font-medium">{feature}</span>
-                                            {formData.features.includes(feature) && <CheckCircle2 className="size-4" />}
-                                        </div>
+                                            {formData.features.includes(feature) && <CheckCircle2 className="size-4" aria-hidden="true" />}
+                                        </button>
                                     ))}
                                 </div>
 
