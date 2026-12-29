@@ -1209,11 +1209,11 @@ export default function RegisterPage() {
           />
           <Label htmlFor="terms" className="text-sm leading-relaxed cursor-pointer flex-1">
             I agree to the{" "}
-            <Link to="/terms" target="_blank" className="text-primary-dark font-bold hover:underline">
+            <Link to="/terms" target="_blank" rel="noopener noreferrer" className="text-primary-dark font-bold hover:underline">
               Terms of Service
             </Link>{" "}
             and{" "}
-            <Link to="/privacy" target="_blank" className="text-primary-dark font-bold hover:underline">
+            <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="text-primary-dark font-bold hover:underline">
               Privacy Policy
             </Link>
           </Label>
