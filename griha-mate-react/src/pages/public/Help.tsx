@@ -5,8 +5,10 @@ import { Button } from "@/components/ui/button"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Link } from "react-router-dom"
+import { useState } from "react"
 
 export default function HelpPage() {
+  const [query, setQuery] = useState("")
   const categories = [
     {
       icon: Home,
@@ -61,6 +63,10 @@ export default function HelpPage() {
     },
   ]
 
+  const visibleFaqs = faqs.filter((faq) =>
+    `${faq.q} ${faq.a}`.toLowerCase().includes(query.trim().toLowerCase())
+  )
+
   return (
     <div className="min-h-screen bg-primary-lightest flex flex-col">
       <Navbar />
@@ -78,6 +84,10 @@ export default function HelpPage() {
           <div className="max-w-2xl mx-auto relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
             <Input
+              type="search"
+              aria-label="Search help articles"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
               placeholder="Search for help..."
               className="pl-12 h-14 rounded-2xl text-base border-primary-lightest bg-white"
             />
@@ -112,7 +122,7 @@ export default function HelpPage() {
             </div>
 
             <div className="space-y-4">
-              {faqs.map((faq, i) => (
+              {visibleFaqs.map((faq, i) => (
                 <Card key={i} className="border-primary-lightest bg-white rounded-2xl">
                   <CardContent className="p-6">
                     <h3 className="font-bold mb-3 flex items-start gap-3">
@@ -123,6 +133,11 @@ export default function HelpPage() {
                   </CardContent>
                 </Card>
               ))}
+              {visibleFaqs.length === 0 && (
+                <p className="text-center text-muted-foreground py-8">
+                  No answers match your search. Try different words or contact support below.
+                </p>
+              )}
             </div>
           </div>
         </section>
