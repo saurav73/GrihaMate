@@ -50,6 +50,8 @@ export default function ContactPage() {
                         <Label htmlFor="name">Name</Label>
                         <Input
                           id="name"
+                          name="name"
+                          autoComplete="name"
                           placeholder="Your name"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -61,7 +63,9 @@ export default function ContactPage() {
                         <Label htmlFor="email">Email</Label>
                         <Input
                           id="email"
+                          name="email"
                           type="email"
+                          autoComplete="email"
                           placeholder="your@email.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
