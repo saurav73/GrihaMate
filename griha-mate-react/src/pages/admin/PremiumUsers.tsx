@@ -50,6 +50,8 @@ export default function PremiumUsersPage() {
                     <div className="relative w-full md:w-[400px] group">
                         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-gray-300 group-focus-within:text-amber-500 transition-colors" />
                         <Input
+                            type="search"
+                            aria-label="Find a premium landlord"
                             placeholder="Find premium landlord..."
                             className="pl-12 h-14 bg-white/50 border-amber-100 rounded-2xl focus:ring-4 focus:ring-amber-500/5 transition-all text-sm font-medium shadow-sm"
                             value={search}

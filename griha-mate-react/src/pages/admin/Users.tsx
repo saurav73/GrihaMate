@@ -57,6 +57,8 @@ export default function AdminUsers() {
                     <div className="relative w-full md:w-[400px] group">
                         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-gray-300 group-focus-within:text-[#2E5E99] transition-colors" />
                         <Input
+                            type="search"
+                            aria-label="Filter users by name or identity"
                             placeholder="Filter by name or identity..."
                             className="pl-12 h-14 bg-white/50 border-[#E7F0FA] rounded-2xl focus:ring-4 focus:ring-[#2E5E99]/5 transition-all text-sm font-medium shadow-sm"
                             value={search}
