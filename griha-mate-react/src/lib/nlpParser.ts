@@ -54,7 +54,8 @@ function extractPropertyType(query: string): string | undefined {
     const lowerQuery = query.toLowerCase()
 
     for (const [keyword, type] of Object.entries(PROPERTY_TYPES)) {
-        if (lowerQuery.includes(keyword)) {
+        // Word boundaries so "bedroom" does not match "room"
+        if (new RegExp(`\\b${keyword}\\b`).test(lowerQuery)) {
             return type
         }
     }
