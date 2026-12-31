@@ -70,10 +70,12 @@ function extractPropertyType(query: string): string | undefined {
 function extractPrice(query: string): { minPrice?: string; maxPrice?: string } {
     const lowerQuery = query.toLowerCase()
 
-    // Convert "k" to thousands
+    // Drop thousands separators ("30,000") and convert "k" to thousands,
+    // including decimals like "25.5k"
     const processedQuery = lowerQuery
-        .replace(/(\d+)k/g, (_, num) => String(parseInt(num) * 1000))
-        .replace(/(\d+)\s*thousand/g, (_, num) => String(parseInt(num) * 1000))
+        .replace(/(\d),(?=\d)/g, '$1')
+        .replace(/(\d+(?:\.\d+)?)\s*k\b/g, (_, num) => String(Math.round(parseFloat(num) * 1000)))
+        .replace(/(\d+(?:\.\d+)?)\s*thousand/g, (_, num) => String(Math.round(parseFloat(num) * 1000)))
 
     // Pattern: "under X", "below X", "less than X"
     const underMatch = processedQuery.match(/(?:under|below|less than)\s*(\d+)/i)
