@@ -167,6 +167,8 @@ export default function SeekerFeedbackPage() {
                                         <button
                                             key={star}
                                             type="button"
+                                            aria-label={`Rate ${star} out of 5`}
+                                            aria-pressed={rating === star}
                                             onClick={() => setRating(star)}
                                             onMouseEnter={() => setHoverRating(star)}
                                             onMouseLeave={() => setHoverRating(0)}
