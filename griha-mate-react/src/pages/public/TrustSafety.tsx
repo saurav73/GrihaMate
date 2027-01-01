@@ -165,7 +165,7 @@ export default function TrustSafetyPage() {
                     Find a Room
                   </Button>
                 </Link>
-                <Link to="/list-property">
+                <Link to="/dashboard/landlord/list-property">
                   <Button
                     variant="outline"
                     className="border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-full px-8 h-12 font-bold transition-all"

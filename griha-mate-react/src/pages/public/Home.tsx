@@ -171,7 +171,7 @@ export default function HomePage() {
                   Explore Rooms <ArrowRight className="ml-2 size-4" />
                 </Button>
               </Link>
-              <Link to="/list-property">
+              <Link to="/dashboard/landlord/list-property">
                 <Button variant="outline" className="rounded-full px-8 h-12 bg-white/80 backdrop-blur-sm border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 hover:-translate-y-0.5">
                   <PlusCircle className="mr-2 size-4" /> List Your Property
                 </Button>

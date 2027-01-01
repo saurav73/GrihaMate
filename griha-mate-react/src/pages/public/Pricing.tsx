@@ -120,7 +120,7 @@ export default function PricingPage() {
                     <span className="text-sm">{feature}</span>
                   </div>
                 ))}
-                <Link to="/list-property" className="block mt-8">
+                <Link to="/dashboard/landlord/list-property" className="block mt-8">
                   <Button variant="outline" className="w-full border-[#DED9D0] rounded-xl h-12">
                     Start Listing
                   </Button>

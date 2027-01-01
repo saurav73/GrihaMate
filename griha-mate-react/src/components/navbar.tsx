@@ -72,7 +72,7 @@ export function Navbar() {
     { label: "About", href: "/about", icon: Info, requireAuth: false },
     { label: "Explore", href: "/explore", icon: Compass, requireAuth: false },
     { label: "How It Works", href: "/how-it-works", icon: HelpCircle, requireAuth: false },
-    { label: "List Property", href: "/list-property", icon: PlusCircle, requireAuth: true, requireRole: "LANDLORD" },
+    { label: "List Property", href: "/dashboard/landlord/list-property", icon: PlusCircle, requireAuth: true, requireRole: "LANDLORD" },
   ]
 
   const userInitials = user?.fullName ? user.fullName.split(' ').map((n: string) => n[0]).join('').substring(0, 2).toUpperCase() : 'GR'

@@ -43,7 +43,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/list-property" className="text-gray-700 hover:text-primary hover:translate-x-1 transition-all duration-300 font-medium inline-block">
+                <Link to="/dashboard/landlord/list-property" className="text-gray-700 hover:text-primary hover:translate-x-1 transition-all duration-300 font-medium inline-block">
                   List Your Property
                 </Link>
               </li>
