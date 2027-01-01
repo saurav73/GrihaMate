@@ -1,4 +1,4 @@
-import { User, Mail, Phone, ShieldCheck, LogOut, LayoutDashboard, Settings } from "lucide-react"
+import { User, Mail, Phone, ShieldCheck, LogOut, LayoutDashboard } from "lucide-react"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -166,11 +166,6 @@ export default function ProfilePage() {
                 <Link to={dashboardPath}>
                   <Button className="w-full justify-start" variant="outline">
                     <LayoutDashboard className="size-4 mr-2" /> Go to Dashboard
-                  </Button>
-                </Link>
-                <Link to="/settings">
-                  <Button className="w-full justify-start" variant="outline">
-                    <Settings className="size-4 mr-2" /> Settings
                   </Button>
                 </Link>
                 <Button 
