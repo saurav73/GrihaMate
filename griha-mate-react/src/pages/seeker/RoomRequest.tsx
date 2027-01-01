@@ -194,6 +194,15 @@ export default function RoomRequestPage() {
       return
     }
 
+    if ((formData.minPrice ?? 0) < 0 || (formData.maxPrice ?? 0) < 0) {
+      toast.error("Budget cannot be negative.")
+      return
+    }
+    if (formData.minPrice != null && formData.maxPrice != null && formData.minPrice > formData.maxPrice) {
+      toast.error("Minimum budget cannot be higher than maximum budget.")
+      return
+    }
+
     setLoading(true)
     try {
       await roomRequestAPI.create(formData)
@@ -505,6 +514,7 @@ export default function RoomRequestPage() {
                               <p className="text-[10px] font-bold text-gray-400 uppercase ml-2">Min Price</p>
                               <Input
                                 type="number"
+                                min="0"
                                 placeholder="5000"
                                 className="h-12 rounded-xl"
                                 value={formData.minPrice || ""}
@@ -515,6 +525,7 @@ export default function RoomRequestPage() {
                               <p className="text-[10px] font-bold text-gray-400 uppercase ml-2">Max Price</p>
                               <Input
                                 type="number"
+                                min="0"
                                 placeholder="25000"
                                 className="h-12 rounded-xl"
                                 value={formData.maxPrice || ""}
