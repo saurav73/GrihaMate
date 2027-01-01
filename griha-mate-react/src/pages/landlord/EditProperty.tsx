@@ -292,24 +292,24 @@ export default function EditPropertyPage() {
 
                                     <div className="space-y-2">
                                         <Label htmlFor="bedrooms">Bedrooms</Label>
-                                        <Input id="bedrooms" type="number" placeholder="2" className="h-12 rounded-xl border-[#A9CBF0] focus:ring-[#2E5E99]" value={formData.bedrooms} onChange={handleChange} />
+                                        <Input id="bedrooms" type="number" min="0" placeholder="2" className="h-12 rounded-xl border-[#A9CBF0] focus:ring-[#2E5E99]" value={formData.bedrooms} onChange={handleChange} />
                                     </div>
 
                                     <div className="space-y-2">
                                         <Label htmlFor="bathrooms">Bathrooms</Label>
-                                        <Input id="bathrooms" type="number" placeholder="1" className="h-12 rounded-xl border-[#A9CBF0] focus:ring-[#2E5E99]" value={formData.bathrooms} onChange={handleChange} />
+                                        <Input id="bathrooms" type="number" min="0" placeholder="1" className="h-12 rounded-xl border-[#A9CBF0] focus:ring-[#2E5E99]" value={formData.bathrooms} onChange={handleChange} />
                                     </div>
 
                                     <div className="space-y-2">
                                         <Label htmlFor="area">Area (sqft)</Label>
-                                        <Input id="area" type="number" placeholder="850" className="h-12 rounded-xl border-[#A9CBF0] focus:ring-[#2E5E99]" value={formData.area} onChange={handleChange} />
+                                        <Input id="area" type="number" min="1" placeholder="850" className="h-12 rounded-xl border-[#A9CBF0] focus:ring-[#2E5E99]" value={formData.area} onChange={handleChange} />
                                     </div>
                                 </div>
 
                                 <div className="flex justify-end gap-4 pt-4">
                                     <Button
                                         onClick={() => setStep(2)}
-                                        disabled={!formData.bedrooms || !formData.area}
+                                        disabled={formData.bedrooms === "" || Number(formData.bedrooms) < 0 || !(Number(formData.area) > 0)}
                                         className="bg-[#2E5E99] hover:bg-[#1C3860] text-white h-12 px-8 rounded-xl shadow-md transition-all active:scale-95"
                                     >
                                         Next: Location
@@ -516,7 +516,7 @@ export default function EditPropertyPage() {
                                         <Label htmlFor="price">Monthly Rent (Rs.)</Label>
                                         <div className="relative">
                                             <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
-                                            <Input id="price" type="number" placeholder="35000" className="pl-10 h-12 rounded-xl border-[#A9CBF0] focus:ring-[#2E5E99]" value={formData.price} onChange={handleChange} />
+                                            <Input id="price" type="number" min="1" placeholder="35000" className="pl-10 h-12 rounded-xl border-[#A9CBF0] focus:ring-[#2E5E99]" value={formData.price} onChange={handleChange} />
                                         </div>
                                     </div>
 
@@ -527,7 +527,7 @@ export default function EditPropertyPage() {
 
                                     <div className="space-y-2">
                                         <Label htmlFor="leaseTerm">Minimum Lease (months)</Label>
-                                        <Input id="leaseTerm" type="number" placeholder="6" className="h-12 rounded-xl border-[#A9CBF0] focus:ring-[#2E5E99]" value={formData.leaseTerm} onChange={handleChange} />
+                                        <Input id="leaseTerm" type="number" min="0" placeholder="6" className="h-12 rounded-xl border-[#A9CBF0] focus:ring-[#2E5E99]" value={formData.leaseTerm} onChange={handleChange} />
                                     </div>
                                 </div>
 
@@ -541,7 +541,7 @@ export default function EditPropertyPage() {
                                     </Button>
                                     <Button
                                         onClick={() => setStep(6)}
-                                        disabled={!formData.price || !formData.availableFrom}
+                                        disabled={!(Number(formData.price) > 0) || !formData.availableFrom}
                                         className="bg-[#2E5E99] hover:bg-[#1C3860] text-white h-12 px-8 rounded-xl shadow-md transition-all active:scale-95"
                                     >
                                         Next: Photos & Review
