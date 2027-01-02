@@ -34,6 +34,15 @@ public class FeedbackService {
      * @throws RuntimeException if the seeker is missing or has already submitted feedback
      */
     public FeedbackDto submitFeedback(String seekerEmail, String comment, Integer rating) {
+        if (rating == null || rating < 1 || rating > 5) {
+            throw new RuntimeException("Rating must be between 1 and 5");
+        }
+        // Comment is optional in the UI but the column is NOT NULL.
+        String cleanComment = comment == null ? "" : comment.trim();
+        if (cleanComment.length() > 2000) {
+            throw new RuntimeException("Comment must be 2000 characters or less");
+        }
+
         User seeker = userRepository.findByEmail(seekerEmail)
                 .orElseThrow(() -> new RuntimeException("Seeker not found"));
 
@@ -45,7 +54,7 @@ public class FeedbackService {
 
         Feedback feedback = new Feedback();
         feedback.setSeeker(seeker);
-        feedback.setComment(comment);
+        feedback.setComment(cleanComment);
         feedback.setRating(rating);
 
         Feedback savedFeedback = feedbackRepository.save(feedback);
