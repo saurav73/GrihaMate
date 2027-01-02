@@ -71,8 +71,10 @@ export default function PressPage() {
                       <h3 className="text-xl font-bold mb-2">{release.title}</h3>
                       <p className="text-muted-foreground">{release.description}</p>
                     </div>
-                    <Button variant="outline" className="border-[#DED9D0] rounded-xl flex-shrink-0">
-                      Read More
+                    <Button variant="outline" className="border-[#DED9D0] rounded-xl flex-shrink-0" asChild>
+                      <a href={`mailto:press@grihamate.com?subject=${encodeURIComponent(`Press release: ${release.title}`)}`}>
+                        Read More
+                      </a>
                     </Button>
                   </div>
                 </CardContent>
@@ -86,7 +88,7 @@ export default function PressPage() {
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">Media Kit</h2>
-              <p className="text-lg text-muted-foreground">Download assets and resources for media use</p>
+              <p className="text-lg text-muted-foreground">Request assets and resources for media use</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
@@ -105,8 +107,13 @@ export default function PressPage() {
                           </p>
                         </div>
                       </div>
-                      <Button variant="ghost" size="icon" className="rounded-xl">
-                        <Download className="size-5" />
+                      <Button variant="ghost" size="icon" className="rounded-xl" asChild>
+                        <a
+                          href={`mailto:press@grihamate.com?subject=${encodeURIComponent(`Media kit request: ${item.name}`)}`}
+                          aria-label={`Request ${item.name} from the press team`}
+                        >
+                          <Download className="size-5" />
+                        </a>
                       </Button>
                     </div>
                   </CardContent>
@@ -115,8 +122,10 @@ export default function PressPage() {
             </div>
 
             <div className="text-center">
-              <Button className="bg-primary hover:bg-primary-dark text-white rounded-xl px-8 h-12 shadow-md hover:shadow-lg">
-                <Download className="size-4 mr-2" /> Download Full Media Kit
+              <Button className="bg-primary hover:bg-primary-dark text-white rounded-xl px-8 h-12 shadow-md hover:shadow-lg" asChild>
+                <a href={`mailto:press@grihamate.com?subject=${encodeURIComponent("Full media kit request")}`}>
+                  <Download className="size-4 mr-2" /> Request Full Media Kit
+                </a>
               </Button>
             </div>
           </div>
