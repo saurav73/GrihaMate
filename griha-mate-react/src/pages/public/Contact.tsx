@@ -19,9 +19,16 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    alert("Thank you for your message! We'll get back to you soon.")
-    setFormData({ name: "", email: "", subject: "", message: "" })
+    // No general contact endpoint exists yet, so hand the message to the
+    // visitor's mail app instead of claiming it was sent and dropping it.
+    const name = formData.name.trim()
+    const email = formData.email.trim()
+    const subject = formData.subject.trim()
+    if (!name || !email || !subject || !formData.message.trim()) return
+    const body = `${formData.message.trim()}\n\nFrom: ${name} <${email}>`
+    window.location.href =
+      `mailto:hello@grihamate.com?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`
   }
 
   return (
@@ -53,6 +60,7 @@ export default function ContactPage() {
                           name="name"
                           autoComplete="name"
                           placeholder="Your name"
+                          maxLength={100}
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           className="h-12 rounded-xl"
@@ -67,6 +75,7 @@ export default function ContactPage() {
                           type="email"
                           autoComplete="email"
                           placeholder="your@email.com"
+                          maxLength={254}
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           className="h-12 rounded-xl"
@@ -79,6 +88,7 @@ export default function ContactPage() {
                       <Input
                         id="subject"
                         placeholder="What's this about?"
+                        maxLength={150}
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         className="h-12 rounded-xl"
@@ -90,6 +100,7 @@ export default function ContactPage() {
                       <Textarea
                         id="message"
                         placeholder="Tell us more..."
+                        maxLength={2000}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         className="min-h-32 rounded-xl"
