@@ -107,6 +107,8 @@ export function FilterSidebar({
                     <div className="flex items-center gap-2">
                         <Input
                             type="number"
+                            min="0"
+                            aria-label="Minimum price"
                             placeholder="Min"
                             value={filters.minPrice}
                             onChange={(e) => handleChange('minPrice', e.target.value)}
@@ -115,6 +117,8 @@ export function FilterSidebar({
                         <span className="text-gray-400">-</span>
                         <Input
                             type="number"
+                            min="0"
+                            aria-label="Maximum price"
                             placeholder="Max"
                             value={filters.maxPrice}
                             onChange={(e) => handleChange('maxPrice', e.target.value)}

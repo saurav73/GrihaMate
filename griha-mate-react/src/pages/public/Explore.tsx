@@ -104,9 +104,24 @@ export default function ExplorePage() {
       const apiParams: PropertySearchParams = {}
       if (activeFilters.city) apiParams.city = activeFilters.city
       if (activeFilters.propertyType) apiParams.propertyType = activeFilters.propertyType
-      if (activeFilters.minPrice) apiParams.minPrice = Number(activeFilters.minPrice)
-      if (activeFilters.maxPrice) apiParams.maxPrice = Number(activeFilters.maxPrice)
-      if (activeFilters.minBedrooms) apiParams.minBedrooms = Number(activeFilters.minBedrooms)
+      // Typed or URL-supplied values can be negative, non-numeric, or
+      // inverted; only send a sane price range to the API.
+      const minPrice = Number(activeFilters.minPrice)
+      const maxPrice = Number(activeFilters.maxPrice)
+      const hasMin = activeFilters.minPrice !== "" && Number.isFinite(minPrice) && minPrice >= 0
+      const hasMax = activeFilters.maxPrice !== "" && Number.isFinite(maxPrice) && maxPrice >= 0
+      if (hasMin && hasMax) {
+        apiParams.minPrice = Math.min(minPrice, maxPrice)
+        apiParams.maxPrice = Math.max(minPrice, maxPrice)
+      } else if (hasMin) {
+        apiParams.minPrice = minPrice
+      } else if (hasMax) {
+        apiParams.maxPrice = maxPrice
+      }
+      const minBedrooms = Number(activeFilters.minBedrooms)
+      if (activeFilters.minBedrooms && Number.isFinite(minBedrooms) && minBedrooms >= 0) {
+        apiParams.minBedrooms = minBedrooms
+      }
 
       // Call Search API
       const data = await propertiesAPI.search(apiParams)
