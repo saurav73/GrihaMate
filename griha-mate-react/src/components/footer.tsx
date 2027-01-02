@@ -1,6 +1,6 @@
-/** Site footer with links, contact info, and social icons. */
+/** Site footer with links and contact info. */
 import { Link } from "react-router-dom"
-import { Facebook, Twitter, Instagram, Mail, Phone, MapPin } from "lucide-react"
+import { Mail, Phone, MapPin } from "lucide-react"
 
 export function Footer() {
   return (
@@ -20,17 +20,6 @@ export function Footer() {
             <p className="text-sm text-gray-700 leading-relaxed">
               Nepal's most trusted platform for finding rooms, flats, and roommates. We make renting safer and easier.
             </p>
-            <div className="flex gap-3">
-              <a href="#" aria-label="GrihaMate on Facebook" className="size-9 rounded-full border border-primary-lightest flex items-center justify-center text-gray-600 hover:bg-primary hover:border-primary hover:text-white transition-all duration-300">
-                <Facebook className="h-4 w-4" />
-              </a>
-              <a href="#" aria-label="GrihaMate on Twitter" className="size-9 rounded-full border border-primary-lightest flex items-center justify-center text-gray-600 hover:bg-primary hover:border-primary hover:text-white transition-all duration-300">
-                <Twitter className="h-4 w-4" />
-              </a>
-              <a href="#" aria-label="GrihaMate on Instagram" className="size-9 rounded-full border border-primary-lightest flex items-center justify-center text-gray-600 hover:bg-primary hover:border-primary hover:text-white transition-all duration-300">
-                <Instagram className="h-4 w-4" />
-              </a>
-            </div>
           </div>
 
           {/* Quick Links */}
