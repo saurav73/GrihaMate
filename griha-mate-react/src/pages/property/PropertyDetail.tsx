@@ -6,6 +6,7 @@ import { propertiesAPI, paymentAPI, propertyRequestAPI } from "@/lib/api"
 import type { PropertyDto } from "@/lib/api"
 import { generateSuccessMessage } from "@/lib/humanLanguage"
 import { getErrorMessage } from "@/lib/errors"
+import { readFavoriteIds, writeFavoriteIds } from "@/lib/favorites"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -141,9 +142,7 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
         }
 
         // Check if property is in favorites
-        const savedFavorites = localStorage.getItem("favorites")
-        const favoriteIds: number[] = savedFavorites ? JSON.parse(savedFavorites) : []
-        setIsFavorite(favoriteIds.includes(data.id))
+        setIsFavorite(readFavoriteIds().includes(data.id))
       } catch (err) {
         toast.error(getErrorMessage(err, "Failed to load property"), {
           position: "top-right",
@@ -162,13 +161,12 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
   const toggleFavorite = () => {
     if (!property) return
 
-    const savedFavorites = localStorage.getItem("favorites")
-    const favoriteIds: number[] = savedFavorites ? JSON.parse(savedFavorites) : []
+    const favoriteIds = readFavoriteIds()
 
     if (isFavorite) {
       // Remove from favorites
       const updatedFavorites = favoriteIds.filter((id) => id !== property.id)
-      localStorage.setItem("favorites", JSON.stringify(updatedFavorites))
+      writeFavoriteIds(updatedFavorites)
       setIsFavorite(false)
       // Generate AI message without blocking
       generateSuccessMessage("unfavorite", property.title).then(msg => {
@@ -185,7 +183,7 @@ export default function PropertyDetailPage({ isDashboard = false }: { isDashboar
     } else {
       // Add to favorites
       favoriteIds.push(property.id)
-      localStorage.setItem("favorites", JSON.stringify(favoriteIds))
+      writeFavoriteIds(favoriteIds)
       setIsFavorite(true)
       // Generate AI message without blocking
       generateSuccessMessage("favorite", property.title).then(msg => {

@@ -10,6 +10,7 @@ import { Pagination } from "@/components/Pagination"
 import { propertiesAPI } from "@/lib/api"
 import type { PropertyDto } from "@/lib/api"
 import { mockProperties } from "@/lib/mockData"
+import { readFavoriteIds, writeFavoriteIds } from "@/lib/favorites"
 import { toast } from "react-toastify"
 
 export default function FavoritesPage() {
@@ -37,8 +38,7 @@ export default function FavoritesPage() {
     try {
       setLoading(true)
       // Get favorites from localStorage for now (can be replaced with API call)
-      const savedFavorites = localStorage.getItem("favorites")
-      const favoriteIds: number[] = savedFavorites ? JSON.parse(savedFavorites) : []
+      const favoriteIds = readFavoriteIds()
 
       if (favoriteIds.length === 0) {
         setFavorites([])
@@ -90,10 +90,9 @@ export default function FavoritesPage() {
   const totalPages = Math.ceil(favorites.length / pageSize)
 
   const removeFavorite = (propertyId: number) => {
-    const savedFavorites = localStorage.getItem("favorites")
-    const favoriteIds: number[] = savedFavorites ? JSON.parse(savedFavorites) : []
+    const favoriteIds = readFavoriteIds()
     const updatedFavorites = favoriteIds.filter((id) => id !== propertyId)
-    localStorage.setItem("favorites", JSON.stringify(updatedFavorites))
+    writeFavoriteIds(updatedFavorites)
     setFavorites(favorites.filter((p) => p.id !== propertyId))
     toast.success("Removed from favorites", {
       position: "top-center",
@@ -103,7 +102,7 @@ export default function FavoritesPage() {
 
   const clearAllFavorites = () => {
     if (confirm("Are you sure you want to remove all favorites?")) {
-      localStorage.setItem("favorites", JSON.stringify([]))
+      writeFavoriteIds([])
       setFavorites([])
       toast.success("All favorites cleared", {
         position: "top-center",
